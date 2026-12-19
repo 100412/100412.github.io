@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effective Aperture &amp; Diffraction in Macro Photography (2026 Guide)</title>
+<meta name="description" content="Why f/5.6 is really f/11.2 at 1:1: effective aperture with pupil magnification, an Airy disk diffraction chart by sensor, and the balance point where stopping down hurts sharpness.">
+<link rel="canonical" href="https://100412.github.io/guides/macro-diffraction-effective-aperture.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Effective Aperture & Diffraction in Macro Photography (2026 Guide)",
+      "description": "Effective aperture formula with pupil magnification, Airy disk diffraction charts by sensor and the diffraction balance point for macro focus stacking.",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": { "@type": "Organization", "name": "ToolShelf", "url": "https://100412.github.io/" },
+      "publisher": { "@type": "Organization", "name": "ToolShelf", "url": "https://100412.github.io/" },
+      "mainEntityOfPage": "https://100412.github.io/guides/macro-diffraction-effective-aperture.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://100412.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Macro Focus Stacking Calculator", "item": "https://100412.github.io/focus-stacking-calculator/" },
+        { "@type": "ListItem", "position": 3, "name": "Effective Aperture & Diffraction", "item": "https://100412.github.io/guides/macro-diffraction-effective-aperture.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is the effective aperture at 1:1 magnification?", "acceptedAnswer": { "@type": "Answer", "text": "With pupil magnification P = 1, N_eff = N × (1 + 1) = 2N: f/2.8 behaves as f/5.6, f/4 as f/8, f/5.6 as f/11.2, f/8 as f/16 and f/11 as f/22. If P = 0.5, as with some long telephoto macros, f/8 at 1:1 becomes f/24. Modern Nikon Z micro lenses display the effective f-number directly on the camera." } },
+        { "@type": "Question", "name": "How do I find the pupil magnification of my lens?", "acceptedAnswer": { "@type": "Answer", "text": "Pupil magnification P is the exit pupil diameter divided by the entrance pupil diameter. You can estimate it by looking into the front and rear of the lens at the aperture and comparing the apparent opening sizes, or from lens documentation; it is rarely published and changes with focus distance. Symmetric and normal lenses are about 1; telephoto macros are typically 0.4–0.7 (the Canon 180 mm f/3.5L is about 0.5 at 1:1 and the Nikon 200 mm f/4 micro about 0.5); retrofocus wide-angles can be around 2. If you do not know it, 1.0 is the standard estimate, and for 50–60 mm macro lenses the error is small." } },
+        { "@type": "Question", "name": "At what f-stop does diffraction start in macro photography?", "acceptedAnswer": { "@type": "Answer", "text": "There is no single f-stop: it depends on the effective aperture and on your circle of confusion. On a 45 MP full frame with a 3 px CoC (13.1 µm) at 1:1, the Airy disk is 15.0 µm (1.15 × the CoC) at f/5.6, which is effective f/11.2; the Airy disk equals the CoC at marked f/4.9 (effective f/9.8); the classic and wave-optics DoF cross near marked f/6; caution starts at marked f/7.3 (effective f/14.6, Airy = 1.5 × CoC); and at marked f/16 (effective f/32) the Airy disk is 42.9 µm, 3.28 × the CoC. Diffraction comes on gradually, so these are planning thresholds rather than a switch." } },
+        { "@type": "Question", "name": "Why does my Nikon show a different f-number than I set?", "acceptedAnswer": { "@type": "Answer", "text": "Modern Nikon Z cameras with micro lenses report the effective f-number on the display as you focus closer: the number grows because it is already corrected for magnification. Most DSLR and other mirrorless systems show the marked f-number instead. In the calculator, tick the camera-displays-effective-f-number box when your camera behaves like the Nikon, and enter that number; otherwise enter the marked f-number on the lens." } },
+        { "@type": "Question", "name": "Does focus stacking remove diffraction blur?", "acceptedAnswer": { "@type": "Answer", "text": "No. Focus stacking picks the sharpest parts of several frames, but every frame is recorded through the same aperture and carries the same diffraction blur. If the Airy disk is larger than your acceptable CoC, open the aperture (a smaller f-number) and take more frames, or accept a softer result. Stacking helps depth of field, not diffraction." } },
+        { "@type": "Question", "name": "Is diffraction worse on a smaller sensor?", "acceptedAnswer": { "@type": "Answer", "text": "Diffraction depends on effective aperture and wavelength, not on sensor size directly. A smaller sensor has smaller pixels and a smaller CoC, so the same Airy disk occupies more pixels and you reach the diffraction-limited f-number at a smaller marked f-stop: for a 3 px CoC, a 1-inch sensor is at its balance limit by about f/4 at 1:1. But a smaller sensor also needs less magnification for the same framing and reaches its diffraction limit at a lower f-number; Cambridge in Colour notes that when two sensor sizes produce prints with the same diffraction-limited resolution, they have the same depth of field." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4" fill="#2f4bd8"/><rect x="9" y="8" width="5" height="16" rx="1" fill="#fff"/><rect x="16" y="8" width="4" height="16" rx="1" fill="#c7d2fe"/><rect x="22" y="8" width="2" height="16" rx="1" fill="#c7d2fe"/></svg>
+      ToolShelf
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/book-spine-calculator/">Spine Calculator</a>
+      <a href="/focus-stacking-calculator/">Focus Stacking</a>
+      <a href="/guides/focus-stacking-step-size-chart.html">Step Chart</a>
+      <a href="/guides/macro-diffraction-effective-aperture.html" aria-current="page">Diffraction Guide</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="narrow">
+  <article>
+    <section class="article-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/focus-stacking-calculator/">Focus Stacking Calculator</a><span>›</span>Effective aperture &amp; diffraction</nav>
+      <h1>Effective Aperture &amp; Diffraction in Macro Photography</h1>
+      <p class="meta">Why f/5.6 is really f/11.2 at 1:1 · Airy disk charts by sensor · Where to stop stopping down · Verified December 19, 2026 · 7 min read</p>
+    </section>
+
+    <section class="prose">
+      <p>Set a macro lens to f/5.6, focus to 1:1 and you are not shooting at f/5.6. At life size the working aperture at the sensor is <strong>f/11.2</strong> — two stops smaller than the number on the dial — and at 2:1 it is f/16.8. That change drives depth of field, exposure and, most of all, <strong>diffraction</strong>: the reason a 200-frame stack at f/16 can look softer than a 400-frame stack at f/8. This guide collects the formulas, the charts and the balance point for each common sensor; the <a href="/focus-stacking-calculator/">Macro Focus Stacking Calculator</a> applies all of it to your own setup.</p>
+
+      <div class="callout">
+        <strong>The short version:</strong> N_eff = N × (1 + m / P). At 1:1 and P = 1, that is 2 × N. The Airy disk — the diffraction blur of a point — is 2.44 × λ × N_eff ≈ 1.342 µm × N_eff for green light. When the Airy disk grows past your circle of confusion (roughly 2–3 pixels of your sensor's pixel pitch), every frame softens; open the aperture and take more frames instead.
+      </div>
+
+      <h2>1. Effective aperture: N_eff = N × (1 + m / P)</h2>
+      <div class="equation">N_eff = N × (1 + m / P)
+N_eff   effective f-number at the sensor
+N       f-number marked on the lens
+m       magnification (1 = life size)
+P       pupil magnification = exit pupil diameter ÷ entrance pupil diameter</div>
+      <p>At infinity focus the effective f-number equals the marked one. As the lens focuses closer, the aperture moves farther from the sensor and the effective f-number rises. For a symmetric lens <code>P = 1</code>, which gives the familiar <code>N × (1 + m)</code></p>
+      <ul>
+        <li><strong>Symmetric and normal lenses (≈ 40–60 mm):</strong> P ≈ 1. A 50–60 mm macro is close enough to this that P = 1 is a good estimate.</li>
+        <li><strong>Telephoto macro lenses:</strong> P &lt; 1. Cambridge in Colour gives the Canon 180 mm f/3.5L macro as P ≈ 0.5 at 1:1; coinimaging measures the Nikon 200 mm f/4 micro at about 0.5. At P = 0.5, f/8 at 1:1 becomes <code>8 × (1 + 1/0.5) = f/24</code>, not f/16.</li>
+        <li><strong>Retrofocus wide-angles and reversed setups:</strong> P &gt; 1 (a 28 mm wide-angle is around 2), so the effective f-number grows more slowly — or, when a lens is reversed, use the reversed formula in the photomacrography.net FAQ.</li>
+      </ul>
+      <p>Pupil magnification is rarely printed by manufacturers and changes with focus distance, so treat any single value as an estimate. If you do not know it, leave 1.0 and remember the direction of the error: for P &lt; 1 the real effective f-number, Airy disk and depth of field are all <em>larger</em> than the P = 1 calculation shows.</p>
+
+      <h3>Effective f-number by magnification (P = 1)</h3>
+      <div class="table-scroll"><table>
+<thead><tr><th class="num">Marked f-stop</th><th class="num">0.25×</th><th class="num">0.5×</th><th class="num">1:1</th><th class="num">2:1</th><th class="num">3:1</th><th class="num">5:1</th></tr></thead>
+<tbody>
+<tr><td class="num">f/2.8</td><td class="num">f/3.5</td><td class="num">f/4.2</td><td class="num">f/5.6</td><td class="num">f/8.4</td><td class="num">f/11.2</td><td class="num">f/16.8</td></tr>
+<tr><td class="num">f/4</td><td class="num">f/5.0</td><td class="num">f/6.0</td><td class="num">f/8.0</td><td class="num">f/12.0</td><td class="num">f/16.0</td><td class="num">f/24.0</td></tr>
+<tr><td class="num">f/5.6</td><td class="num">f/7.0</td><td class="num">f/8.4</td><td class="num">f/11.2</td><td class="num">f/16.8</td><td class="num">f/22.4</td><td class="num">f/33.6</td></tr>
+<tr><td class="num">f/8</td><td class="num">f/10.0</td><td class="num">f/12.0</td><td class="num">f/16.0</td><td class="num">f/24.0</td><td class="num">f/32.0</td><td class="num">f/48.0</td></tr>
+<tr><td class="num">f/11</td><td class="num">f/13.8</td><td class="num">f/16.5</td><td class="num">f/22.0</td><td class="num">f/33.0</td><td class="num">f/44.0</td><td class="num">f/66.0</td></tr>
+<tr><td class="num">f/16</td><td class="num">f/20.0</td><td class="num">f/24.0</td><td class="num">f/32.0</td><td class="num">f/48.0</td><td class="num">f/64.0</td><td class="num">f/96.0</td></tr>
+<tr><td class="num">f/22</td><td class="num">f/27.5</td><td class="num">f/33.0</td><td class="num">f/44.0</td><td class="num">f/66.0</td><td class="num">f/88.0</td><td class="num">f/132.0</td></tr>
+</tbody></table></div>
+      <p class="small-muted">Read a row to see the two-stop jump at 1:1: f/2.8 → f/5.6, f/4 → f/8, f/5.6 → f/11.2. At 2:1 the factor is 3, at 3:1 it is 4. The light loss is (1 + m/P)² — 4× or two stops at 1:1, 9× at 2:1 — which the camera's meter usually compensates automatically, but manual flash and studio strobes do not.</p>
+
+      <h3>Cameras that display the effective f-number</h3>
+      <p>Modern Nikon Z micro lenses (and some fixed-lens compacts) report the <strong>effective</strong> f-number on the camera display: the number grows as you focus closer because the body has already applied the magnification factor. Canon, Sony, Fujifilm, Panasonic and most DSLR systems instead show the <strong>marked</strong> f-number. In the <a href="/focus-stacking-calculator/">calculator</a>, tick “My camera already displays the effective f-number” when your camera behaves like the Nikon; the aperture you type is then used directly as N_eff and pupil magnification is ignored.</p>
+
+      <h2>2. The Airy disk: how big diffraction blur is</h2>
+      <div class="equation">Airy disk diameter = 2.44 × λ × N_eff
+                    = 1.342 µm × N_eff        (λ = 550 nm, green light)</div>
+      <p>The Airy disk is the diffraction pattern of a point of light: a bright central spot whose diameter to the first dark ring is <code>2.44 × λ × N_eff</code>. Green light (550 nm) is the standard reference and gives 1.342 µm per unit of effective f-number: about 7.5 µm at f/5.6, 15.0 µm at f/11.2, 29.5 µm at f/22 and 42.9 µm at f/32. Blue light (450 nm) gives a disk about 18% smaller and red (650 nm) about 18% larger; Cambridge in Colour notes that the green channel is also the first place a Bayer sensor shows resolution loss.</p>
+
+      <h3>Airy disk size, and how many pixels it covers</h3>
+      <div class="table-scroll"><table>
+<thead><tr><th class="num">Effective f-number</th><th class="num">Airy disk</th><th class="num">FF 45 MP<br>(4.36 µm)</th><th class="num">APS-C Canon 24 MP<br>(3.72 µm)</th><th class="num">MFT 20 MP<br>(3.34 µm)</th><th class="num">1-inch 20 MP<br>(2.41 µm)</th></tr></thead>
+<tbody>
+<tr><td class="num">f/4.0</td><td class="num">5.37 µm</td><td class="num">1.23 px</td><td class="num">1.44 px</td><td class="num">1.61 px</td><td class="num">2.23 px</td></tr>
+<tr><td class="num">f/5.6</td><td class="num">7.52 µm</td><td class="num">1.72 px</td><td class="num">2.02 px</td><td class="num">2.25 px</td><td class="num">3.12 px</td></tr>
+<tr><td class="num">f/8.0</td><td class="num">10.7 µm</td><td class="num">2.46 px</td><td class="num">2.89 px</td><td class="num">3.22 px</td><td class="num">4.45 px</td></tr>
+<tr><td class="num">f/11.0</td><td class="num">14.8 µm</td><td class="num">3.39 px</td><td class="num">3.97 px</td><td class="num">4.42 px</td><td class="num">6.12 px</td></tr>
+<tr><td class="num">f/16.0</td><td class="num">21.5 µm</td><td class="num">4.92 px</td><td class="num">5.78 px</td><td class="num">6.44 px</td><td class="num">8.90 px</td></tr>
+<tr><td class="num">f/22.0</td><td class="num">29.5 µm</td><td class="num">6.77 px</td><td class="num">7.94 px</td><td class="num">8.85 px</td><td class="num">12.24 px</td></tr>
+<tr><td class="num">f/32.0</td><td class="num">42.9 µm</td><td class="num">9.85 px</td><td class="num">11.55 px</td><td class="num">12.87 px</td><td class="num">17.80 px</td></tr>
+<tr><td class="num">f/44.0</td><td class="num">59.0 µm</td><td class="num">13.54 px</td><td class="num">15.89 px</td><td class="num">17.70 px</td><td class="num">24.48 px</td></tr>
+</tbody></table></div>
+      <p>The pixel columns matter because a stacked macro photograph is judged at 100% zoom. Cambridge in Colour's rule of thumb is that an Airy disk can be about <strong>2–3 pixels</strong> wide before diffraction limits resolution — and diffraction usually has a visible effect on fine contrast before it reaches that diameter. On a 45 MP full frame (4.36 µm pixels), an Airy disk reaches 3 pixels at effective f/9.8 — that is marked f/4.9 at 1:1. On a 20 MP 1-inch sensor (2.41 µm pixels) the same 3-pixel threshold arrives at effective f/5.4, barely f/2.7 marked at 1:1.</p>
+
+      <h2>3. When diffraction matters: Airy disk vs CoC</h2>
+      <p>Diffraction is continuous — there is no f-stop where it “starts” — but a planning verdict helps. The calculator compares the Airy disk with the circle of confusion you chose (3 px × pixel pitch by default) and uses four bands:</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Airy disk ÷ CoC</th><th>Verdict</th><th>What it means</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td class="num">≤ 0.8×</td><td><span class="pill ok">Not limiting</span></td><td>Diffraction blur is well below your tolerance; the aperture is limited by the CoC you chose, not by diffraction.</td><td>You can stop down further — depth per frame keeps growing — until the balance zone.</td></tr>
+            <tr><td class="num">0.8–1.5×</td><td><span class="pill ok">Balanced</span></td><td>Near the diffraction balance point. Classic and wave-optics DoF are nearly equal when the Airy disk is about 1.2 × the CoC; Zerene Stacker calls this “near optimum”.</td><td>Good working aperture. Use the larger of the two DoF figures for spacing.</td></tr>
+            <tr><td class="num">1.5–3×</td><td><span class="pill warn">Caution</span></td><td>Past the balance point: the Airy disk is clearly larger than the blur you said you would accept.</td><td>Open up about a stop and add frames; stopping down further only softens every frame.</td></tr>
+            <tr><td class="num">&gt; 3×</td><td><span class="pill warn">Diffraction-limited</span></td><td>Every frame is soft at the pixel level; the Airy disk is three times the CoC or more.</td><td>Open up one to two stops (more frames). Stacking cannot recover detail diffraction removed.</td></tr>
+          </tbody>
+          <caption>The 0.8× / 1.5× / 3× band edges are empirical planning thresholds, not the physical onset of diffraction. Caution begins at 1.5 × CoC to leave a margin over the classic/wave crossover at about 1.22 × CoC (CoC ≈ 0.0011 × N_eff in Zerene Stacker's calculator).</caption>
+        </table>
+      </div>
+
+      <h3>Diffraction at a glance — 1:1, full frame 45 MP, 3 px CoC</h3>
+      <div class="table-scroll"><table>
+<thead><tr><th class="num">Marked f-stop</th><th class="num">Effective f-number (1:1)</th><th class="num">Airy disk</th><th class="num">Airy disk (px, 45 MP FF)</th><th class="num">Airy ÷ 13.1 µm CoC</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td class="num">f/2.8</td><td class="num">f/5.6</td><td class="num">7.52 µm</td><td class="num">1.72 px</td><td class="num">0.57×</td><td>Not limiting</td></tr>
+<tr><td class="num">f/4</td><td class="num">f/8.0</td><td class="num">10.7 µm</td><td class="num">2.46 px</td><td class="num">0.82×</td><td>Balanced</td></tr>
+<tr><td class="num">f/5.6</td><td class="num">f/11.2</td><td class="num">15.0 µm</td><td class="num">3.45 px</td><td class="num">1.15×</td><td>Balanced</td></tr>
+<tr><td class="num">f/8</td><td class="num">f/16.0</td><td class="num">21.5 µm</td><td class="num">4.92 px</td><td class="num">1.64×</td><td>Caution</td></tr>
+<tr><td class="num">f/11</td><td class="num">f/22.0</td><td class="num">29.5 µm</td><td class="num">6.77 px</td><td class="num">2.26×</td><td>Caution</td></tr>
+<tr><td class="num">f/16</td><td class="num">f/32.0</td><td class="num">42.9 µm</td><td class="num">9.85 px</td><td class="num">3.28×</td><td>Diffraction-limited</td></tr>
+<tr><td class="num">f/22</td><td class="num">f/44.0</td><td class="num">59.0 µm</td><td class="num">13.54 px</td><td class="num">4.51×</td><td>Diffraction-limited</td></tr>
+</tbody></table></div>
+      <p>Read a row against the camera dial: the marked f/5.6 in the first column behaves as effective f/11.2 at the sensor, the Airy disk is 15.0 µm, and the verdict is Balanced. At marked f/8 the Airy disk is 1.64 × the CoC (Caution), and at f/16 it is 3.28 × (Diffraction-limited).</p>
+
+      <h2>4. The balance limit for each sensor</h2>
+      <p>Where the balance zone ends depends on the CoC, which depends on the sensor's pixel pitch. The table gives the effective f-number at which the Airy disk reaches 1.5 × the CoC (the start of Caution) and the marked f-stop that corresponds to at 1:1 with P = 1.</p>
+      <div class="table-scroll"><table>
+<thead><tr><th>Sensor preset</th><th class="num">Pixel pitch</th><th class="num">CoC at 3 px</th><th class="num">Balance limit (effective f)</th><th class="num">Marked f at 1:1</th><th class="num">Classic CoC</th><th class="num">Balance limit (effective f)</th><th class="num">Marked f at 1:1</th></tr></thead>
+<tbody>
+<tr><td>Full frame 45 MP</td><td class="num">4.36 µm</td><td class="num">13.1 µm</td><td class="num">f/14.6</td><td class="num">f/7.3</td><td class="num">30.0 µm</td><td class="num">f/33.5</td><td class="num">f/16.8</td></tr>
+<tr><td>Full frame 24 MP</td><td class="num">6.00 µm</td><td class="num">18.0 µm</td><td class="num">f/20.1</td><td class="num">f/10.1</td><td class="num">30.0 µm</td><td class="num">f/33.5</td><td class="num">f/16.8</td></tr>
+<tr><td>APS-C Canon 24 MP</td><td class="num">3.72 µm</td><td class="num">11.2 µm</td><td class="num">f/12.5</td><td class="num">f/6.2</td><td class="num">19.0 µm</td><td class="num">f/21.2</td><td class="num">f/10.6</td></tr>
+<tr><td>APS-C 1.5× 26 MP</td><td class="num">3.77 µm</td><td class="num">11.3 µm</td><td class="num">f/12.6</td><td class="num">f/6.3</td><td class="num">20.0 µm</td><td class="num">f/22.4</td><td class="num">f/11.2</td></tr>
+<tr><td>Micro Four Thirds 20 MP</td><td class="num">3.34 µm</td><td class="num">10.0 µm</td><td class="num">f/11.2</td><td class="num">f/5.6</td><td class="num">15.0 µm</td><td class="num">f/16.8</td><td class="num">f/8.4</td></tr>
+<tr><td>1-inch 20 MP</td><td class="num">2.41 µm</td><td class="num">7.24 µm</td><td class="num">f/8.1</td><td class="num">f/4.0</td><td class="num">11.0 µm</td><td class="num">f/12.3</td><td class="num">f/6.1</td></tr>
+<tr><td>Medium format 102 MP</td><td class="num">3.76 µm</td><td class="num">11.3 µm</td><td class="num">f/12.6</td><td class="num">f/6.3</td><td class="num">37.0 µm</td><td class="num">f/41.4</td><td class="num">f/20.7</td></tr>
+</tbody></table></div>
+      <ul>
+        <li><strong>Full frame 45 MP, 3 px CoC:</strong> balanced up to effective f/14.6 — marked f/7.3 at 1:1. Stop down past f/8 and the calculator starts to warn.</li>
+        <li><strong>Full frame 24 MP, 3 px CoC:</strong> the bigger 18 µm CoC pushes the limit to effective f/20.1 (marked f/10.1) — more headroom per frame, because the sensor resolves less.</li>
+        <li><strong>APS-C 24–26 MP, 3 px:</strong> effective f/12.5–12.6, marked f/6.2–6.3 at 1:1.</li>
+        <li><strong>Micro Four Thirds 20 MP, 3 px:</strong> effective f/11.2, marked f/5.6 — exactly where many MFT macro shooters already work.</li>
+        <li><strong>1-inch 20 MP, 3 px:</strong> effective f/8.1, marked f/4.0. High-magnification stacks on small sensors need wide apertures.</li>
+        <li><strong>With the classic CoC</strong> (0.030 mm full frame, 0.020 mm APS-C, 0.015 mm MFT) the limits roughly double — full frame effective f/33.5 (marked f/16.8) — because a print-based CoC is far more forgiving than pixel-level inspection.</li>
+      </ul>
+
+      <h2>5. Classic DoF vs diffraction-limited (wave-optics) DoF</h2>
+      <div class="equation">DoF_classic = 2 × N_eff × CoC ÷ m²
+DoF_wave    = 4 × λ × N_eff² ÷ m² = 0.0022 × N_eff² ÷ m²       (λ = 0.00055 mm)</div>
+      <p>The classic formula comes from geometric optics and the CoC you choose. The wave-optics formula is the depth within which the wavefront error stays under ¼ λ — Zerene Stacker's criterion for “no focus banding whatever the sensor”. It is independent of CoC: it depends only on effective aperture and magnification. The two agree when <code>CoC ≈ 0.0011 × N_eff</code> (about the size of the Airy disk).</p>
+      <p>Zerene Stacker spaces slices with the <strong>larger</strong> of the two DoF figures: if you said a certain blur is acceptable, you must accept at least that much; and if the aperture cannot deliver it because diffraction sets a larger blur, the wave-optics figure governs. Here is what that does at 1:1 on a full frame with the classic 0.030 mm CoC:</p>
+      <div class="table-scroll"><table>
+<thead><tr><th class="num">Marked f-stop</th><th class="num">Effective f-number</th><th class="num">Classic DoF</th><th class="num">Wave-optics DoF</th><th class="num">Airy ÷ CoC (0.030 mm)</th><th>Spacing uses</th></tr></thead>
+<tbody>
+<tr><td class="num">f/2.8</td><td class="num">f/5.6</td><td class="num">0.336 mm</td><td class="num">0.069 mm</td><td class="num">0.25×</td><td>Classic (larger) · Not limiting</td></tr>
+<tr><td class="num">f/4</td><td class="num">f/8.0</td><td class="num">0.480 mm</td><td class="num">0.141 mm</td><td class="num">0.36×</td><td>Classic (larger) · Not limiting</td></tr>
+<tr><td class="num">f/5.6</td><td class="num">f/11.2</td><td class="num">0.672 mm</td><td class="num">0.276 mm</td><td class="num">0.50×</td><td>Classic (larger) · Not limiting</td></tr>
+<tr><td class="num">f/8</td><td class="num">f/16.0</td><td class="num">0.960 mm</td><td class="num">0.563 mm</td><td class="num">0.72×</td><td>Classic (larger) · Not limiting</td></tr>
+<tr><td class="num">f/11</td><td class="num">f/22.0</td><td class="num">1.32 mm</td><td class="num">1.06 mm</td><td class="num">0.98×</td><td>Classic (larger) · Balanced</td></tr>
+<tr><td class="num">f/16</td><td class="num">f/32.0</td><td class="num">1.92 mm</td><td class="num">2.25 mm</td><td class="num">1.43×</td><td>Wave-optics (larger) · Balanced</td></tr>
+<tr><td class="num">f/22</td><td class="num">f/44.0</td><td class="num">2.64 mm</td><td class="num">4.26 mm</td><td class="num">1.97×</td><td>Wave-optics (larger) · Caution</td></tr>
+</tbody></table></div>
+      <p>Notice the change at f/16–f/22: the wave-optics DoF overtakes the classic one and the recommended spacing grows faster than the aperture number. That does not mean f/22 is a good idea — the verdict column shows the Airy disk is already 1.43× (f/16) and 1.97× (f/22) the CoC. The spacing is larger because every frame is blurrier, not because the image is sharper.</p>
+
+      <h2>6. Does focus stacking overcome diffraction?</h2>
+      <p>No. Every frame in a stack is recorded through the same aperture and carries the same diffraction blur. Stacking solves <em>depth of field</em> — it combines the sharp regions of many frames — but the detail destroyed by diffraction is missing from every one of them. If the Airy disk is bigger than your CoC, the only fixes are to open the aperture and take more frames, or to accept a softer result. That is why the calculator pairs the diffraction verdict with the frame count on every row of its aperture table: the best aperture is a compromise between sharpness per frame (wider) and frames per millimetre (smaller aperture, up to the balance limit).</p>
+
+      <h2>7. Does a smaller sensor have worse diffraction?</h2>
+      <p>Diffraction depends on effective aperture and wavelength, not on sensor size directly. But the sensor's pixels decide how soon you see it: a 1-inch sensor's 2.41 µm pixels reach the 3-pixel limit at effective f/8.1, while a 45 MP full frame's 4.36 µm pixels hold out to f/14.6. In practice the smaller sensor also needs less magnification for the same framing and has a lower diffraction-limited f-number, so the two effects largely cancel. Cambridge in Colour puts it plainly: when two sensor sizes produce prints with the same diffraction-limited resolution, they have the same depth of field; the smaller sensor's advantage is a shorter exposure, not inherently more depth.</p>
+
+      <h2>8. Aperture picker by magnification and sensor</h2>
+      <p>The widest (largest-f-number) standard aperture that is still in the Balanced band (Airy ≤ 1.5 × CoC) with a pixel-based 3 px CoC, P = 1, and the step that follows at 30% overlap for a 10 mm deep subject:</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Sensor (3 px CoC)</th><th class="num">Magnification</th><th class="num">Best marked f-stop</th><th class="num">Effective f-number</th><th class="num">Airy ÷ CoC</th><th class="num">Step (30%)</th><th class="num">Frames for 10 mm</th></tr></thead>
+          <tbody>
+            <tr><td>Full frame 45 MP (13.1 µm)</td><td class="num">0.5×</td><td class="num">f/8</td><td class="num">f/12.0</td><td class="num">1.23×</td><td class="num">0.887 mm</td><td class="num">13</td></tr>
+            <tr><td>Full frame 45 MP (13.1 µm)</td><td class="num">1:1</td><td class="num">f/5.6</td><td class="num">f/11.2</td><td class="num">1.15×</td><td class="num">0.205 mm</td><td class="num">50</td></tr>
+            <tr><td>Full frame 45 MP (13.1 µm)</td><td class="num">2:1</td><td class="num">f/4</td><td class="num">f/12.0</td><td class="num">1.23×</td><td class="num">0.055 mm</td><td class="num">182</td></tr>
+            <tr><td>Full frame 45 MP (13.1 µm)</td><td class="num">3:1</td><td class="num">f/2.8</td><td class="num">f/11.2</td><td class="num">1.15×</td><td class="num">0.023 mm</td><td class="num">440</td></tr>
+            <tr><td>APS-C Canon 24 MP (11.2 µm)</td><td class="num">0.5×</td><td class="num">f/8</td><td class="num">f/12.0</td><td class="num">1.44×</td><td class="num">0.887 mm</td><td class="num">13</td></tr>
+            <tr><td>APS-C Canon 24 MP (11.2 µm)</td><td class="num">1:1</td><td class="num">f/5.6</td><td class="num">f/11.2</td><td class="num">1.35×</td><td class="num">0.193 mm</td><td class="num">53</td></tr>
+            <tr><td>APS-C Canon 24 MP (11.2 µm)</td><td class="num">2:1</td><td class="num">f/4</td><td class="num">f/12.0</td><td class="num">1.44×</td><td class="num">0.055 mm</td><td class="num">182</td></tr>
+            <tr><td>APS-C Canon 24 MP (11.2 µm)</td><td class="num">3:1</td><td class="num">f/2.8</td><td class="num">f/11.2</td><td class="num">1.35×</td><td class="num">0.021 mm</td><td class="num">467</td></tr>
+            <tr><td>Micro Four Thirds 20 MP (10.0 µm)</td><td class="num">0.5×</td><td class="num">f/5.6</td><td class="num">f/8.4</td><td class="num">1.13×</td><td class="num">0.471 mm</td><td class="num">23</td></tr>
+            <tr><td>Micro Four Thirds 20 MP (10.0 µm)</td><td class="num">1:1</td><td class="num">f/4</td><td class="num">f/8.0</td><td class="num">1.07×</td><td class="num">0.112 mm</td><td class="num">91</td></tr>
+            <tr><td>Micro Four Thirds 20 MP (10.0 µm)</td><td class="num">2:1</td><td class="num">f/2.8</td><td class="num">f/8.4</td><td class="num">1.13×</td><td class="num">0.029 mm</td><td class="num">341</td></tr>
+            <tr><td>Micro Four Thirds 20 MP (10.0 µm)</td><td class="num">3:1</td><td class="num">none — f/2.8 is 1.50×</td><td class="num">f/11.2</td><td class="num">1.50×</td><td class="num">—</td><td class="num">—</td></tr>
+          </tbody>
+          <caption>“Best” = widest standard aperture with Airy ÷ CoC ≤ 1.5 (the Balanced band). Frames at 30% overlap and 3 s per frame; note how fast the count grows — at 2:1 and beyond, a wider aperture is the only way to keep a stack practical.</caption>
+        </table>
+      </div>
+      <p class="small-muted">When even the widest aperture is flagged, the lens cannot deliver pixel-level sharpness at that magnification on that sensor; macro shooters then accept a softer per-frame image (often 0.5–0.75 mm CoC works after downsampling) or use a lower-magnification setup and crop.</p>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details open>
+          <summary>What is the effective aperture at 1:1 magnification?</summary>
+          <p>With pupil magnification P = 1, N_eff = N × (1 + 1) = 2N: f/2.8 behaves as f/5.6, f/4 as f/8, f/5.6 as f/11.2, f/8 as f/16 and f/11 as f/22. If P = 0.5, as with some long telephoto macros, f/8 at 1:1 becomes f/24. Modern Nikon Z micro lenses display the effective f-number directly on the camera.</p>
+        </details>
+        <details>
+          <summary>How do I find the pupil magnification of my lens?</summary>
+          <p>Pupil magnification P is the exit pupil diameter divided by the entrance pupil diameter. You can estimate it by looking into the front and rear of the lens at the aperture and comparing the apparent opening sizes, or from lens documentation; it is rarely published and changes with focus distance. Symmetric and normal lenses are about 1; telephoto macros are typically 0.4–0.7 (the Canon 180 mm f/3.5L is about 0.5 at 1:1 and the Nikon 200 mm f/4 micro about 0.5); retrofocus wide-angles can be around 2. If you do not know it, 1.0 is the standard estimate, and for 50–60 mm macro lenses the error is small.</p>
+        </details>
+        <details>
+          <summary>At what f-stop does diffraction start in macro photography?</summary>
+          <p>There is no single f-stop: it depends on the effective aperture and on your circle of confusion. On a 45 MP full frame with a 3 px CoC (13.1 µm) at 1:1, the Airy disk is 15.0 µm (1.15 × the CoC) at f/5.6, which is effective f/11.2; the Airy disk equals the CoC at marked f/4.9 (effective f/9.8); the classic and wave-optics DoF cross near marked f/6; caution starts at marked f/7.3 (effective f/14.6, Airy = 1.5 × CoC); and at marked f/16 (effective f/32) the Airy disk is 42.9 µm, 3.28 × the CoC. Diffraction comes on gradually, so these are planning thresholds rather than a switch.</p>
+        </details>
+        <details>
+          <summary>Why does my Nikon show a different f-number than I set?</summary>
+          <p>Modern Nikon Z cameras with micro lenses report the effective f-number on the display as you focus closer: the number grows because it is already corrected for magnification. Most DSLR and other mirrorless systems show the marked f-number instead. In the calculator, tick the camera-displays-effective-f-number box when your camera behaves like the Nikon, and enter that number; otherwise enter the marked f-number on the lens.</p>
+        </details>
+        <details>
+          <summary>Does focus stacking remove diffraction blur?</summary>
+          <p>No. Focus stacking picks the sharpest parts of several frames, but every frame is recorded through the same aperture and carries the same diffraction blur. If the Airy disk is larger than your acceptable CoC, open the aperture (a smaller f-number) and take more frames, or accept a softer result. Stacking helps depth of field, not diffraction.</p>
+        </details>
+        <details>
+          <summary>Is diffraction worse on a smaller sensor?</summary>
+          <p>Diffraction depends on effective aperture and wavelength, not on sensor size directly. A smaller sensor has smaller pixels and a smaller CoC, so the same Airy disk occupies more pixels and you reach the diffraction-limited f-number at a smaller marked f-stop: for a 3 px CoC, a 1-inch sensor is at its balance limit by about f/4 at 1:1. But a smaller sensor also needs less magnification for the same framing and reaches its diffraction limit at a lower f-number; Cambridge in Colour notes that when two sensor sizes produce prints with the same diffraction-limited resolution, they have the same depth of field.</p>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="/focus-stacking-calculator/"><div class="t">Macro Focus Stacking Calculator</div><div class="d">Effective aperture, DoF, step size, frames and a diffraction warning for your own camera and subject.</div></a>
+        <a href="/guides/focus-stacking-step-size-chart.html"><div class="t">Focus stacking step size chart</div><div class="d">DoF and step by magnification, aperture and overlap — with frame counts and worked examples.</div></a>
+        <a href="/book-spine-calculator/"><div class="t">Book Spine Width &amp; Cover Calculator</div><div class="d">Tool #1 on the shelf — spine, full cover and 300 DPI pixels for KDP, IngramSpark and Lulu.</div></a>
+      </div>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.zerenesystems.com/cms/stacker/docs/dofcalculator" rel="nofollow noopener" target="_blank">Zerene Stacker — DOF Calculator</a> (effective aperture with pupil ratio, classic vs wave-optics DoF, max-of-two step rule, CoC ≈ 1/1200 of sensor width; last modified 2023-02-22)</li>
+        <li><a href="https://zerenesystems.com/cms/stacker/docs/tables/macromicrodof" rel="nofollow noopener" target="_blank">Zerene Stacker — DOF Estimates for Macro/Micro</a> (0.0022·N_eff²/m², ¼-λ wavefront error, 2× pixel pitch guidance; last modified 2024-12-27)</li>
+        <li><a href="https://www.cambridgeincolour.com/tutorials/macro-lenses.htm" rel="nofollow noopener" target="_blank">Cambridge in Colour — Macro Camera Lenses</a> (N_eff = N·(1 + m/P); Canon 180 mm f/3.5L P ≈ 0.5 at 1:1; Nikon effective f-stop display; sensor-size and DoF note)</li>
+        <li><a href="https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm" rel="nofollow noopener" target="_blank">Cambridge in Colour — Lens Diffraction &amp; Photography</a> (Airy disk 2.44·λ·N; 550 nm; 2–3 px before diffraction limits resolution; gradual onset)</li>
+        <li><a href="https://www.coinimaging.com/effap_pupil.html" rel="nofollow noopener" target="_blank">coinimaging.com — Effective aperture and the exit pupil</a> and <a href="https://www.coinimaging.com/pupillary_magnification.html" rel="nofollow noopener" target="_blank">Pupillary Magnification</a> (N′ = N·((m/P) + 1); telephoto ≈ 0.5, retrofocus wide ≈ 2)</li>
+        <li><a href="https://www.photomacrography.net/forum/viewtopic.php?t=8895" rel="nofollow noopener" target="_blank">photomacrography.net — FAQ: What is “pupil ratio” and why would I care?</a> (pupil ratio definition and reversed-lens formula)</li>
+        <li><a href="http://www.photomacrography.net/forum/viewtopic.php?t=19756" rel="nofollow noopener" target="_blank">photomacrography.net — “A new way of thinking and calculating about DOF”</a> (TDOF = λ·4·f_eff²/m²)</li>
+        <li><a href="https://en.wikipedia.org/wiki/Pupil_magnification" rel="nofollow noopener" target="_blank">Wikipedia — Pupil magnification</a> (exit pupil ÷ entrance pupil)</li>
+      </ul>
+      <p style="font-size:.88rem;color:var(--muted)">Figures verified December 19, 2026. N_eff is derived from the exit pupil; the thresholds are planning aids built from published optics, not a promise for every lens. Test your own aperture series before a long stack.</p>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--ink)">ToolShelf</strong>
+        <p style="margin:.4rem 0 0;max-width:38ch">Free, precise calculators and reference tools for people who make and sell things — print books and macro photography.</p>
+      </div>
+      <div>
+        <h4>Tools &amp; guides</h4>
+        <a href="/book-spine-calculator/">Spine &amp; cover calculator</a>
+        <a href="/focus-stacking-calculator/">Focus stacking calculator</a>
+        <a href="/guides/focus-stacking-step-size-chart.html">Step size chart</a>
+        <a href="/guides/macro-diffraction-effective-aperture.html">Effective aperture &amp; diffraction</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-legal">© 2026 ToolShelf. Independent reference tool — not affiliated with Zerene Stacker, Nikon, Canon, Sony or any camera maker. Formulas verified December 19, 2026; always test on your own lens and camera.</div>
+  </div>
+</footer>
+</body>
+</html>

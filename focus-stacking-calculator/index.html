@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macro Focus Stacking Calculator — DoF, Step Size &amp; Frames (2026)</title>
+<meta name="description" content="Free macro focus stacking calculator: effective aperture, depth of field, recommended step size and the frames you need for any magnification and sensor — with diffraction warnings and a live stack diagram.">
+<link rel="canonical" href="https://100412.github.io/focus-stacking-calculator/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Macro Focus Stacking Calculator — DoF, Step Size &amp; Frames">
+<meta property="og:description" content="Calculate effective aperture, depth of field per frame, step size and frames for macro focus stacking — with diffraction warnings.">
+<meta property="og:url" content="https://100412.github.io/focus-stacking-calculator/">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Macro Focus Stacking Calculator",
+      "url": "https://100412.github.io/focus-stacking-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Calculate effective aperture, depth of field per frame, recommended focus step, frames needed and diffraction warnings for macro focus stacking, with a live sensor-to-slice diagram.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isPartOf": { "@type": "WebSite", "name": "ToolShelf", "url": "https://100412.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://100412.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Macro Focus Stacking Calculator", "item": "https://100412.github.io/focus-stacking-calculator/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How do I calculate the step size for macro focus stacking?", "acceptedAnswer": { "@type": "Answer", "text": "Work out the depth of field of one frame — DoF = 2 × N_eff × CoC ÷ m² — then move a little less than that between frames: step = DoF × (1 − overlap). At 30% overlap the step is 70% of the DoF. For example, at 1:1 on a 45 MP full-frame camera at f/5.6 (effective f/11.2) with a 3-pixel CoC (13.1 µm), each frame has about 0.293 mm of DoF and the recommended step is about 0.205 mm. Use the calculator above for your own magnification and sensor." } },
+        { "@type": "Question", "name": "How many photos do I need for focus stacking?", "acceptedAnswer": { "@type": "Answer", "text": "Frames = ⌈subject depth ÷ step⌉ + 1. A 10 mm subject at a 0.205 mm step needs ⌈10 ÷ 0.205⌉ + 1 = 50 frames. The +1 covers the first slice, and the count is slightly conservative; add one or two boundary frames if your rail is not repeatable. Deeper subjects, higher magnification and more overlap all increase the frame count quickly." } },
+        { "@type": "Question", "name": "What is effective aperture in macro photography?", "acceptedAnswer": { "@type": "Answer", "text": "Effective aperture is the working f-number at the sensor once close focus is taken into account: N_eff = N × (1 + m / P), where N is the marked f-number, m is magnification and P is pupil magnification (1 for a symmetric lens). At 1:1 with P = 1 the effective f-number is twice the marked one — f/5.6 behaves like f/11.2 — so exposure, depth of field and diffraction all follow N_eff, not the number on the dial." } },
+        { "@type": "Question", "name": "Why does opening the aperture sometimes give sharper stacks?", "acceptedAnswer": { "@type": "Answer", "text": "Because every frame in a stack carries the same diffraction blur. Once the Airy disk (2.44 × λ × N_eff) grows past your CoC, stopping down further adds softness to every frame, and stacking cannot recover detail that diffraction removed. Opening one stop and adding more frames usually gives a sharper final image than relying on extra depth per frame." } },
+        { "@type": "Question", "name": "What circle of confusion should I use for focus stacking?", "acceptedAnswer": { "@type": "Answer", "text": "For pixel-level sharpness use 2–3 pixels of blur × your sensor's pixel pitch — for example 3 × 4.36 µm = 13.1 µm on a 45 MP full-frame camera. A classic print-based CoC such as 0.030 mm (full frame), 0.020 mm (APS-C) or 0.015 mm (Micro Four Thirds) is roughly 1/1200 of sensor width and suits normal prints, but it is much more forgiving than a stacked image viewed at 100%." } },
+        { "@type": "Question", "name": "How much overlap should I use between focus slices?", "acceptedAnswer": { "@type": "Answer", "text": "20–30% is a common starting range (step equal to 70–80% of DoF). Use 40–50% when magnification is high, the rail is imprecise, or the subject has fine texture; 0% leaves no safety margin. Beyond about 50% you are mostly buying tolerance for rail error rather than visible sharpness, and the frame count climbs steeply." } },
+        { "@type": "Question", "name": "Does pupil magnification matter for macro depth of field?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, for long telephoto macros and asymmetric lenses. Pupil magnification P is the exit pupil diameter divided by the entrance pupil diameter: about 1 for symmetric and normal lenses, below 1 for telephoto designs (the Canon 180 mm f/3.5L macro is about 0.5 at 1:1), above 1 for retrofocus wide-angles. If you do not know P, 1.0 is the standard estimate. Note that some modern cameras, such as Nikon Z bodies with micro lenses, display the effective f-number directly; tick that box and P is not applied." } },
+        { "@type": "Question", "name": "Why does my camera show a different f-number than I set?", "acceptedAnswer": { "@type": "Answer", "text": "Modern Nikon mirrorless cameras (and some other systems) report the effective f-number on the display as you focus closer, so what you see is already compensated for magnification. Canon, Sony and most DSLR systems show the marked f-number. If your camera displays a number that grows as you focus closer, enter it with the camera-displays-effective-f-number box ticked; otherwise enter the marked f-number set on the lens." } },
+        { "@type": "Question", "name": "How many megapixels or which sensor preset should I choose?", "acceptedAnswer": { "@type": "Answer", "text": "Pick the preset that matches the camera and resolution you will actually shoot, because pixel pitch = sensor width ÷ image width. A 45 MP full frame has 4.36 µm pixels and a 13.1 µm CoC at 3 px; a 24 MP full frame has 6.0 µm pixels and an 18.0 µm CoC. For a camera or crop not listed — or if you cropped in camera — choose Custom sensor and enter the sensor width, height, image width in pixels and classic CoC." } },
+        { "@type": "Question", "name": "Should I use a focus rail or the lens focus ring for stacking?", "acceptedAnswer": { "@type": "Answer", "text": "At high magnification a focusing rail keeps magnification and framing constant and turns the step in millimetres into a direct rail move. Turning the focus ring changes focus by changing extension or moving internal elements (focus breathing), which changes magnification and sometimes the effective aperture between frames, so the step in millimetres is only approximate and the stacking software has to rescale each frame. A rail is the safer choice at 1:1 and beyond." } },
+        { "@type": "Question", "name": "Does focus stacking overcome diffraction?", "acceptedAnswer": { "@type": "Answer", "text": "No. Stacking combines the sharpest parts of several frames, but each frame is recorded through the same aperture and carries the same diffraction blur. If the Airy disk is larger than your acceptable circle of confusion, open the aperture (a smaller f-number) and take more frames, or accept a softer result. The calculator's diffraction warning and the aperture comparison table show the trade-off directly." } },
+        { "@type": "Question", "name": "Are the formulas here accurate for every lens?", "acceptedAnswer": { "@type": "Answer", "text": "They are the standard close-up optics used by Zerene Stacker, Cambridge in Colour and PhotoPills: N_eff = N × (1 + m / P), classic DoF = 2 × N_eff × CoC ÷ m², wave-optics DoF = 0.0022 × N_eff² ÷ m² and Airy disk = 2.44 × λ × N_eff. Real lenses add field curvature, focus breathing, aberrations and rail error, so treat the numbers as a well-founded plan — shoot a short test stack and adjust the step by ±20–30%. Formulas verified December 19, 2026." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4" fill="#2f4bd8"/><rect x="9" y="8" width="5" height="16" rx="1" fill="#fff"/><rect x="16" y="8" width="4" height="16" rx="1" fill="#c7d2fe"/><rect x="22" y="8" width="2" height="16" rx="1" fill="#c7d2fe"/></svg>
+      ToolShelf
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/book-spine-calculator/">Spine Calculator</a>
+      <a href="/focus-stacking-calculator/" aria-current="page">Focus Stacking</a>
+      <a href="/guides/focus-stacking-step-size-chart.html">Step Chart</a>
+      <a href="/guides/macro-diffraction-effective-aperture.html">Diffraction Guide</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span>Macro Focus Stacking Calculator</nav>
+
+    <section class="hero">
+      <span class="eyebrow">Free macro photography tool</span>
+      <h1>Macro Focus Stacking Calculator</h1>
+      <p class="lead">Work out the <strong>effective aperture</strong>, <strong>depth of field per frame</strong>, <strong>recommended step size</strong> and <strong>frames you need</strong> to stack a subject — for any magnification, aperture and sensor — with a diffraction warning before you commit to a 300-frame shoot.</p>
+      <div class="hero-meta">
+        <span><i class="dot"></i>Formulas verified December 19, 2026</span>
+        <span>7 sensor presets · URL shareable</span>
+        <span>No sign-up, nothing uploaded</span>
+      </div>
+    </section>
+
+    <section id="calculator" class="calc-grid" aria-label="Macro focus stacking calculator">
+      <!-- ===== INPUTS ===== -->
+      <div class="card calc-inputs">
+        <h2 style="font-size:1.1rem;margin-bottom:.9rem">Your setup</h2>
+
+        <div class="field">
+          <label for="sensor">Camera sensor</label>
+          <select id="sensor"></select>
+          <div class="hint" id="sensorHint"></div>
+        </div>
+
+        <div class="sub-grid" id="customFields" hidden>
+          <div class="row-2">
+            <div class="field">
+              <label for="sensorW">Sensor width (mm)</label>
+              <input type="number" id="sensorW" min="1" step="0.1" inputmode="decimal" value="36">
+            </div>
+            <div class="field">
+              <label for="sensorH">Sensor height (mm)</label>
+              <input type="number" id="sensorH" min="1" step="0.1" inputmode="decimal" value="24">
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="sensorPx">Image width (px)</label>
+              <input type="number" id="sensorPx" min="100" step="1" inputmode="numeric" value="8256">
+            </div>
+            <div class="field">
+              <label for="sensorCoc">Classic CoC (mm)</label>
+              <input type="number" id="sensorCoc" min="0.001" step="0.001" inputmode="decimal" value="0.030">
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mag">Magnification — or enter the frame width you measured</label>
+          <div class="row-2">
+            <div>
+              <input type="number" id="mag" min="0.01" max="100" step="0.01" inputmode="decimal" value="1" aria-label="Magnification (times life size)">
+              <div class="hint">Magnification (×) · 1 = 1:1</div>
+            </div>
+            <div>
+              <input type="number" id="frameW" min="0.01" step="0.1" inputmode="decimal" value="36" aria-label="Frame width at the subject in millimetres">
+              <div class="hint">Frame width at subject (mm)</div>
+            </div>
+          </div>
+          <div class="hint" id="magHint"></div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="aperture">Aperture (f-number)</label>
+            <input type="number" id="aperture" list="apList" min="0.7" max="128" step="0.1" inputmode="decimal" value="5.6">
+            <datalist id="apList">
+              <option value="2"></option><option value="2.8"></option><option value="4"></option><option value="5.6"></option>
+              <option value="8"></option><option value="11"></option><option value="16"></option><option value="22"></option><option value="32"></option>
+            </datalist>
+            <div class="hint">The f-number set on the camera (marked, not corrected for magnification).</div>
+          </div>
+          <div class="field">
+            <label for="pupil">Pupil magnification (P)</label>
+            <input type="number" id="pupil" min="0.1" max="5" step="0.05" inputmode="decimal" value="1">
+            <div class="hint">Exit pupil ÷ entrance pupil. 1.0 is the symmetric-lens estimate; long telephoto macros are often 0.4–0.7.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="check-row" for="effMode"><input type="checkbox" id="effMode"> My camera already displays the effective f-number (e.g. Nikon Z micro lenses)</label>
+          <div class="hint" style="margin-left:1.85rem">Tick this and the aperture above is used directly as N<sub>eff</sub>; pupil magnification is then ignored.</div>
+        </div>
+
+        <div class="field">
+          <label for="cocMode">Circle of confusion (CoC) basis</label>
+          <select id="cocMode">
+            <option value="pixel">Pixel-based — blur tolerance × pixel pitch (recommended)</option>
+            <option value="classic">Classic print-based CoC for the sensor</option>
+            <option value="custom">Custom CoC (mm)</option>
+          </select>
+        </div>
+
+        <div class="field" id="cocPxField">
+          <label for="cocPx">Blur tolerance (pixels)</label>
+          <input type="number" id="cocPx" min="0.5" max="10" step="0.5" inputmode="decimal" value="3">
+          <div class="hint" id="cocPxHint"></div>
+        </div>
+
+        <div class="field" id="cocClassicField" hidden>
+          <div class="hint" id="cocClassicHint"></div>
+        </div>
+
+        <div class="field" id="cocCustomField" hidden>
+          <label for="cocCustom">Custom CoC (mm)</label>
+          <input type="number" id="cocCustom" min="0.001" max="0.2" step="0.001" inputmode="decimal" value="0.02">
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="depth">Subject depth to cover (mm)</label>
+            <input type="number" id="depth" min="0.01" step="0.1" inputmode="decimal" value="10">
+            <div class="hint">Front-to-back distance that must be sharp.</div>
+          </div>
+          <div class="field">
+            <label for="overlap">Overlap between slices (%)</label>
+            <input type="number" id="overlap" min="0" max="90" step="5" inputmode="numeric" value="30">
+            <div class="hint" id="overlapHint"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="seconds">Seconds per frame (rail settle + shutter)</label>
+          <input type="number" id="seconds" min="0" step="0.5" inputmode="decimal" value="3">
+          <div class="hint">Only used for the shooting-time estimate.</div>
+        </div>
+
+        <p class="hint" style="margin-bottom:0">Results update as you type. The calculator runs entirely in your browser; your setup is written to the page URL so you can bookmark or share it.</p>
+      </div>
+
+      <!-- ===== RESULTS ===== -->
+      <div class="card sticky-col" aria-live="polite">
+        <div class="result-headline">
+          <div class="metric">
+            <div class="k">Recommended step</div>
+            <div class="v" id="resStep">—</div>
+            <div class="s" id="resStepSub"></div>
+          </div>
+          <div class="metric alt">
+            <div class="k">Frames needed</div>
+            <div class="v" id="resFrames">—</div>
+            <div class="s" id="resFramesSub"></div>
+          </div>
+        </div>
+
+        <div class="notices" id="notices"></div>
+        <div class="detail-grid" id="details"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="copyBtn">Copy settings summary</button>
+          <button type="button" class="btn btn-ghost" id="linkBtn">Copy share link</button>
+        </div>
+        <div class="copy-feedback" id="copyFeedback" role="status"></div>
+
+        <div class="diagram-wrap">
+          <div id="diagram"></div>
+          <div class="legend">
+            <span><i style="background:#c7d2fe"></i>Focus slice (DoF per frame)</span>
+            <span><i style="background:#b45309;opacity:.35"></i>Overlap between neighbours</span>
+            <span><i style="background:#1e35a8"></i>First frame</span>
+            <span><i style="background:#b45309"></i>Last frame</span>
+          </div>
+          <p class="diagram-cap">Schematic, drawn to scale across the subject depth. The zoom strip shows the first frames: each frame’s sharp zone is the classic or diffraction-limited DoF (whichever is larger), shifted by the step. Frames = ⌈subject depth ÷ step⌉ + 1 — a slightly conservative count; add one or two boundary frames if your rail is not repeatable.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== APERTURE COMPARISON ===== -->
+    <section class="section" aria-label="Aperture comparison">
+      <div class="card">
+        <h2 style="font-size:1.2rem">Aperture comparison for this setup</h2>
+        <p class="small-muted" style="margin-top:-.3rem">Every standard full stop, computed with your magnification, CoC, pupil magnification, subject depth and overlap. Look for the row where the diffraction verdict is still green while the frame count stays practical — that is usually the best aperture for the stack.</p>
+        <div class="table-scroll">
+          <table class="ap-table">
+            <thead><tr><th class="num">Aperture</th><th class="num">Effective</th><th class="num">DoF / frame</th><th class="num">Step</th><th class="num">Frames</th><th class="num">Airy disk</th><th>Diffraction</th><th class="num">Use</th></tr></thead>
+            <tbody id="apBody"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="apNote" style="margin-bottom:0"></p>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section prose">
+      <h2 id="how-it-works">How the calculator works</h2>
+      <p>Focus stacking turns a razor-thin depth of field into a deep, sharp image by photographing a series of slices at different focus distances and merging the sharpest parts. Three numbers decide whether the stack succeeds: how thick each slice really is (<strong>DoF</strong>), how far to move between frames (<strong>step</strong>), and <strong>how many frames</strong> that takes. All three change with magnification, because a lens focused close behaves as if it had a much smaller aperture than the f-number on the dial.</p>
+
+      <h3>1. Magnification</h3>
+      <div class="equation">m = sensor width ÷ frame width at the subject</div>
+      <p>Measure the width of a ruler that fills the frame — or divide the sensor width by the subject width you have framed. A magnification of 1.0 is life size (1:1); 2.0 is 2:1; 0.5 is 1:2. The two fields in the calculator are linked: type either one and the other follows.</p>
+
+      <h3>2. Effective aperture</h3>
+      <div class="equation">N_eff = N × (1 + m / P)</div>
+      <p><code>N</code> is the f-number marked on the lens, <code>m</code> is magnification and <code>P</code> is <strong>pupil magnification</strong> — the exit pupil diameter divided by the entrance pupil diameter. For a symmetric or normal lens <code>P ≈ 1</code>, which gives the familiar <code>N_eff = N × (1 + m)</code>: at 1:1 the effective f-number is twice the marked one, so f/5.6 behaves like f/11.2 (two stops). Long telephoto macro lenses are asymmetric (<code>P &lt; 1</code>; the Canon 180 mm f/3.5L macro is about 0.5 at 1:1) and wide or retrofocus designs are <code>P &gt; 1</code>. If you do not know P, leave it at 1.0 — the calculator notes that it is an estimate. Some modern cameras (Nikon Z bodies with micro lenses, and some fixed-lens compacts) display the <em>effective</em> f-number directly as you focus closer; tick the box and the aperture you enter is used as <code>N_eff</code>.</p>
+
+      <h3>3. Circle of confusion (CoC)</h3>
+      <div class="equation">pixel pitch = sensor width ÷ image width in pixels
+CoC = blur tolerance (px) × pixel pitch      (pixel-based mode)</div>
+      <p>CoC is the blur you are willing to accept as "sharp". A stacked macro photograph is almost always examined at 100% on screen, so the calculator default is pixel-based: 3 pixels × the sensor's pixel pitch, the upper end of Zerene Stacker's recommendation of "no more than 3 pixels for sharpest images" (with 2 px being stricter). The classic print-based values — about 1/1200 of sensor width: 0.030 mm full frame, 0.020 mm APS-C, 0.015 mm Micro Four Thirds — are also available and suit ordinary prints, but they are much more forgiving.</p>
+
+      <h3>4. Depth of field per frame (classic)</h3>
+      <div class="equation">DoF = 2 × N_eff × CoC ÷ m²</div>
+      <p>This is the total front-to-back depth that looks acceptably sharp in one frame. In the close-up range the depth is essentially symmetric in front of and behind the focus plane and independent of focal length at a given magnification (Cambridge in Colour). Note the <code>m²</code> in the denominator: doubling magnification quarters the depth of field.</p>
+
+      <h3>5. Diffraction-limited depth of field (wave optics)</h3>
+      <div class="equation">DoF_wave = 4 × λ × N_eff² ÷ m² = 0.0022 × N_eff² ÷ m²      (λ = 0.00055 mm, green light)</div>
+      <p>Geometric optics ignores diffraction. The wave-optics figure is the depth within which the wavefront error stays under ¼ λ, the criterion Zerene Stacker uses to guarantee no focus banding whatever the sensor. The two figures agree when <code>CoC ≈ 0.0011 × N_eff</code> — i.e. when the CoC is about the size of the Airy disk. Like Zerene's calculator, this tool spaces slices with the <strong>larger</strong> of the classic and wave-optics DoF: if the aperture cannot actually deliver the CoC you asked for, the diffraction figure is the real slice.</p>
+
+      <h3>6. Recommended step and frames</h3>
+      <div class="equation">Step = DoF_used × (1 − overlap ÷ 100)
+Frames = ⌈subject depth ÷ step⌉ + 1</div>
+      <p>Overlap is the safety margin between neighbouring slices. 20–30% (step = 80–70% of DoF) is a common working range: PhotoPills uses a 20% overlap (step × 0.8), and Zerene notes that many people like about 0.7× its table values. The extra frame in the count covers the first slice; the formula is slightly conservative, so add one or two boundary frames if your rail is not repeatable. Total travel is <code>(frames − 1) × step</code>, and the shooting-time estimate is <code>frames × seconds per frame</code>.</p>
+      <div class="callout">
+        <strong>Worked default:</strong> full-frame 45 MP, 3 px CoC (13.1 µm), 1:1 at f/5.6 → N<sub>eff</sub> f/11.2 → classic DoF 0.293 mm (wave 0.276 mm) → 30% overlap → <strong>step 0.205 mm</strong> → 10 mm depth → <strong>50 frames</strong>, 10.05 mm of rail travel, about 2 min 30 s at 3 s per frame. The Airy disk is 15.0 µm (3.45 px), 1.15 × the CoC — right at the diffraction balance point.
+      </div>
+
+      <h3>7. Diffraction warning</h3>
+      <div class="equation">Airy disk diameter = 2.44 × λ × N_eff = 1.342 µm × N_eff      (λ = 550 nm)
+Airy ÷ CoC  ≤ 0.8  → not limiting · 0.8–1.5 → balanced · 1.5–3 → caution · &gt; 3 → diffraction-limited</div>
+      <p>The Airy disk is the diffraction blur of a point of light. Comparing it with your CoC gives a planning verdict: up to 0.8 × CoC diffraction is well below your tolerance; around 0.8–1.5 × the aperture is at the balance point (Zerene calls this "near optimum"); past 1.5 × every frame is softened by diffraction and stopping down further only makes it worse; past 3 × the image is heavily diffraction-limited. The thresholds are empirical band edges, not a switch — diffraction comes on gradually (Cambridge in Colour), and its calculator treats an Airy disk of about 2–3 pixels as the practical resolution limit.</p>
+
+      <h3>Assumptions and limits</h3>
+      <ul>
+        <li>Paraxial close-up model with a symmetric zone of sharpness; thin-lens/pupil magnification model; magnification is assumed constant as the rail moves.</li>
+        <li>Lens aberrations, field curvature, focus breathing, rail backlash, vibration and subject movement are not modelled — a short test stack at the computed step is still the final authority.</li>
+        <li>At 10× and beyond, a microscope objective's numerical aperture (NA) describes the optics better than f-numbers do.</li>
+        <li>For pupil magnification below 1 the effective aperture, Airy disk and DoF are all larger than the P = 1 estimate — enter the lens's P if you know it.</li>
+      </ul>
+    </section>
+
+    <!-- ===== WORKED EXAMPLES ===== -->
+    <section class="section prose">
+      <h2 id="examples">Worked examples</h2>
+      <p>Three setups that come up often, worked through the same engine as the calculator. Change the fields above to match your own camera and subject.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Setup</th><th class="num">N<sub>eff</sub></th><th class="num">CoC</th><th class="num">DoF / frame</th><th class="num">Step (30%)</th><th class="num">Frames</th><th>Diffraction</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>A.</strong> Full frame 45 MP · 1:1 · f/5.6 · P 1.0 · pixel 3 px · 10 mm depth</td>
+              <td class="num">f/11.2</td><td class="num">13.1 µm</td><td class="num">0.293 mm</td><td class="num">0.205 mm</td><td class="num">50</td>
+              <td>15.0 µm (3.45 px) = 1.15 × CoC · <span class="pill ok">Balanced</span></td>
+            </tr>
+            <tr>
+              <td><strong>B.</strong> APS-C Canon 24 MP · 2:1 · f/8 · P 1.0 · pixel 3 px · 10 mm depth</td>
+              <td class="num">f/24.0</td><td class="num">11.2 µm</td><td class="num">0.134 mm</td><td class="num">0.222 mm</td><td class="num">47</td>
+              <td>32.2 µm (8.67 px) = 2.89 × CoC · <span class="pill warn">Caution</span> — spacing uses the wave-optics DoF 0.317 mm</td>
+            </tr>
+            <tr>
+              <td><strong>C.</strong> APS-C 1.5× 26 MP · 0.5× · f/5.6 · P 1.0 · classic CoC 0.020 mm · 30 mm depth</td>
+              <td class="num">f/8.4</td><td class="num">20.0 µm</td><td class="num">1.34 mm</td><td class="num">0.941 mm</td><td class="num">33</td>
+              <td>11.3 µm (2.99 px) = 0.56 × CoC · <span class="pill ok">Not limiting</span></td>
+            </tr>
+            <tr>
+              <td><strong>D.</strong> Full frame 45 MP · 1:1 · f/11 · P 0.5 (telephoto macro) · classic CoC 0.030 mm · 10 mm depth</td>
+              <td class="num">f/33.0</td><td class="num">30.0 µm</td><td class="num">1.98 mm</td><td class="num">1.68 mm</td><td class="num">7</td>
+              <td>44.3 µm (10.16 px) = 1.48 × CoC · <span class="pill ok">Balanced</span> — spacing uses the wave-optics DoF 2.40 mm</td>
+            </tr>
+          </tbody>
+          <caption>All four use 30% overlap and 3 s per frame. Example B shows why high magnification forces a wide aperture: at 2:1, f/8 is already an effective f/24 and the Airy disk is nearly three times the 3-pixel CoC.</caption>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== STEP SIZE CHART ===== -->
+    <section class="section prose">
+      <h2 id="step-chart">Focus stacking step size chart (mm)</h2>
+      <p>Recommended step at <strong>30% overlap</strong> for a full-frame 45 MP camera with a pixel-based 3 px CoC (13.1 µm), pupil magnification 1.0. Magnification runs down the left, the marked aperture across the top. Cells marked <strong>†</strong> are past the diffraction balance point (Airy disk more than 1.5 × the CoC): the step is shown by the wave-optics rule, but the better move is to open the aperture and take more frames.</p>
+      <div class="table-scroll"><table>
+<thead><tr><th class="num">Magnification</th><th class="num">f/2.8</th><th class="num">f/4</th><th class="num">f/5.6</th><th class="num">f/8</th><th class="num">f/11</th><th class="num">f/16</th><th class="num">f/22</th></tr></thead>
+<tbody>
+<tr><td class="num">0.25× (1:4)</td><td class="num">1.03 mm</td><td class="num">1.47 mm</td><td class="num">2.05 mm</td><td class="num">2.93 mm</td><td class="num">4.66 mm</td><td class="num">9.86 mm †</td><td class="num">18.6 mm †</td></tr>
+<tr><td class="num">0.5× (1:2)</td><td class="num">0.308 mm</td><td class="num">0.440 mm</td><td class="num">0.615 mm</td><td class="num">0.887 mm</td><td class="num">1.68 mm †</td><td class="num">3.55 mm †</td><td class="num">6.71 mm †</td></tr>
+<tr><td class="num">1:1</td><td class="num">0.103 mm</td><td class="num">0.147 mm</td><td class="num">0.205 mm</td><td class="num">0.394 mm †</td><td class="num">0.745 mm †</td><td class="num">1.58 mm †</td><td class="num">2.98 mm †</td></tr>
+<tr><td class="num">2:1</td><td class="num">0.038 mm</td><td class="num">0.055 mm</td><td class="num">0.109 mm †</td><td class="num">0.222 mm †</td><td class="num">0.419 mm †</td><td class="num">0.887 mm †</td><td class="num">1.68 mm †</td></tr>
+<tr><td class="num">3:1</td><td class="num">0.023 mm</td><td class="num">0.044 mm †</td><td class="num">0.086 mm †</td><td class="num">0.175 mm †</td><td class="num">0.331 mm †</td><td class="num">0.701 mm †</td><td class="num">1.33 mm †</td></tr>
+<tr><td class="num">5:1</td><td class="num">0.017 mm †</td><td class="num">0.035 mm †</td><td class="num">0.070 mm †</td><td class="num">0.142 mm †</td><td class="num">0.268 mm †</td><td class="num">0.568 mm †</td><td class="num">1.07 mm †</td></tr>
+</tbody></table></div>
+      <p class="small-muted">Read a row to see the trade: doubling magnification cuts the depth per frame toward a quarter — at f/4 the step drops from 0.147 mm (1:1) to 0.055 mm (2:1) — while at f/5.6 the swing is smaller (0.205 → 0.109 mm) because the 2:1 figure has already switched to the diffraction-limited DoF. Opening from f/5.6 to f/4 at 1:1 lets you step 0.147 mm instead of 0.205 mm at higher per-frame sharpness. Full tables for every sensor and overlap are in the <a href="/guides/focus-stacking-step-size-chart.html">step size chart guide</a>.</p>
+
+      <h2 id="diffraction-chart">Diffraction at a glance (1:1, full frame 45 MP)</h2>
+      <p>How the Airy disk grows as you stop down, measured against a 3-pixel CoC of 13.1 µm. This is the same comparison the calculator makes for your setup.</p>
+      <div class="table-scroll"><table>
+<thead><tr><th class="num">Marked f-stop</th><th class="num">Effective f-number (1:1)</th><th class="num">Airy disk</th><th class="num">Airy disk (px, 45 MP FF)</th><th class="num">Airy ÷ 13.1 µm CoC</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td class="num">f/2.8</td><td class="num">f/5.6</td><td class="num">7.52 µm</td><td class="num">1.72 px</td><td class="num">0.57×</td><td>Not limiting</td></tr>
+<tr><td class="num">f/4</td><td class="num">f/8.0</td><td class="num">10.7 µm</td><td class="num">2.46 px</td><td class="num">0.82×</td><td>Balanced</td></tr>
+<tr><td class="num">f/5.6</td><td class="num">f/11.2</td><td class="num">15.0 µm</td><td class="num">3.45 px</td><td class="num">1.15×</td><td>Balanced</td></tr>
+<tr><td class="num">f/8</td><td class="num">f/16.0</td><td class="num">21.5 µm</td><td class="num">4.92 px</td><td class="num">1.64×</td><td>Caution</td></tr>
+<tr><td class="num">f/11</td><td class="num">f/22.0</td><td class="num">29.5 µm</td><td class="num">6.77 px</td><td class="num">2.26×</td><td>Caution</td></tr>
+<tr><td class="num">f/16</td><td class="num">f/32.0</td><td class="num">42.9 µm</td><td class="num">9.85 px</td><td class="num">3.28×</td><td>Diffraction-limited</td></tr>
+<tr><td class="num">f/22</td><td class="num">f/44.0</td><td class="num">59.0 µm</td><td class="num">13.54 px</td><td class="num">4.51×</td><td>Diffraction-limited</td></tr>
+</tbody></table></div>
+      <p class="small-muted">At 1:1, f/5.6 (effective f/11.2) is the balance point for a high-resolution full-frame sensor; f/8 already puts the Airy disk at 1.64 × the CoC, and f/16 is firmly diffraction-limited. See the <a href="/guides/macro-diffraction-effective-aperture.html">effective aperture &amp; diffraction guide</a> for the full table.</p>
+    </section>
+
+    <!-- ===== MISTAKES ===== -->
+    <section class="section prose">
+      <h2 id="mistakes">10 mistakes that ruin macro focus stacks</h2>
+      <ol class="mistake-list">
+        <li><b>Using the marked f-number as the working aperture.</b>At 1:1 and P = 1, f/5.6 is really f/11.2. Ignoring magnification overstates depth of field (roughly halves it) and understates the diffraction blur.</li>
+        <li><b>Trusting the classic 0.030 mm CoC for pixel-peeping.</b>On a 45 MP full-frame sensor 0.030 mm is almost 7 pixels wide. A stacked image is examined at 100%, so pixel-based 2–3 px CoC is the honest default.</li>
+        <li><b>Stopping down to "get more depth".</b>Past the balance point, depth per frame grows only because diffraction blurs every frame. Opening a stop and adding frames keeps detail that f/16 or f/22 throws away.</li>
+        <li><b>Confusing DoF with step size.</b>Step = DoF × (1 − overlap). Moving the full DoF between frames leaves zero safety margin for rail error and field curvature.</li>
+        <li><b>Rounding the frame count down.</b>⌈depth ÷ step⌉ + 1 already includes the first slice and is conservative; cutting boundary frames leaves the ends of the subject soft.</li>
+        <li><b>Assuming pupil magnification is 1 for every lens.</b>Long telephoto macros are often 0.4–0.7, which changes the effective f-number, the step and the diffraction verdict. On a Nikon Z micro lens, tick the effective-f-number box instead.</li>
+        <li><b>Stacking with the focus ring at high magnification.</b>Focus breathing changes magnification and framing between frames, so the software must rescale every frame and the millimetre step only approximates the focus change. A rail keeps magnification constant.</li>
+        <li><b>Treating the formula as a guarantee.</b>Field curvature, rail backlash, vibration, subject movement and scene drift are not in the model. Shoot a short test stack at the suggested step and adjust by ±20–30%.</li>
+        <li><b>Forgetting that pixel pitch depends on resolution.</b>A full frame at 24 MP has 6.0 µm pixels and an 18.0 µm CoC at 3 px — nearly 40% more generous than 45 MP. Pick the preset that matches the camera you will actually shoot.</li>
+        <li><b>Using a small aperture at high magnification and calling the result diffraction-free.</b>At 2:1, f/8 is effective f/24 and a 32 µm Airy disk: check the diffraction verdict before trusting a 47-frame stack built on soft frames.</li>
+      </ol>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section prose faq">
+      <h2 id="faq">Frequently asked questions</h2>
+
+      <details open>
+        <summary>How do I calculate the step size for macro focus stacking?</summary>
+        <p>Work out the depth of field of one frame — DoF = 2 × N_eff × CoC ÷ m² — then move a little less than that between frames: step = DoF × (1 − overlap). At 30% overlap the step is 70% of the DoF. For example, at 1:1 on a 45 MP full-frame camera at f/5.6 (effective f/11.2) with a 3-pixel CoC (13.1 µm), each frame has about 0.293 mm of DoF and the recommended step is about 0.205 mm. Use the calculator above for your own magnification and sensor.</p>
+      </details>
+      <details>
+        <summary>How many photos do I need for focus stacking?</summary>
+        <p>Frames = ⌈subject depth ÷ step⌉ + 1. A 10 mm subject at a 0.205 mm step needs ⌈10 ÷ 0.205⌉ + 1 = 50 frames. The +1 covers the first slice, and the count is slightly conservative; add one or two boundary frames if your rail is not repeatable. Deeper subjects, higher magnification and more overlap all increase the frame count quickly.</p>
+      </details>
+      <details>
+        <summary>What is effective aperture in macro photography?</summary>
+        <p>Effective aperture is the working f-number at the sensor once close focus is taken into account: N_eff = N × (1 + m / P), where N is the marked f-number, m is magnification and P is pupil magnification (1 for a symmetric lens). At 1:1 with P = 1 the effective f-number is twice the marked one — f/5.6 behaves like f/11.2 — so exposure, depth of field and diffraction all follow N_eff, not the number on the dial.</p>
+      </details>
+      <details>
+        <summary>Why does opening the aperture sometimes give sharper stacks?</summary>
+        <p>Because every frame in a stack carries the same diffraction blur. Once the Airy disk (2.44 × λ × N_eff) grows past your CoC, stopping down further adds softness to every frame, and stacking cannot recover detail that diffraction removed. Opening one stop and adding more frames usually gives a sharper final image than relying on extra depth per frame.</p>
+      </details>
+      <details>
+        <summary>What circle of confusion should I use for focus stacking?</summary>
+        <p>For pixel-level sharpness use 2–3 pixels of blur × your sensor's pixel pitch — for example 3 × 4.36 µm = 13.1 µm on a 45 MP full-frame camera. A classic print-based CoC such as 0.030 mm (full frame), 0.020 mm (APS-C) or 0.015 mm (Micro Four Thirds) is roughly 1/1200 of sensor width and suits normal prints, but it is much more forgiving than a stacked image viewed at 100%.</p>
+      </details>
+      <details>
+        <summary>How much overlap should I use between focus slices?</summary>
+        <p>20–30% is a common starting range (step equal to 70–80% of DoF). Use 40–50% when magnification is high, the rail is imprecise, or the subject has fine texture; 0% leaves no safety margin. Beyond about 50% you are mostly buying tolerance for rail error rather than visible sharpness, and the frame count climbs steeply.</p>
+      </details>
+      <details>
+        <summary>Does pupil magnification matter for macro depth of field?</summary>
+        <p>Yes, for long telephoto macros and asymmetric lenses. Pupil magnification P is the exit pupil diameter divided by the entrance pupil diameter: about 1 for symmetric and normal lenses, below 1 for telephoto designs (the Canon 180 mm f/3.5L macro is about 0.5 at 1:1), above 1 for retrofocus wide-angles. If you do not know P, 1.0 is the standard estimate. Note that some modern cameras, such as Nikon Z bodies with micro lenses, display the effective f-number directly; tick that box and P is not applied.</p>
+      </details>
+      <details>
+        <summary>Why does my camera show a different f-number than I set?</summary>
+        <p>Modern Nikon mirrorless cameras (and some other systems) report the effective f-number on the display as you focus closer, so what you see is already compensated for magnification. Canon, Sony and most DSLR systems show the marked f-number. If your camera displays a number that grows as you focus closer, enter it with the camera-displays-effective-f-number box ticked; otherwise enter the marked f-number set on the lens.</p>
+      </details>
+      <details>
+        <summary>How many megapixels or which sensor preset should I choose?</summary>
+        <p>Pick the preset that matches the camera and resolution you will actually shoot, because pixel pitch = sensor width ÷ image width. A 45 MP full frame has 4.36 µm pixels and a 13.1 µm CoC at 3 px; a 24 MP full frame has 6.0 µm pixels and an 18.0 µm CoC. For a camera or crop not listed — or if you cropped in camera — choose Custom sensor and enter the sensor width, height, image width in pixels and classic CoC.</p>
+      </details>
+      <details>
+        <summary>Should I use a focus rail or the lens focus ring for stacking?</summary>
+        <p>At high magnification a focusing rail keeps magnification and framing constant and turns the step in millimetres into a direct rail move. Turning the focus ring changes focus by changing extension or moving internal elements (focus breathing), which changes magnification and sometimes the effective aperture between frames, so the step in millimetres is only approximate and the stacking software has to rescale each frame. A rail is the safer choice at 1:1 and beyond.</p>
+      </details>
+      <details>
+        <summary>Does focus stacking overcome diffraction?</summary>
+        <p>No. Stacking combines the sharpest parts of several frames, but each frame is recorded through the same aperture and carries the same diffraction blur. If the Airy disk is larger than your acceptable circle of confusion, open the aperture (a smaller f-number) and take more frames, or accept a softer result. The calculator's diffraction warning and the aperture comparison table show the trade-off directly.</p>
+      </details>
+      <details>
+        <summary>Are the formulas here accurate for every lens?</summary>
+        <p>They are the standard close-up optics used by Zerene Stacker, Cambridge in Colour and PhotoPills: N_eff = N × (1 + m / P), classic DoF = 2 × N_eff × CoC ÷ m², wave-optics DoF = 0.0022 × N_eff² ÷ m² and Airy disk = 2.44 × λ × N_eff. Real lenses add field curvature, focus breathing, aberrations and rail error, so treat the numbers as a well-founded plan — shoot a short test stack and adjust the step by ±20–30%. Formulas verified December 19, 2026.</p>
+      </details>
+    </section>
+
+    <!-- ===== GUIDES ===== -->
+    <section class="section prose">
+      <h2 id="guides">Related guides</h2>
+      <div class="related">
+        <a href="/guides/focus-stacking-step-size-chart.html"><div class="t">Focus stacking step size chart</div><div class="d">DoF and step by magnification, aperture, sensor and overlap — with worked examples and rail advice.</div></a>
+        <a href="/guides/macro-diffraction-effective-aperture.html"><div class="t">Effective aperture &amp; diffraction guide</div><div class="d">Why f/5.6 becomes f/11.2 at 1:1, how to read the Airy disk, and where the diffraction balance point sits for your sensor.</div></a>
+        <a href="/book-spine-calculator/"><div class="t">Book Spine Width &amp; Cover Calculator</div><div class="d">Tool #1 on the shelf — spine, full cover and 300 DPI pixels for KDP, IngramSpark and Lulu.</div></a>
+      </div>
+    </section>
+
+    <!-- ===== SOURCES ===== -->
+    <section class="section prose">
+      <h2 id="sources">Sources &amp; last verified</h2>
+      <p>Every formula and threshold was checked against the primary optics references and reference calculators below on <strong>December 19, 2026</strong>. Optics do not change, but cameras and lenses do: test on your own equipment before a long shoot.</p>
+      <ul>
+        <li><a href="https://www.zerenesystems.com/cms/stacker/docs/dofcalculator" rel="nofollow noopener" target="_blank">Zerene Stacker — DOF Calculator</a> (classic DoF = 2·N_eff·CoC/m², effective aperture with pupil ratio, wave-optics DoF, step = max(classic, wave) × overlap, CoC ≈ 1/1200 of sensor width, up to 3 px for sharpest images; last modified 2023-02-22)</li>
+        <li><a href="https://zerenesystems.com/cms/stacker/docs/tables/macromicrodof" rel="nofollow noopener" target="_blank">Zerene Stacker — DOF Estimates for Macro/Micro</a> (wave-optics DoF = 0.0022·N_eff²/m², ¼-λ wavefront error, ~0.7× step rule of thumb; last modified 2024-12-27)</li>
+        <li><a href="http://www.photomacrography.net/forum/viewtopic.php?t=19756" rel="nofollow noopener" target="_blank">photomacrography.net — “A new way of thinking and calculating about DOF”</a> (TDOF = λ·4·f_eff²/m², λ = 0.00055 mm) and <a href="http://janrik.net/MiscSubj/2014/DefocusAnalysis201405/WhatIsTheDOF_DiffractionLimitedLens_v01.pdf" rel="nofollow noopener" target="_blank">What Is The DOF For A Diffraction-Limited Lens (2014)</a></li>
+        <li><a href="https://www.cambridgeincolour.com/tutorials/macro-lenses.htm" rel="nofollow noopener" target="_blank">Cambridge in Colour — Macro Camera Lenses</a> (effective f-stop = f-stop × (1 + magnification / pupil magnification); Canon 180 mm f/3.5L P ≈ 0.5 at 1:1; Nikon effective f-stop display; macro DoF symmetric and focal-length independent)</li>
+        <li><a href="https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm" rel="nofollow noopener" target="_blank">Cambridge in Colour — Lens Diffraction &amp; Photography</a> (Airy disk diameter, 550 nm green light, ~2–3 pixels before diffraction limits resolution, gradual onset)</li>
+        <li><a href="https://www.coinimaging.com/effap_pupil.html" rel="nofollow noopener" target="_blank">coinimaging.com — Effective aperture and the exit pupil</a> and <a href="https://www.photomacrography.net/forum/viewtopic.php?t=8895" rel="nofollow noopener" target="_blank">photomacrography.net — FAQ: pupil ratio</a> (N′ = N·((m/P) + 1); telephoto P &lt; 1, retrofocus P &gt; 1)</li>
+        <li><a href="https://www.photopills.com/calculators/dof-macro" rel="nofollow noopener" target="_blank">PhotoPills — Macro Depth of Field Calculator</a> (effective aperture with pupil magnification; safe step = total DoF × 0.8 for 20% overlap)</li>
+        <li><a href="https://en.wikipedia.org/wiki/Pupil_magnification" rel="nofollow noopener" target="_blank">Wikipedia — Pupil magnification</a> (exit pupil ÷ entrance pupil definition)</li>
+      </ul>
+      <p style="font-size:.88rem;color:var(--muted)">Zerene Stacker, Helicon Focus, Adobe Photoshop, Nikon, Canon, Sony, Fujifilm, Panasonic and other product names are trademarks of their respective owners. ToolShelf is independent and is not affiliated with, endorsed by or sponsored by any of them. The calculator provides planning figures based on standard close-up optics; always test on your own lens and camera.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--ink)">ToolShelf</strong>
+        <p style="margin:.4rem 0 0;max-width:38ch">Free, precise calculators and reference tools for people who make and sell things — print books and macro photography.</p>
+      </div>
+      <div>
+        <h4>Tools &amp; guides</h4>
+        <a href="/book-spine-calculator/">Spine &amp; cover calculator</a>
+        <a href="/focus-stacking-calculator/">Focus stacking calculator</a>
+        <a href="/guides/focus-stacking-step-size-chart.html">Step size chart</a>
+        <a href="/guides/macro-diffraction-effective-aperture.html">Effective aperture &amp; diffraction</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-legal">© 2026 ToolShelf. Independent reference tool — not affiliated with Zerene Stacker, Nikon, Canon, Sony or any camera maker. Formulas verified December 19, 2026; always test on your own lens and camera.</div>
+  </div>
+</footer>
+
+<script src="/assets/focus-stacking.js"></script>
+<script src="/assets/focus-stacking-ui.js"></script>
+</body>
+</html>

@@ -211,3 +211,20 @@ a.tool-card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(16,2
   body { background: #fff; }
   .card { box-shadow: none; border-color: #ccc; }
 }
+
+/* ===== Tool #2 additions (Macro Focus Stacking Calculator) — appended only, shared rules above are unchanged ===== */
+.sub-grid { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .8rem .8rem .05rem; margin-bottom: .95rem; }
+.check-row { display: flex; align-items: flex-start; gap: .55rem; font-size: .9rem; font-weight: 600; color: var(--ink-2); cursor: pointer; line-height: 1.45; }
+.check-row input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 auto; margin: .12rem 0 0; accent-color: var(--brand); }
+.equation { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; margin: .6rem 0 1rem; font-family: var(--mono); font-size: .9rem; line-height: 1.75; overflow-x: auto; white-space: pre; color: var(--ink); }
+.pill { display: inline-block; padding: .12rem .5rem; border-radius: 99px; font-size: .78rem; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: #085c40; }
+.pill.warn { background: var(--warn-soft); color: #7a4a00; }
+.pill.info { background: var(--brand-soft); color: #22307a; }
+.pill.err { background: var(--err-soft); color: #8f1d13; }
+.btn-sm { padding: .28rem .55rem; font-size: .8rem; border-radius: 7px; }
+.ap-table tbody tr[aria-current="true"] td { background: var(--brand-soft); font-weight: 600; }
+.ap-table td { vertical-align: middle; }
+.small-muted { font-size: .88rem; color: var(--muted); }
+.mini-table td, .mini-table th { padding: .45rem .6rem; }
+input:disabled { background: var(--surface-2); color: var(--muted); }
