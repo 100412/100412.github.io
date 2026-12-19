@@ -244,3 +244,21 @@ input:disabled { background: var(--surface-2); color: var(--muted); }
 .alt-row { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .55rem; font-size: .8rem; color: var(--muted); }
 .alt-row .alt-label { margin-right: .15rem; }
 .calc-inputs [hidden] { display: none !important; }
+
+/* ===== Tool #4 additions (Cabinet Door Overlay & Size Calculator) — appended only, shared rules above are unchanged ===== */
+.calc-inputs .sub-grid .field label { font-size: .82rem; }
+.calc-inputs .sub-grid .hint { margin-top: .2rem; }
+.calc-inputs .sub-grid .check-row { margin-bottom: .5rem; }
+#cutCard .mini-table td, #cutCard .mini-table th { padding: .45rem .55rem; }
+.summary-line { overflow-wrap: anywhere; }
+.alt-row .pill { white-space: normal; }
+@media (max-width: 720px) {
+  .site-header .wrap { gap: .5rem; }
+  .site-nav { gap: .05rem .7rem; font-size: .82rem; }
+  .site-nav a { padding: .2rem 0; }
+  .brand { font-size: .98rem; }
+  .brand-mark { width: 24px; height: 24px; }
+}
+@media (max-width: 920px) { .calc-grid { grid-template-columns: minmax(0, 1fr); } }
+.calc-grid > * { min-width: 0; }
+.calc-inputs select, .calc-inputs input { max-width: 100%; }
