@@ -228,3 +228,19 @@ a.tool-card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(16,2
 .small-muted { font-size: .88rem; color: var(--muted); }
 .mini-table td, .mini-table th { padding: .45rem .6rem; }
 input:disabled { background: var(--surface-2); color: var(--muted); }
+
+/* ===== Tool #3 additions (Hockey Stick Flex Calculator) — appended only, shared rules above are unchanged ===== */
+.summary-line { font-size: clamp(1.08rem, 2.1vw, 1.32rem); font-weight: 700; letter-spacing: -.01em; color: var(--ink); background: var(--brand-soft); border: 1px solid #cfd8ff; border-radius: var(--radius); padding: .7rem .9rem; margin-bottom: .9rem; line-height: 1.35; }
+.summary-line strong { color: var(--brand-dark); font-weight: 800; }
+.compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: 1rem; }
+@media (max-width: 560px) { .compare-grid { grid-template-columns: 1fr; } }
+.compare-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: .62rem .72rem; }
+.compare-card .k { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.compare-card .t { font-size: .84rem; font-weight: 650; color: var(--ink-2); margin-top: .1rem; }
+.compare-card .v { font-size: 1.18rem; font-weight: 760; letter-spacing: -.02em; color: var(--ink); margin-top: .08rem; font-variant-numeric: tabular-nums; }
+.compare-card .f { font-size: .76rem; color: var(--muted); line-height: 1.4; margin-top: .18rem; }
+.compare-card.best { background: linear-gradient(180deg, #fbfcff, #eef1ff); border-color: #c7d2fe; }
+.compare-card.best .k { color: var(--brand); }
+.alt-row { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .55rem; font-size: .8rem; color: var(--muted); }
+.alt-row .alt-label { margin-right: .15rem; }
+.calc-inputs [hidden] { display: none !important; }

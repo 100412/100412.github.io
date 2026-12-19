@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hockey Stick Flex Calculator — Flex by Weight, Cut &amp; Shot (2026)</title>
+<meta name="description" content="Free hockey stick flex calculator: weight ÷ 2 baseline, position and shot adjustments, cut and extension correction, and the exact flex to buy — Buy 75, cut 2 in → plays ~82. Official sizing charts, sources and FAQ.">
+<link rel="canonical" href="https://100412.github.io/hockey-stick-flex-calculator/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hockey Stick Flex Calculator — What Flex Should I Buy?">
+<meta property="og:description" content="Weight ÷ 2 baseline, shot and position tuning, and cut/extension correction in one calculator — with a live stick-length and flex diagram.">
+<meta property="og:url" content="https://100412.github.io/hockey-stick-flex-calculator/">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Hockey Stick Flex Calculator",
+      "url": "https://100412.github.io/hockey-stick-flex-calculator/",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "Any (browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Calculate the hockey stick flex you should buy from your weight, height, position, shot type and how many inches you cut off or extend — comparing the weight ÷ 2 baseline, shot and position adjustments and the cut/extension correction side by side.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isPartOf": { "@type": "WebSite", "name": "ToolShelf", "url": "https://100412.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://100412.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Hockey Stick Flex Calculator", "item": "https://100412.github.io/hockey-stick-flex-calculator/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What flex hockey stick should I use?", "acceptedAnswer": { "@type": "Answer", "text": "Start with half your body weight in pounds — the rule shared by Pure Hockey and CCM — then adjust. A 180 lb player starts at 90 flex; Bauer suggests a flex a little less than half your weight, so many players land 5–10 points lower. Forwards and quick-release wrist/snap shooters usually go softer (70–85), defensemen and slap-shot shooters stiffer (85–110). The calculator shows the weight ÷ 2 baseline and a tuned target side by side, then snaps the result to a flex a shop actually stocks (30–110)." } },
+        { "@type": "Question", "name": "Does cutting a hockey stick make it stiffer?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. A shorter shaft bends less, so the flex number goes up by roughly 3–4 flex per inch cut (the common rule of thumb). CCM's own guide says about 5 flex units per 5 cm (about 2.5 per inch) and Bauer prints the after-cut flex at the cut lines on the shaft of most sticks. An extension does the opposite: it makes the stick play softer. Always check the printed scale on your shaft — it is the maker's own figure." } },
+        { "@type": "Question", "name": "What flex should I buy if I plan to cut my stick?", "acceptedAnswer": { "@type": "Answer", "text": "Buy lower than the flex you want to play with: purchase flex ≈ target feel − (cut inches × cut rate). With the default 3.5 flex per inch, a player who wants to feel about 84 flex after cutting 3 inches should buy 84 − 10.5 = 73.5, so the nearest stocked flex is 75 — and a 75 cut 3 inches plays about 85.5 (≈ 86). The calculator does this in reverse automatically and also shows the neighbouring flexes." } },
+        { "@type": "Question", "name": "What flex should a 180 lb player use?", "acceptedAnswer": { "@type": "Answer", "text": "Weight ÷ 2 gives 90 flex as the baseline. Pure Hockey rounds 180 lb to 85 for an average-height, average-strength player, and Bauer suggests a little less than half your weight. In the calculator's default setup (180 lb, forward, wrist/snap shots) the tuned target is 84 flex. If that player cuts 3 inches from a 60 in stock stick, the calculator recommends buying 75 flex, which then plays about 86." } },
+        { "@type": "Question", "name": "What flex should a 13-year-old use?", "acceptedAnswer": { "@type": "Answer", "text": "Pure Hockey's guide says a 13-year-old will usually feel comfortable between 50 and 65 flex depending on size and strength. Height and weight matter more than age: about 60–100 lb sits in Junior (40–50 flex), and 80–160 lb in Intermediate (55–70 flex). Enter the player's height and weight in the calculator and it detects the category and suggests a stocked flex." } },
+        { "@type": "Question", "name": "What is the difference between Youth, Junior, Intermediate and Senior sticks?", "acceptedAnswer": { "@type": "Answer", "text": "The categories separate length, shaft circumference and flex. Standard lengths are roughly Youth 38–44 in, Junior 46–53 in, Intermediate 54–58 in and Senior 56–63 in (Pure Hockey; CCM lists intermediate 55–57 in and senior 60–62 in). Flex ranges are about Youth 20–40, Junior 40–55, Intermediate 55–70 and Senior 65–110. A player between two sizes should compare the stick's actual length and flex on the product page, because brands cut each flex to a different length." } },
+        { "@type": "Question", "name": "Is the weight ÷ 2 rule accurate?", "acceptedAnswer": { "@type": "Answer", "text": "It is a starting point, not a measurement. Pure Hockey's method starts from weight ÷ 2 and then adjusts for height and strength; Bauer says to start a little less than half your weight. It ignores leverage and technique: a shorter cut stick plays stiffer, taller players generate more leverage, and beginners usually need a softer flex they can actually load. That is why this calculator keeps the baseline, the preference adjustment and the cut correction separate instead of blending them into one opaque number." } },
+        { "@type": "Question", "name": "How much does a stick extension change flex?", "acceptedAnswer": { "@type": "Answer", "text": "An extension adds length, so the stick plays softer — roughly the same 3–4 flex per inch as cutting, in reverse (about 2.5 per inch by CCM's 5-per-5-cm figure). The calculator uses the same rate for cutting and extending unless you change it. Length that is cut off cannot be added back, so if you might extend later, choose a softer flex to start with." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4" fill="#2f4bd8"/><rect x="9" y="8" width="5" height="16" rx="1" fill="#fff"/><rect x="16" y="8" width="4" height="16" rx="1" fill="#c7d2fe"/><rect x="22" y="8" width="2" height="16" rx="1" fill="#c7d2fe"/></svg>
+      ToolShelf
+    </a>
+        <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/book-spine-calculator/">Spine Calculator</a>
+      <a href="/focus-stacking-calculator/">Focus Stacking</a>
+      <a href="/hockey-stick-flex-calculator/" aria-current="page">Hockey Flex</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span>Hockey Stick Flex Calculator</nav>
+
+    <section class="hero">
+      <span class="eyebrow">Free hockey equipment tool</span>
+      <h1>Hockey Stick Flex Calculator</h1>
+      <p class="lead">Find the <strong>flex you should buy</strong> from your weight, height, position, shot and how many inches you cut off your stick — with the <strong>weight ÷ 2 baseline</strong>, the <strong>shot &amp; position adjustment</strong> and the <strong>cut / extension correction</strong> shown side by side, a live stick-length diagram, and the answer in one line: <em>“Buy 75, cut 2 in → plays ~82.”</em></p>
+      <div class="hero-meta">
+        <span><i class="dot"></i>Sources verified December 19, 2026</span>
+        <span>Weight ÷ 2 · shot &amp; position · cut &amp; extension</span>
+        <span>No sign-up, nothing uploaded</span>
+      </div>
+    </section>
+
+    <section id="calculator" class="calc-grid" aria-label="Hockey stick flex calculator">
+      <!-- ===== INPUTS ===== -->
+      <div class="card calc-inputs">
+        <h2 style="font-size:1.1rem;margin-bottom:.9rem">Your setup</h2>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="weight" id="weightLabel">Body weight (lb)</label>
+            <div class="seg" role="group" aria-label="Weight unit">
+              <button type="button" data-wu="lb" aria-pressed="true">lb</button>
+              <button type="button" data-wu="kg" aria-pressed="false">kg</button>
+            </div>
+          </div>
+          <input type="number" id="weight" min="20" max="500" step="1" inputmode="decimal" value="160">
+          <div class="hint" id="weightHint"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="hFt">Height</label>
+            <div class="seg" role="group" aria-label="Height unit">
+              <button type="button" data-hu="ftin" aria-pressed="true">ft · in</button>
+              <button type="button" data-hu="cm" aria-pressed="false">cm</button>
+            </div>
+          </div>
+          <div class="row-2" id="heightFtIn">
+            <div>
+              <input type="number" id="hFt" min="2" max="8" step="1" inputmode="numeric" value="5" aria-label="Height feet">
+              <div class="hint">feet</div>
+            </div>
+            <div>
+              <input type="number" id="hIn" min="0" max="11.5" step="0.5" inputmode="decimal" value="6" aria-label="Height inches">
+              <div class="hint">inches</div>
+            </div>
+          </div>
+          <div id="heightCmWrap" hidden>
+            <input type="number" id="hCm" min="76" max="244" step="0.5" inputmode="decimal" value="168" aria-label="Height centimetres">
+            <div class="hint">centimetres</div>
+          </div>
+          <div class="hint" id="heightHint"></div>
+        </div>
+
+        <div class="field">
+          <label for="ref">Where should the top of the stick reach?</label>
+          <select id="ref">
+            <option value="skates">In skates — top at the chin (or bottom lip)</option>
+            <option value="shoes">In shoes — top at the nose</option>
+          </select>
+          <div class="hint">Bauer: nose in shoes, between chin and bottom lip in skates. Pure Hockey: nose without skates, chin with skates. It is a starting point — many players cut shorter.</div>
+        </div>
+
+        <div class="field">
+          <label for="category">Age group / stick category</label>
+          <select id="category">
+            <option value="auto">Auto-detect from height &amp; weight (recommended)</option>
+            <option value="youth">Youth</option>
+            <option value="junior">Junior</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="senior">Senior</option>
+          </select>
+          <div class="hint" id="catHint"></div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="stockLen">Stock stick length (in)</label>
+            <input type="number" id="stockLen" min="24" max="72" step="0.5" inputmode="decimal" value="60">
+            <div class="hint" id="stockHint"></div>
+          </div>
+          <div class="field">
+            <label for="desiredLen">Desired length (in)</label>
+            <input type="number" id="desiredLen" min="20" max="72" step="0.5" inputmode="decimal" value="59">
+            <div class="hint" id="desiredHint"></div>
+          </div>
+        </div>
+        <div class="hint" id="guidelineHint" style="margin-top:-.5rem;margin-bottom:.8rem"></div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="cutIn">Cut / extension (in)</label>
+            <input type="number" id="cutIn" min="-20" max="20" step="0.5" inputmode="decimal" value="1">
+            <div class="hint" id="cutHint"></div>
+          </div>
+          <div class="field">
+            <label for="rate">Flex change per inch cut</label>
+            <select id="rate"></select>
+            <div class="hint">Rule of thumb: +3–4 flex per inch cut; buying softer by the same amount cancels it. CCM’s guide says +5 per 5 cm (≈ 2.5/in).</div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="position">Position</label>
+            <select id="position">
+              <option value="forward">Forward</option>
+              <option value="defense">Defense</option>
+            </select>
+            <div class="hint">Forwards often prefer a softer, quicker flex; defensemen often prefer stiffer (Pure Hockey, CCM). Applied as −3 / +5 flex.</div>
+          </div>
+          <div class="field">
+            <label for="shot">Main shot</label>
+            <select id="shot">
+              <option value="wrist">Wrist &amp; snap shots (quick release)</option>
+              <option value="slap">Slap shots (power)</option>
+            </select>
+            <div class="hint">Quick release leans softer (−3); slap shots lean stiffer (+5).</div>
+          </div>
+        </div>
+
+        <p class="hint" style="margin-bottom:0">Results update as you type. Calculations run entirely in your browser and your setup is written to the URL so you can bookmark or share it.</p>
+      </div>
+
+      <!-- ===== RESULTS ===== -->
+      <div class="card sticky-col" aria-live="polite">
+        <div class="summary-line" id="summaryLine">—</div>
+
+        <div class="result-headline">
+          <div class="metric">
+            <div class="k">Buy this flex</div>
+            <div class="v" id="resBuy">—</div>
+            <div class="s" id="resBuySub"></div>
+          </div>
+          <div class="metric alt">
+            <div class="k">Plays as (after length change)</div>
+            <div class="v" id="resPlays">—</div>
+            <div class="s" id="resPlaysSub"></div>
+          </div>
+        </div>
+
+        <div class="notices" id="notices"></div>
+
+        <div class="compare-grid" id="compareGrid" aria-label="Calculation rules compared"></div>
+        <div class="alt-row" id="altRow"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="copyBtn">Copy settings summary</button>
+          <button type="button" class="btn btn-ghost" id="linkBtn">Copy share link</button>
+        </div>
+        <div class="copy-feedback" id="copyFeedback" role="status"></div>
+
+        <div class="detail-grid" id="details"></div>
+
+        <div class="diagram-wrap">
+          <div id="diagram"></div>
+          <div class="legend">
+            <span><i style="background:#c7d2fe"></i>Kept shaft</span>
+            <span><i style="background:#fdecea;border-color:#b42318"></i>Cut off</span>
+            <span><i style="background:#d1fae5;border-color:#0b7a55"></i>Extension</span>
+            <span><i style="background:#1e35a8"></i>Buy flex</span>
+            <span><i style="background:#b45309"></i>Plays as</span>
+          </div>
+          <p class="diagram-cap">Schematic, drawn to the stock stick’s length. Stock length minus the cut (or plus the extension) gives the final length; the flex gauge shows the weight ÷ 2 baseline, the tuned target and the flex the stick plays at after the length change.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CUT & EXTENSION CHART ===== -->
+    <section class="section" aria-label="Cut and extension flex chart">
+      <div class="card">
+        <h2 style="font-size:1.2rem">Cut &amp; extension flex chart — what a stick plays like after the cut</h2>
+        <p class="small-muted" style="margin-top:-.3rem">Effective flex after cutting or extending, at the calculator’s default rate of <strong>+3.5 flex per inch cut</strong> (and −3.5 per inch extended). Cutting makes the shaft shorter, so it bends less and the flex number rises; an extension adds length and the stick plays softer. Your stick’s own after-cut scale is printed on the shaft of most Bauer, CCM and Warrior sticks — use that figure when it is there.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Purchase flex</th><th class="num">Uncut</th><th class="num">Cut 1 in</th><th class="num">Cut 2 in</th><th class="num">Cut 3 in</th><th class="num">Cut 4 in</th><th class="num">Extension 1 in</th><th class="num">Extension 2 in</th></tr></thead>
+            <tbody>
+              <tr><td><strong>50</strong></td><td class="num">~50</td><td class="num">~53.5</td><td class="num">~57</td><td class="num">~60.5</td><td class="num">~64</td><td class="num">~46.5</td><td class="num">~43</td></tr>
+              <tr><td><strong>55</strong></td><td class="num">~55</td><td class="num">~58.5</td><td class="num">~62</td><td class="num">~65.5</td><td class="num">~69</td><td class="num">~51.5</td><td class="num">~48</td></tr>
+              <tr><td><strong>60</strong></td><td class="num">~60</td><td class="num">~63.5</td><td class="num">~67</td><td class="num">~70.5</td><td class="num">~74</td><td class="num">~56.5</td><td class="num">~53</td></tr>
+              <tr><td><strong>65</strong></td><td class="num">~65</td><td class="num">~68.5</td><td class="num">~72</td><td class="num">~75.5</td><td class="num">~79</td><td class="num">~61.5</td><td class="num">~58</td></tr>
+              <tr><td><strong>70</strong></td><td class="num">~70</td><td class="num">~73.5</td><td class="num">~77</td><td class="num">~80.5</td><td class="num">~84</td><td class="num">~66.5</td><td class="num">~63</td></tr>
+              <tr><td><strong>75</strong></td><td class="num">~75</td><td class="num">~78.5</td><td class="num">~82</td><td class="num">~85.5</td><td class="num">~89</td><td class="num">~71.5</td><td class="num">~68</td></tr>
+              <tr><td><strong>80</strong></td><td class="num">~80</td><td class="num">~83.5</td><td class="num">~87</td><td class="num">~90.5</td><td class="num">~94</td><td class="num">~76.5</td><td class="num">~73</td></tr>
+              <tr><td><strong>85</strong></td><td class="num">~85</td><td class="num">~88.5</td><td class="num">~92</td><td class="num">~95.5</td><td class="num">~99</td><td class="num">~81.5</td><td class="num">~78</td></tr>
+              <tr><td><strong>90</strong></td><td class="num">~90</td><td class="num">~93.5</td><td class="num">~97</td><td class="num">~100.5</td><td class="num">~104</td><td class="num">~86.5</td><td class="num">~83</td></tr>
+              <tr><td><strong>95</strong></td><td class="num">~95</td><td class="num">~98.5</td><td class="num">~102</td><td class="num">~105.5</td><td class="num">~109</td><td class="num">~91.5</td><td class="num">~88</td></tr>
+              <tr><td><strong>100</strong></td><td class="num">~100</td><td class="num">~103.5</td><td class="num">~107</td><td class="num">~110.5</td><td class="num">~114</td><td class="num">~96.5</td><td class="num">~93</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-muted" style="margin-bottom:0">Rule of thumb, not a measurement: sources put the cut gain between about 2.5 and 5 flex per inch (CCM says ≈ 5 per 5 cm; retailer guides commonly say 3–4 per inch, or roughly 3% stiffer per inch). At the 2.5/in CCM rate, a 70 flex cut 2 in plays about 75 instead of 77. Only the scale printed on your shaft is exact — and cutting a stick can never be undone to make it softer again.</p>
+      </div>
+    </section>
+
+    <!-- ===== CATEGORY TABLE ===== -->
+    <section class="section" aria-label="Age group standard length and flex table">
+      <div class="card">
+        <h2 style="font-size:1.2rem">Youth, Junior, Intermediate &amp; Senior — standard length and flex</h2>
+        <p class="small-muted" style="margin-top:-.3rem">Height, weight and flex bands follow Pure Hockey’s stick flex chart; stock lengths combine Pure Hockey’s two sizing tables with CCM’s flex-to-length pairs. Players between sizes should compare the exact model’s length and flex on its product page.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Category</th><th>Player age</th><th>Height</th><th>Weight</th><th>Common flex</th><th>Usual stick length</th><th class="num">Stock length used here</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Youth</strong></td><td>4–8</td><td>3'6"–4'8" (42–56 in)</td><td>40–80 lb</td><td>20, 30, 40</td><td>38–44 in</td><td class="num">42 in</td></tr>
+              <tr><td><strong>Junior</strong></td><td>7–12</td><td>3'10"–5'2" (46–62 in)</td><td>50–120 lb</td><td>40, 45, 50</td><td>46–53 in (CCM 49 / 52 in)</td><td class="num">52 in</td></tr>
+              <tr><td><strong>Intermediate</strong></td><td>10–15</td><td>4'10"–5'7" (58–67 in)</td><td>80–160 lb</td><td>55, 60, 65, 70</td><td>54–58 in (Pure Hockey lists 54–55 in in one guide and 55–58 in in another; CCM 55 / 57 in)</td><td class="num">57 in</td></tr>
+              <tr><td><strong>Senior</strong></td><td>14+</td><td>5'3"+ (63 in+)</td><td>130 lb+</td><td>65, 70, 75, 80, 85, 90, 95, 100, 105, 110</td><td>56–63 in (CCM 60 / 62 in; Bauer 87 flex 62 in)</td><td class="num">60 in</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll">
+          <table class="mini-table">
+            <thead><tr><th>Flex-to-length pairs printed by the makers</th><th>Junior</th><th>Intermediate</th><th>Senior</th></tr></thead>
+            <tbody>
+              <tr><td>CCM (Jetspeed FT8 Pro product page)</td><td>40 flex → 51 in · 50 flex → 54 in</td><td>55 flex → 55 in · 65 flex → 57 in</td><td>70 / 75 / 80 / 85 flex → 60 in · 95 flex → 62 in</td></tr>
+              <tr><td>Bauer (Flex Guide)</td><td colspan="3">Length is linked to flex — “a Flex 30 stick may be 50 in, while a Flex 87 stick may be 62 in.” Check the exact length in the product page’s flex chart.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-muted" style="margin-bottom:0">NHL rule reference: the maximum shaft length is 63 in unless a player is 6'6" or taller and granted an exemption (65 in). That is why the height guideline is capped at 63 in for Senior sticks.</p>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section prose">
+      <h2 id="how-it-works">How the calculator works</h2>
+      <p>Choosing a hockey stick flex is not one formula. The rule everyone quotes — <strong>half your body weight in pounds</strong> — is a starting point from Pure Hockey and CCM; Bauer phrases it as “a little less than half your weight.” Then three things move the answer: your <strong>shot and position</strong>, your <strong>stick’s length</strong>, and the fact that shops only stock certain flex numbers. This calculator keeps those steps separate so you can see exactly what changed the number.</p>
+
+      <h3>Rule A — the weight ÷ 2 baseline</h3>
+      <div class="equation">baseline flex = body weight (lb) ÷ 2
+  180 lb → 90 flex          160 lb → 80 flex          120 lb → 60 flex</div>
+      <p>Pure Hockey’s flex guide gives this as the starting point and then says to round up for taller, stronger players and down for average-to-below-average height or strength (their 180 lb example rounds 90 down to 85). CCM’s guide puts it similarly: the flex should be in the neighbourhood of your weight, and the most important test is whether you can consistently load the stick. Bauer recommends “a little less than half of your weight.” The baseline is shown exactly as weight ÷ 2 so you can see where the other rules start from.</p>
+
+      <h3>Rule B — shot and position adjustment (a preference, not a rule)</h3>
+      <div class="equation">tuned target = baseline + position + shot        (capped at ±10)
+  forward −3   defense +5        wrist / snap −3   slap +5</div>
+      <p>Pure Hockey: “Forwards tend to want a lower flex because it works better with wrist shots and improves passing and stickhandling. Defensive players generally want a stiffer shaft.” CCM: defensemen tend to choose 90–110, forwards 70–85. Bauer: “a higher number offers a stiffer feel that’s great for powerful slapshots, while a lower one is whippier and can be easier to flex for lighter players.” So the direction of each adjustment is well supported, but the size is a preference — the calculator uses a modest −3 / +5 per factor, caps the combined adjustment at ±10, and labels the result a <strong>tuned target</strong>, not a promise. A forward who takes wrist/snap shots sits 6 points below the weight ÷ 2 baseline; a defenseman who leans into slap shots sits 10 above.</p>
+
+      <h3>Rule C — cut and extension correction</h3>
+      <div class="equation">effective flex = purchase flex + (flex per inch cut) × (inches cut)
+  extension = negative cut:  effective flex = purchase flex − rate × extension inches</div>
+      <p>A shorter shaft bends less, so cutting raises the flex number and an extension lowers it. Pure Hockey’s buying guide says to go down in flex if you plan to cut more than 3 inches, and up if you add more than 3 inches. Bauer: cutting increases the flex number, extensions lower it, and “this change in flex is indicated on the shaft of most BAUER sticks.” CCM’s guide gives about 5 flex units per 5 cm cut (≈ 2.5 per inch). Retailer and fitter guides usually say <strong>3–4 flex per inch</strong>, which is why this calculator defaults to <strong>3.5 per inch</strong> and lets you switch to 2.5 (CCM), 3 or 4.</p>
+
+      <h3>Rule D — what to buy: run Rule C backwards</h3>
+      <div class="equation">ideal purchase flex = tuned target − rate × inches cut
+stocked purchase flex = nearest flex a shop stocks, clamped to 30–110
+plays as = stocked purchase flex + rate × inches cut</div>
+      <p>Most calculators stop at “your flex is X.” The question a buyer actually has is <em>which stick on the rack do I grab if I am going to cut 2 inches off it?</em> Running the correction backwards gives that answer. Example: tuned target 84, cut 3 in at 3.5/in → ideal purchase 84 − 10.5 = 73.5 → nearest stocked flex is <strong>75</strong>, and 75 + 10.5 = 85.5 → the stick <strong>plays about 86</strong>. The result card writes it the way a shop would: <em>Buy 75, cut 3 in → plays ~86.</em></p>
+
+      <h3>Stick length: stock, desired and cut</h3>
+      <div class="equation">skates guideline  = 0.87 × height + 1.5 in   (top at chin, skates add ~1.5 in)
+shoes guideline   = 0.93 × height            (top at nose)
+desired length    = guideline, clamped to the category’s usual range and capped at stock length
+cut (in)          = stock length − desired length        (negative = extension)</div>
+      <p>Pure Hockey: a properly sized stick reaches your nose in shoes or your chin in skates. Bauer: nose in shoes, between chin and bottom lip in skates. The 0.87 and 0.93 ratios approximate the chin and nose heights of a standing adult (ordinary anthropometry); the skate lift of about 1.5 in stands in for the boot and holder. The result is a guideline, so the calculator clamps it to the category’s usual length range and never suggests a stick longer than the stock stick you entered — most players cut a little shorter than the chin line anyway. The three length fields are linked: edit any one and the others follow. Cutting is capped in the warning band at 4 inches because past that the stick’s loading zone (its effective kick point) changes noticeably too — see the <a href="/guides/hockey-stick-kick-point-guide.html">kick point and cut-down guide</a>.</p>
+
+      <h3>Category detection</h3>
+      <p>With the category set to <em>Auto</em>, the calculator compares your height and weight with the four Pure Hockey category ranges (Youth, Junior, Intermediate, Senior) and picks the closest by normalised distance. Overlaps are real — at 5'4" and 140 lb you sit between Intermediate and Senior — so you can override the category at any time; the stock length then switches to that category’s usual length.</p>
+
+      <div class="callout">
+        <strong>Worked default:</strong> 160 lb, 5'6" in skates, Senior stock stick 60 in, cut 1 in, forward, wrist/snap shots → weight ÷ 2 = 80 → tuned target 74 (80 − 3 − 3) → ideal purchase 74 − 3.5 = 70.5 → <strong>buy 70 flex</strong> → plays 70 + 3.5 = 73.5, <strong>≈ 74 flex</strong>. Shop window 65–75.
+      </div>
+
+      <h3>Assumptions and limits</h3>
+      <ul>
+        <li>Flex is shown the way manufacturers rate it: pounds of force to bend the stick one inch (Pure Hockey). Brands measure from slightly different points on the shaft, so the same number can feel different between models.</li>
+        <li>The cut rate is a rule of thumb, not a physical constant; the printed cut scale on your shaft is the maker’s own figure and wins whenever it is present.</li>
+        <li>Position and shot adjustments are preferences (forwards and quick-release shooters softer, defensemen and slap-shot shooters stiffer), capped at ±10 flex.</li>
+        <li>Height ratios (0.87 chin, 0.93 nose) and the 1.5 in skate lift are standard anthropometric approximations; the length guideline is a starting point.</li>
+        <li>Sources verified <strong>December 19, 2026</strong>. Flex options and stock lengths change by model and season — check the product page before buying.</li>
+      </ul>
+    </section>
+
+    <!-- ===== WORKED EXAMPLES ===== -->
+    <section class="section prose">
+      <h2 id="examples">Worked examples</h2>
+      <p>Four setups run through the same engine as the calculator, all at the default 3.5 flex per inch cut.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Setup</th><th class="num">÷ 2</th><th class="num">Tuned</th><th class="num">Cut</th><th class="num">Ideal buy</th><th class="num">Buy</th><th class="num">Plays as</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>A.</strong> 160 lb · 5'6" · skates · Senior · stock 60 in · forward · wrist</td>
+              <td class="num">80</td><td class="num">74</td><td class="num">1 in</td><td class="num">70.5</td><td class="num">70</td><td class="num">~74</td>
+            </tr>
+            <tr>
+              <td><strong>B.</strong> 180 lb · 5'10" · skates · Senior · stock 60 in, kept uncut · forward · wrist</td>
+              <td class="num">90</td><td class="num">84</td><td class="num">0 in</td><td class="num">84</td><td class="num">85</td><td class="num">85</td>
+            </tr>
+            <tr>
+              <td><strong>C.</strong> 180 lb · 6'0" · skates · Senior · stock 60 in cut to 57 in · forward · wrist</td>
+              <td class="num">90</td><td class="num">84</td><td class="num">3 in</td><td class="num">73.5</td><td class="num">75</td><td class="num">~86</td>
+            </tr>
+            <tr>
+              <td><strong>D.</strong> 150 lb · 5'4" · skates · Intermediate · stock 57 in, uncut · defense · slap</td>
+              <td class="num">75</td><td class="num">85</td><td class="num">0 in</td><td class="num">85</td><td class="num">85</td><td class="num">85</td>
+            </tr>
+          </tbody>
+          <caption>A is the calculator’s default. B is the same player keeping the full stock length. C is the signature case: buying softer to cancel a 3 in cut. D sits above the usual Intermediate flex range (55–70) — the calculator flags it as a clue that this player may prefer a Senior or a stiffer intermediate.</caption>
+        </table>
+      </div>
+      <p class="small-muted">A: 74 − 3.5 × 1 = 70.5 → stocked 70 → 70 + 3.5 = 73.5 ≈ 74. B: 84 is not a common stocked flex (Bauer now offers 87, CCM 85) → nearest 85 → plays 85. C: 84 − 3.5 × 3 = 73.5 → 75 → 75 + 10.5 = 85.5 ≈ 86. D: 75 + 5 + 5 = 85 → 85.</p>
+    </section>
+
+    <!-- ===== MISTAKES ===== -->
+    <section class="section prose">
+      <h2 id="mistakes">8 mistakes when choosing a stick flex</h2>
+      <ol class="mistake-list">
+        <li><b>Buying a flex you cannot load.</b>A stick that is too stiff does not bend on your shot, so you lose power and accuracy; too soft feels whippy and inconsistent. You should be able to load the shaft on a normal wrist shot.</li>
+        <li><b>Forgetting the cut when you pick the flex.</b>A 75 flex stick cut 3 inches plays closer to 86. Choose the flex with your final length in mind — or use the calculator’s reverse mode.</li>
+        <li><b>Cutting 4+ inches off a long senior stick.</b>Instead of chopping a 60 in senior, compare an Intermediate 65 (57 in) or a shorter junior flex: the shaft circumference and the loading zone are built for that length.</li>
+        <li><b>Treating weight ÷ 2 as a verdict.</b>It is the starting rule from Pure Hockey and CCM, not a measurement. Bauer itself says a little less than half your weight, and Pure Hockey’s own 180 lb example rounds down to 85.</li>
+        <li><b>Ignoring the cut scale printed on the shaft.</b>Bauer, CCM and Warrior print the after-cut flex at the cut lines on most sticks. Those marks are the maker’s own numbers.</li>
+        <li><b>Assuming an extension leaves the flex alone.</b>A plug adds length and the stick plays softer — roughly 3–4 flex per inch, in reverse.</li>
+        <li><b>Cutting first and asking later.</b>Length cut off cannot be added back, and a cut stick cannot be made softer again. Measure with the blade heel on the floor, top at the chin in skates or nose in shoes, then cut a little at a time.</li>
+        <li><b>Using the same number across brands.</b>Manufacturers measure flex from slightly different points and each model has its own flex profile, so the same flex rating can feel different between two sticks.</li>
+      </ol>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section prose faq">
+      <h2 id="faq">Frequently asked questions</h2>
+
+      <details open>
+        <summary>What flex hockey stick should I use?</summary>
+        <p>Start with half your body weight in pounds — the rule shared by Pure Hockey and CCM — then adjust. A 180 lb player starts at 90 flex; Bauer suggests a flex a little less than half your weight, so many players land 5–10 points lower. Forwards and quick-release wrist/snap shooters usually go softer (70–85), defensemen and slap-shot shooters stiffer (85–110). The calculator shows the weight ÷ 2 baseline and a tuned target side by side, then snaps the result to a flex a shop actually stocks (30–110).</p>
+      </details>
+      <details>
+        <summary>Does cutting a hockey stick make it stiffer?</summary>
+        <p>Yes. A shorter shaft bends less, so the flex number goes up by roughly 3–4 flex per inch cut (the common rule of thumb). CCM's own guide says about 5 flex units per 5 cm (about 2.5 per inch) and Bauer prints the after-cut flex at the cut lines on the shaft of most sticks. An extension does the opposite: it makes the stick play softer. Always check the printed scale on your shaft — it is the maker's own figure.</p>
+      </details>
+      <details>
+        <summary>What flex should I buy if I plan to cut my stick?</summary>
+        <p>Buy lower than the flex you want to play with: purchase flex ≈ target feel − (cut inches × cut rate). With the default 3.5 flex per inch, a player who wants to feel about 84 flex after cutting 3 inches should buy 84 − 10.5 = 73.5, so the nearest stocked flex is 75 — and a 75 cut 3 inches plays about 85.5 (≈ 86). The calculator does this in reverse automatically and also shows the neighbouring flexes.</p>
+      </details>
+      <details>
+        <summary>What flex should a 180 lb player use?</summary>
+        <p>Weight ÷ 2 gives 90 flex as the baseline. Pure Hockey rounds 180 lb to 85 for an average-height, average-strength player, and Bauer suggests a little less than half your weight. In the calculator's default setup (180 lb, forward, wrist/snap shots) the tuned target is 84 flex. If that player cuts 3 inches from a 60 in stock stick, the calculator recommends buying 75 flex, which then plays about 86.</p>
+      </details>
+      <details>
+        <summary>What flex should a 13-year-old use?</summary>
+        <p>Pure Hockey's guide says a 13-year-old will usually feel comfortable between 50 and 65 flex depending on size and strength. Height and weight matter more than age: about 60–100 lb sits in Junior (40–50 flex), and 80–160 lb in Intermediate (55–70 flex). Enter the player's height and weight in the calculator and it detects the category and suggests a stocked flex.</p>
+      </details>
+      <details>
+        <summary>What is the difference between Youth, Junior, Intermediate and Senior sticks?</summary>
+        <p>The categories separate length, shaft circumference and flex. Standard lengths are roughly Youth 38–44 in, Junior 46–53 in, Intermediate 54–58 in and Senior 56–63 in (Pure Hockey; CCM lists intermediate 55–57 in and senior 60–62 in). Flex ranges are about Youth 20–40, Junior 40–55, Intermediate 55–70 and Senior 65–110. A player between two sizes should compare the stick's actual length and flex on the product page, because brands cut each flex to a different length.</p>
+      </details>
+      <details>
+        <summary>Is the weight ÷ 2 rule accurate?</summary>
+        <p>It is a starting point, not a measurement. Pure Hockey's method starts from weight ÷ 2 and then adjusts for height and strength; Bauer says to start a little less than half your weight. It ignores leverage and technique: a shorter cut stick plays stiffer, taller players generate more leverage, and beginners usually need a softer flex they can actually load. That is why this calculator keeps the baseline, the preference adjustment and the cut correction separate instead of blending them into one opaque number.</p>
+      </details>
+      <details>
+        <summary>How much does a stick extension change flex?</summary>
+        <p>An extension adds length, so the stick plays softer — roughly the same 3–4 flex per inch as cutting, in reverse (about 2.5 per inch by CCM's 5-per-5-cm figure). The calculator uses the same rate for cutting and extending unless you change it. Length that is cut off cannot be added back, so if you might extend later, choose a softer flex to start with.</p>
+      </details>
+    </section>
+
+    <!-- ===== GUIDES ===== -->
+    <section class="section prose">
+      <h2 id="guides">Related guides</h2>
+      <div class="related">
+        <a href="/guides/hockey-stick-flex-chart.html"><div class="t">Hockey stick flex chart (weight, height &amp; age group)</div><div class="d">Flex by weight from 60 to 220 lb, the Youth / Junior / Intermediate / Senior table, and height-to-length guidelines.</div></a>
+        <a href="/guides/hockey-stick-kick-point-guide.html"><div class="t">Kick point &amp; cut-down correction guide</div><div class="d">Low, mid, high and hybrid kick points — and how cutting or extending changes the flex you feel.</div></a>
+        <a href="/focus-stacking-calculator/"><div class="t">Macro Focus Stacking Calculator</div><div class="d">Tool #2 on the shelf — depth of field, step size, frames and diffraction warnings.</div></a>
+      </div>
+    </section>
+
+    <!-- ===== SOURCES ===== -->
+    <section class="section prose">
+      <h2 id="sources">Sources &amp; last verified</h2>
+      <p>Every rule, range and length in the calculator and the tables above was checked against the manufacturer and retailer guides below on <strong>December 19, 2026</strong>.</p>
+      <ul>
+        <li><a href="https://www.purehockey.com/c/pure-hockey-stick-flex-guide" rel="nofollow noopener" target="_blank">Pure Hockey — Hockey Stick Flex Guide</a>: flex = pounds of force to bend the stick one inch; retail range about 30–110; weight ÷ 2 starting rule; adjust up for taller/stronger, down for average or below-average; cut more than 3 in → go down in flex (buy softer); flex chart by level (Youth 20/30/40 · Junior 40/45/50 · Intermediate 60/65/70 · Senior 75/85/100/110); 13-year-old ≈ 50–65.</li>
+        <li><a href="https://www.purehockey.com/c/how-to-fit-a-hockey-stick" rel="nofollow noopener" target="_blank">Pure Hockey — How to Size a Hockey Stick</a>: standard lengths Youth 38–44 in, Junior 46–53 in, Intermediate 54–55 in, Senior 56–63 in; top at nose without skates or chin in skates; lower flex for forwards, stiffer for defensemen; NHL maximum shaft length 63 in (65 in exemption); kick-point lines by brand.</li>
+        <li><a href="https://www.purehockey.com/c/how-to-buy-a-hockey-stick" rel="nofollow noopener" target="_blank">Pure Hockey — How to Buy a Hockey Stick</a>: alternate length table (Youth 38–46 in, Junior 47–54 in, Intermediate 55–58 in, Senior 57–63 in) and the 60 lb → 30 flex example.</li>
+        <li><a href="https://www.bauer.com/blogs/learn/the-ultimate-hockey-stick-buying-guide" rel="nofollow noopener" target="_blank">Bauer — The Ultimate Hockey Stick Buying Guide</a> (updated 2024-10-11): start with a flex “a little less than half of your weight”; cutting increases the flex number, extensions lower it, and the change is indicated on the shaft of most Bauer sticks; nose in shoes, between chin and bottom lip in skates.</li>
+        <li><a href="https://www.bauer.com/pages/flex-guide-stick" rel="nofollow noopener" target="_blank">Bauer — Flex Guide Stick</a>: stick length is tied to flex (Flex 30 → 50 in, Flex 87 → 62 in); flex calculator based on height and weight.</li>
+        <li><a href="https://ccmhockey.com/en-at/Hockeystick-Flex.html" rel="nofollow noopener" target="_blank">CCM Hockey — Flex on Hockeystick</a>: cutting increases flex by about 5 units per 5 cm; youth and junior sticks usually 30–55 flex; defensemen often 90–110, forwards 70–85; 80 kg player starts around 75 flex.</li>
+        <li><a href="https://www.icewarehouse.com/CCM_Jetspeed_FT8_Pro/descpage-JFT8P.html" rel="nofollow noopener" target="_blank">Ice Warehouse — CCM Jetspeed FT8 Pro product page and CCM sizing chart</a>: CCM flex/length pairs (JR 40 → 51 in, 50 → 54 in; INT 55 → 55 in, 65 → 57 in; SR 70–85 → 60 in, 95 → 62 in) and the weight ÷ 2 minus 10–15 rule of thumb.</li>
+      </ul>
+      <p style="font-size:.88rem;color:var(--muted)">Bauer, CCM, Warrior, Pure Hockey, Ice Warehouse and other product and company names are trademarks of their respective owners. ToolShelf is independent and is not affiliated with, endorsed by or sponsored by any of them. The calculator gives planning estimates from published sizing rules; always confirm with the product page and the flex scale printed on your stick.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--ink)">ToolShelf</strong>
+        <p style="margin:.4rem 0 0;max-width:38ch">Free, precise calculators and reference tools for people who make and sell things — print books, macro photography and hockey.</p>
+      </div>
+      <div>
+        <h4>Tools &amp; guides</h4>
+        <a href="/book-spine-calculator/">Spine &amp; cover calculator</a>
+        <a href="/focus-stacking-calculator/">Focus stacking calculator</a>
+        <a href="/hockey-stick-flex-calculator/">Hockey stick flex calculator</a>
+        <a href="/guides/hockey-stick-flex-chart.html">Hockey stick flex chart</a>
+        <a href="/guides/focus-stacking-step-size-chart.html">Step size chart</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-legal">© 2026 ToolShelf. Independent reference tool — not affiliated with Amazon KDP, IngramSpark, Lulu, Zerene Stacker, any camera maker, or Bauer, CCM, Warrior, Pure Hockey or any hockey brand or retailer. Specs and formulas verified December 19, 2026; always confirm with the product page and the flex scale printed on your stick.</div>
+  </div>
+</footer>
+
+<script src="/assets/hockey-flex.js"></script>
+<script src="/assets/hockey-flex-ui.js"></script>
+</body>
+</html>
