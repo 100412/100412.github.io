@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Spine Width &amp; Cover Calculator — KDP, IngramSpark &amp; Lulu (2026)</title>
+<meta name="description" content="Free book spine and cover calculator for Amazon KDP, IngramSpark and Lulu. Get spine width, full cover size with bleed or wrap, and 300 DPI pixel dimensions for paperback and hardcover — from each printer's official specs.">
+<link rel="canonical" href="https://100412.github.io/book-spine-calculator/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Book Spine Width &amp; Cover Calculator — KDP, IngramSpark &amp; Lulu">
+<meta property="og:description" content="Calculate spine width, full cover size, wrap, hinge and 300 DPI pixels for paperback and hardcover print books.">
+<meta property="og:url" content="https://100412.github.io/book-spine-calculator/">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Book Spine Width & Cover Calculator",
+      "url": "https://100412.github.io/book-spine-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Calculate book spine width, full cover size with bleed or wrap, and 300 DPI pixel dimensions for Amazon KDP, IngramSpark and Lulu paperbacks and hardcovers.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isPartOf": { "@type": "WebSite", "name": "ToolShelf", "url": "https://100412.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://100412.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Book Spine Width & Cover Calculator", "item": "https://100412.github.io/book-spine-calculator/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How do I calculate the spine width of a paperback for Amazon KDP?", "acceptedAnswer": { "@type": "Answer", "text": "Multiply the page count by the per-page thickness of your KDP paper: white and standard color 0.002252 in, cream 0.0025 in, groundwood 0.00235 in, premium color 0.002347 in. For example, 300 pages on white paper gives 300 × 0.002252 = 0.6756 in, rounded to 0.676 in. Full cover width = 0.125 in bleed + back cover + spine + front cover + 0.125 in bleed, and height = trim height + 0.25 in." } },
+        { "@type": "Question", "name": "Does the same spine width work at IngramSpark and Lulu?", "acceptedAnswer": { "@type": "Answer", "text": "No. IngramSpark's 50 lb white paper is 512 pages per inch, so a 300-page spine is about 0.586 in, while KDP white at 300 pages is 0.676 in. Lulu paperbacks use pages ÷ 444 + 0.06 in, which gives 0.736 in at 300 pages. Always calculate per printer and confirm with that printer's template." } },
+        { "@type": "Question", "name": "Which page count should I use in the calculator?", "acceptedAnswer": { "@type": "Answer", "text": "Use the page count of your final interior PDF, including the title page, copyright page and any blank pages. Page counts change whenever the layout reflows, so recalculate after the last change. Printers round odd counts up to an even number: KDP does it automatically, and IngramSpark templates are built with a page count divisible by two." } },
+        { "@type": "Question", "name": "How many pages does a book need before spine text is allowed?", "acceptedAnswer": { "@type": "Answer", "text": "KDP prints spine text on paperbacks with 79 pages or more (Cover Creator and Cover Studio require 80). IngramSpark perfect bound books allow spine text from 48 pages. Lulu advises against spine text on books of 80 pages or fewer. Keep spine text 0.0625 in clear of each fold at KDP and IngramSpark, and 0.125 in at Lulu." } },
+        { "@type": "Question", "name": "Why is a cream-paper spine wider than a white-paper spine at KDP?", "acceptedAnswer": { "@type": "Answer", "text": "Cream paper is thicker: 0.0025 in per page against 0.002252 in for white. At 300 pages that is 0.750 in versus 0.676 in — 0.074 in wider, which is more than the 0.0625 in fold variance KDP allows. A cover built for white paper will not fit a cream interior." } },
+        { "@type": "Question", "name": "Why can't I use the paperback formula for a hardcover?", "acceptedAnswer": { "@type": "Answer", "text": "A case-laminate hardcover spine wraps a rigid board and case. KDP adds 0.189 in (4.8 mm) to the page-stack thickness, and Lulu and IngramSpark use stepped page-count tables. A hardcover cover file also includes a 15 mm (0.591 in) wrap at KDP, 0.625 in at IngramSpark or 0.75 in at Lulu, plus hinges, so the cover is much larger than the trimmed page size. Confirm the spine on the printer's template." } },
+        { "@type": "Question", "name": "What is the full cover size with bleed?", "acceptedAnswer": { "@type": "Answer", "text": "Full cover width = 0.125 in bleed + trim width + spine width + trim width + 0.125 in bleed. Full cover height = 0.125 in bleed + trim height + 0.125 in bleed. For a 6 × 9 in book with a 0.676 in spine, that is 12.926 × 9.25 in, or 3,878 × 2,775 pixels at 300 DPI." } },
+        { "@type": "Question", "name": "How do I convert inches to pixels at 300 DPI?", "acceptedAnswer": { "@type": "Answer", "text": "Multiply each dimension in inches by 300. A 12.926 × 9.25 in cover becomes 3,878 × 2,775 px. Place images at 100% scale with at least 300 pixels per inch of final size." } },
+        { "@type": "Question", "name": "What wrap and hinge size does a KDP hardcover use?", "acceptedAnswer": { "@type": "Answer", "text": "KDP's cover calculator gives a wrap of 0.591 in (15 mm) on all four sides and a hinge of 0.394 in (10 mm) on each side of the spine. Keep text and images at least 0.635 in (16 mm) inside the cover edge and out of the hinge. The cover board is trim width + 0.197 in (5 mm) by trim height + 0.236 in (6 mm)." } },
+        { "@type": "Question", "name": "Which trim sizes does the calculator support?", "acceptedAnswer": { "@type": "Answer", "text": "Presets cover the common sizes for each printer — 5 × 8, 5.5 × 8.5, 6 × 9, 6.14 × 9.21, 7 × 10, 8.5 × 11 and more — and you can type any custom width and height in inches or millimetres. KDP hardcover is limited to five sizes: 5.5 × 8.5, 6 × 9, 6.14 × 9.21, 7 × 10 and 8.25 × 11 in." } },
+        { "@type": "Question", "name": "Where do I get the official cover template?", "acceptedAnswer": { "@type": "Answer", "text": "KDP: the Print Cover Calculator and Templates at kdp.amazon.com/cover-calculator. IngramSpark: the Cover Template Generator under My Tools, emailed with your exact spine. Lulu: the cover template created in the Pricing Calculator or Project Creation Tool. Enter your paper, trim size and page count there and treat the spine printed on the template as final." } },
+        { "@type": "Question", "name": "Is this calculator affiliated with Amazon KDP, IngramSpark or Lulu?", "acceptedAnswer": { "@type": "Answer", "text": "No. It is an independent tool. Amazon KDP, IngramSpark and Lulu are trademarks of their respective owners. Every figure is built from the printers' published specifications as verified on December 19, 2026." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4" fill="#2f4bd8"/><rect x="9" y="8" width="5" height="16" rx="1" fill="#fff"/><rect x="16" y="8" width="4" height="16" rx="1" fill="#c7d2fe"/><rect x="22" y="8" width="2" height="16" rx="1" fill="#c7d2fe"/></svg>
+      ToolShelf
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/book-spine-calculator/" aria-current="page">Spine Calculator</a>
+      <a href="/guides/kdp-spine-width-chart.html">KDP Chart</a>
+      <a href="/guides/hardcover-spine-width-chart.html">Hardcover Chart</a>
+      <a href="/guides/book-cover-size-guide.html">Cover Guide</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span>Book Spine Width &amp; Cover Calculator</nav>
+
+    <section class="hero">
+      <span class="eyebrow">Free print-book tool</span>
+      <h1>Book Spine Width &amp; Cover Calculator</h1>
+      <p class="lead">Work out your <strong>spine width</strong>, <strong>full-cover size</strong> (back cover + spine + front cover, plus bleed or wrap) and <strong>300 DPI pixel dimensions</strong> for Amazon KDP, IngramSpark and Lulu — paperbacks and hardcovers, in inches, millimetres and pixels.</p>
+      <div class="hero-meta">
+        <span><i class="dot"></i>Specs verified December 19, 2026</span>
+        <span>3 printers · 2 bindings · 15 trim presets</span>
+        <span>No sign-up, nothing uploaded</span>
+      </div>
+    </section>
+
+    <section id="calculator" class="calc-grid" aria-label="Book spine and cover calculator">
+      <!-- ===== INPUTS ===== -->
+      <div class="card calc-inputs">
+        <h2 style="font-size:1.1rem;margin-bottom:.9rem">Your book</h2>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="printer">Printer</label>
+            <select id="printer">
+              <option value="kdp">Amazon KDP</option>
+              <option value="ingramspark">IngramSpark</option>
+              <option value="lulu">Lulu</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="binding">Binding</label>
+            <select id="binding">
+              <option value="paperback">Paperback</option>
+              <option value="hardcover">Hardcover</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="paper">Paper type</label>
+          <select id="paper"></select>
+          <div class="hint" id="paperHint"></div>
+        </div>
+
+        <div class="field">
+          <label for="trim">Trim size (finished page size)</label>
+          <select id="trim"></select>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="label" id="trimLabel">Custom width × height</span>
+            <div class="seg" role="group" aria-label="Trim input units">
+              <button type="button" id="unitIn" aria-pressed="true">inches</button>
+              <button type="button" id="unitMm" aria-pressed="false">mm</button>
+            </div>
+          </div>
+          <div class="row-2">
+            <div>
+              <input type="number" id="trimW" step="0.01" min="1" inputmode="decimal" aria-label="Trim width">
+              <div class="hint">Width (<span id="unitW">in</span>)</div>
+            </div>
+            <div>
+              <input type="number" id="trimH" step="0.01" min="1" inputmode="decimal" aria-label="Trim height">
+              <div class="hint">Height (<span id="unitH">in</span>)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pages">Page count</label>
+          <input type="number" id="pages" value="300" min="1" step="2" inputmode="numeric">
+          <div class="hint">Use the page count of your final interior PDF, including blank pages. Odd numbers are rounded up to the next even page.</div>
+        </div>
+
+        <p class="hint" style="margin-bottom:0">Results update as you type. The calculator runs entirely in your browser.</p>
+      </div>
+
+      <!-- ===== RESULTS ===== -->
+      <div class="card sticky-col" aria-live="polite">
+        <div class="result-headline">
+          <div class="metric">
+            <div class="k">Spine width</div>
+            <div class="v" id="resSpine">—</div>
+            <div class="s" id="resSpineSub"></div>
+          </div>
+          <div class="metric alt">
+            <div class="k">Full cover (with bleed / wrap)</div>
+            <div class="v" id="resCover">—</div>
+            <div class="s" id="resCoverSub"></div>
+            <div class="s" id="resCoverPx"></div>
+          </div>
+        </div>
+
+        <div class="notices" id="notices"></div>
+        <div class="detail-grid" id="details"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="copyBtn">Copy spec summary</button>
+        </div>
+        <div class="copy-feedback" id="copyFeedback" role="status"></div>
+
+        <div class="diagram-wrap">
+          <div id="diagram"></div>
+          <div class="legend">
+            <span><i style="background:#ffffff"></i>Back / front cover</span>
+            <span><i style="background:#c7d2fe"></i>Spine</span>
+            <span><i style="background:#eef2ff"></i>Bleed / wrap area</span>
+            <span><i style="background:#0b7a55;opacity:.35"></i>Safe text area</span>
+            <span><i style="background:#b45309;opacity:.35"></i>Hinge (hardcover)</span>
+          </div>
+          <p class="diagram-cap">Schematic, drawn to scale. The outer band is trimmed off (paperback bleed) or folded around the case boards (hardcover wrap). Always build the final file on the printer's own template.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section prose">
+      <h2 id="how-it-works">How the calculator works</h2>
+      <p>A book cover is one flat print file: <strong>back cover + spine + front cover</strong>, plus a small extra margin that is either trimmed off (the <em>bleed</em> on a paperback) or folded around the rigid boards (the <em>wrap</em> on a hardcover). Only one number really changes from book to book — the spine — and it is the thickness of the paper stack. Every printer publishes (or calculates) that thickness a little differently, so the calculator keeps a separate model for each of the six printer-and-binding combinations below.</p>
+
+      <h3>Paperback formulas</h3>
+      <ul>
+        <li><strong>Amazon KDP</strong>: <code>spine = pages × paper thickness</code>, where thickness is 0.002252 in (white, standard color), 0.0025 in (cream), 0.00235 in (groundwood) or 0.002347 in (premium color).</li>
+        <li><strong>IngramSpark</strong>: <code>spine = pages ÷ PPI</code>, using the pages-per-inch on IngramSpark's official Paper Specifications sheet — 512 PPI for 50 lb white, 444 for 50 lb cream, 400 for 38 lb groundwood and 377 for 70 lb white. IngramSpark's own Cover Template Generator sets the final figure.</li>
+        <li><strong>Lulu</strong>: <code>spine = pages ÷ 444 + 0.06 in</code> (equivalently pages ÷ 17.48 + 1.524 mm), the same for every Lulu paperback paper.</li>
+        <li><strong>Full cover (all three)</strong>: <code>width = 0.125 + trim width + spine + trim width + 0.125</code>; <code>height = 0.125 + trim height + 0.125</code> (all in inches).</li>
+      </ul>
+
+      <h3>Hardcover formulas</h3>
+      <ul>
+        <li><strong>Amazon KDP (case laminate)</strong>: <code>spine = pages × paper thickness + 0.189 in (4.8 mm)</code> for the case board. The cover board is trim + 0.197 in (5 mm) wide and trim + 0.236 in (6 mm) tall; add a 0.591 in (15 mm) wrap on all four sides and allow a 0.394 in (10 mm) hinge on each side of the spine. Full cover = 2 × wrap + 2 × board width + spine across, 2 × wrap + board height down. (We checked this against KDP's own cover calculator: 6 × 9 in, 300 white pages → spine 0.865 in, full cover 14.439 × 10.417 in.)</li>
+        <li><strong>IngramSpark (case laminate)</strong>: IngramSpark does not publish a hardcover spine formula — it sends you to its Cover Template Generator. The calculator shows a planning estimate (paper bulk + 0.125 in case allowance, rounded to the nearest 1/16 in) and you should confirm the exact width on the template. Cover board = trim width − 0.185 in by trim height + 0.25 in; wrap 0.625 in (16 mm) on every side; 0.5 in (13 mm) gutter/hinge on each side of the spine.</li>
+        <li><strong>Lulu (casewrap)</strong>: spine comes from Lulu's official page-count table (stepped in 1/16 in increments, from 0.25 in at 24–84 pages to 2.125 in at 800 pages). Wrap 0.75 in, overhang 0.125 in on top, bottom and fore-edge, hinge about 0.25 in from the spine. Full cover = 2 × trim width + spine + 1.75 in across, trim height + 1.75 in down.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Pixel conversion:</strong> multiply any inch figure by 300 for 300 DPI artwork. A 6 × 9 in KDP paperback with 300 white pages has a 0.676 in spine and a 12.926 × 9.25 in cover — 203 px spine and 3,878 × 2,775 px full cover at 300 DPI.
+      </div>
+    </section>
+
+    <!-- ===== COMPARISON TABLES ===== -->
+    <section class="section prose">
+      <h2 id="compare">Spine width compared: KDP vs IngramSpark vs Lulu</h2>
+      <p>These tables use the same book in each row — <strong>300 pages at 6 × 9 in</strong> — so you can see how much the printer and the paper change the answer. A cover built for one printer rarely fits another.</p>
+
+      <h3>Paperback, 300 pages, 6 × 9 in</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Printer</th><th>Paper</th><th>Spine formula</th><th class="num">Spine</th><th class="num">Full cover (in)</th></tr></thead>
+          <tbody>
+            <tr><td>Amazon KDP</td><td>White (B&amp;W)</td><td><code>pages × 0.002252</code></td><td class="num">0.676 in</td><td class="num">12.926 × 9.25</td></tr>
+            <tr><td>Amazon KDP</td><td>Cream (B&amp;W)</td><td><code>pages × 0.0025</code></td><td class="num">0.750 in</td><td class="num">13.000 × 9.25</td></tr>
+            <tr><td>Amazon KDP</td><td>Groundwood (B&amp;W)</td><td><code>pages × 0.00235</code></td><td class="num">0.705 in</td><td class="num">12.955 × 9.25</td></tr>
+            <tr><td>Amazon KDP</td><td>Standard color</td><td><code>pages × 0.002252</code></td><td class="num">0.676 in</td><td class="num">12.926 × 9.25</td></tr>
+            <tr><td>Amazon KDP</td><td>Premium color</td><td><code>pages × 0.002347</code></td><td class="num">0.704 in</td><td class="num">12.954 × 9.25</td></tr>
+            <tr><td>IngramSpark</td><td>50 lb white (512 PPI)</td><td><code>pages ÷ 512</code></td><td class="num">0.586 in</td><td class="num">12.836 × 9.25</td></tr>
+            <tr><td>IngramSpark</td><td>50 lb cream (444 PPI)</td><td><code>pages ÷ 444</code></td><td class="num">0.676 in</td><td class="num">12.926 × 9.25</td></tr>
+            <tr><td>IngramSpark</td><td>38 lb groundwood (400 PPI)</td><td><code>pages ÷ 400</code></td><td class="num">0.750 in</td><td class="num">13.000 × 9.25</td></tr>
+            <tr><td>IngramSpark</td><td>70 lb white (377 PPI)</td><td><code>pages ÷ 377</code></td><td class="num">0.796 in</td><td class="num">13.046 × 9.25</td></tr>
+            <tr><td>Lulu</td><td>Any paperback paper (444 PPI)</td><td><code>pages ÷ 444 + 0.06</code></td><td class="num">0.736 in</td><td class="num">12.986 × 9.25</td></tr>
+          </tbody>
+          <caption>Full cover = 0.125 in bleed + 6 in + spine + 6 in + 0.125 in bleed; height = 9 in + 0.25 in. IngramSpark values are paper bulk from its Paper Specifications sheet — confirm on the template.</caption>
+        </table>
+      </div>
+
+      <h3>Hardcover, 300 pages, 6 × 9 in</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Printer</th><th>Paper</th><th>Spine</th><th class="num">Full cover (in)</th><th>Wrap / hinge</th></tr></thead>
+          <tbody>
+            <tr><td>Amazon KDP</td><td>White</td><td><code>300 × 0.002252 + 0.189</code> = 0.865 in</td><td class="num">14.439 × 10.417</td><td>0.591 in wrap · 0.394 in hinge</td></tr>
+            <tr><td>Amazon KDP</td><td>Cream</td><td>0.939 in</td><td class="num">14.513 × 10.417</td><td>0.591 in wrap · 0.394 in hinge</td></tr>
+            <tr><td>Amazon KDP</td><td>Premium color</td><td>0.893 in</td><td class="num">14.467 × 10.417</td><td>0.591 in wrap · 0.394 in hinge</td></tr>
+            <tr><td>IngramSpark</td><td>50 lb white</td><td>0.6875 in (template sample) · 0.688 in (estimate)</td><td class="num">14.568 × 10.5</td><td>0.625 in wrap · 0.5 in gutter</td></tr>
+            <tr><td>Lulu</td><td>Any casewrap paper</td><td>0.9375 in (279–306 page step)</td><td class="num">14.688 × 10.75</td><td>0.75 in wrap · 0.25 in hinge</td></tr>
+          </tbody>
+          <caption>KDP boards are 6.197 × 9.236 in (trim + 5 mm × trim + 6 mm); IngramSpark boards are 5.815 × 9.25 in (trim − 0.185 in × trim + 0.25 in); Lulu cover panels include a 0.125 in overhang on three sides. IngramSpark hardcover spines snap to 1/16 in steps — use the Cover Template Generator for the exact number.</caption>
+        </table>
+      </div>
+
+      <h3>KDP paperback spine width by page count (6 × 9 in)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th class="num">Pages</th><th class="num">White</th><th class="num">mm</th><th class="num">Full cover, white (in)</th><th class="num">Cream</th><th class="num">Premium color</th></tr></thead>
+          <tbody>
+            <tr><td class="num">100</td><td class="num">0.225</td><td class="num">5.7</td><td class="num">12.475 × 9.25</td><td class="num">0.250</td><td class="num">0.235</td></tr>
+            <tr><td class="num">200</td><td class="num">0.450</td><td class="num">11.4</td><td class="num">12.700 × 9.25</td><td class="num">0.500</td><td class="num">0.469</td></tr>
+            <tr><td class="num">240</td><td class="num">0.540</td><td class="num">13.7</td><td class="num">12.790 × 9.25</td><td class="num">0.600</td><td class="num">0.563</td></tr>
+            <tr><td class="num">300</td><td class="num">0.676</td><td class="num">17.2</td><td class="num">12.926 × 9.25</td><td class="num">0.750</td><td class="num">0.704</td></tr>
+            <tr><td class="num">400</td><td class="num">0.901</td><td class="num">22.9</td><td class="num">13.151 × 9.25</td><td class="num">1.000</td><td class="num">0.939</td></tr>
+            <tr><td class="num">500</td><td class="num">1.126</td><td class="num">28.6</td><td class="num">13.376 × 9.25</td><td class="num">1.250</td><td class="num">1.173</td></tr>
+            <tr><td class="num">600</td><td class="num">1.351</td><td class="num">34.3</td><td class="num">13.601 × 9.25</td><td class="num">1.500</td><td class="num">1.408</td></tr>
+          </tbody>
+          <caption>Spine widths in inches. Full cover = 12 in trim + spine + 0.25 in bleed. See the full <a href="/guides/kdp-spine-width-chart.html">KDP spine width chart</a> for 24–828 pages and all five paper options.</caption>
+        </table>
+      </div>
+
+      <h3>KDP hardcover spine width by page count (6 × 9 in)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th class="num">Pages</th><th class="num">White</th><th class="num">Cream</th><th class="num">Premium color</th><th class="num">Full cover, white (in)</th></tr></thead>
+          <tbody>
+            <tr><td class="num">75</td><td class="num">0.358</td><td class="num">0.377</td><td class="num">0.365</td><td class="num">13.933 × 10.417</td></tr>
+            <tr><td class="num">100</td><td class="num">0.414</td><td class="num">0.439</td><td class="num">0.424</td><td class="num">13.989 × 10.417</td></tr>
+            <tr><td class="num">150</td><td class="num">0.527</td><td class="num">0.564</td><td class="num">0.541</td><td class="num">14.102 × 10.417</td></tr>
+            <tr><td class="num">200</td><td class="num">0.639</td><td class="num">0.689</td><td class="num">0.658</td><td class="num">14.214 × 10.417</td></tr>
+            <tr><td class="num">300</td><td class="num">0.865</td><td class="num">0.939</td><td class="num">0.893</td><td class="num">14.439 × 10.417</td></tr>
+            <tr><td class="num">400</td><td class="num">1.090</td><td class="num">1.189</td><td class="num">1.128</td><td class="num">14.665 × 10.417</td></tr>
+            <tr><td class="num">500</td><td class="num">1.315</td><td class="num">1.439</td><td class="num">1.363</td><td class="num">14.890 × 10.417</td></tr>
+            <tr><td class="num">550</td><td class="num">1.428</td><td class="num">1.564</td><td class="num">1.480</td><td class="num">15.002 × 10.417</td></tr>
+          </tbody>
+          <caption>Spine = pages × paper thickness + 0.189 in (4.8 mm) for the case, matching KDP's cover calculator. More hardcover tables (IngramSpark samples, Lulu steps) are in the <a href="/guides/hardcover-spine-width-chart.html">hardcover spine chart</a>.</caption>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== MISTAKES ===== -->
+    <section class="section prose">
+      <h2 id="mistakes">10 mistakes that get book covers rejected</h2>
+      <ol class="mistake-list">
+        <li><b>Calculating the spine from the manuscript, not the final PDF.</b>The spine follows the page count of the interior file you actually upload — after the last text change. Every 10 white KDP pages moves the spine by 0.023 in, enough to push spine lettering onto the fold.</li>
+        <li><b>Forgetting the even page count.</b>KDP rounds odd page counts up to the next even number, and IngramSpark builds every template with a page count divisible by two. A 301-page file is treated as 302 pages.</li>
+        <li><b>Using KDP's paper factors for IngramSpark.</b>KDP white is roughly 444 pages per inch; IngramSpark's 50 lb white is 512 PPI. At 300 pages that is 0.676 in versus 0.586 in — a difference of 0.09 in, far more than the 0.0625 in fold safety.</li>
+        <li><b>Using a paperback formula for a hardcover.</b>Case-laminate spines include the rigid board and case (KDP adds 0.189 in), and Lulu and IngramSpark use stepped 1/16 in tables. A paperback-derived hardcover spine will be refused.</li>
+        <li><b>Reusing one printer's cover file at another printer.</b>Page counts, paper bulk, bleed, wrap and barcode rules all differ. Build a separate file for each printer.</li>
+        <li><b>Adding spine text too early.</b>KDP paperbacks need 79 pages or more (Cover Creator / Studio: 80), IngramSpark perfect bound books 48 pages, and Lulu advises against spine text at 80 pages or fewer. Below the limit, leave the spine blank.</li>
+        <li><b>Ignoring the spine clearance.</b>Keep lettering 0.0625 in (1.6 mm) clear of each fold at KDP and IngramSpark and 0.125 in at Lulu, and remember binding variance — KDP allows a 0.0625 in shift on either side of the fold lines.</li>
+        <li><b>Putting text or the barcode in the hinge.</b>The KDP hardcover hinge is 0.394 in (10 mm) wide on each side of the spine, IngramSpark's gutter/hinge is 0.5 in (13 mm), and Lulu's hinge sits about 0.25 in from the spine. Anything there creases or disappears.</li>
+        <li><b>Forgetting bleed or wrap.</b>Paperbacks need 0.125 in bleed on every outside edge. Hardcovers need a wrap: 0.591 in (15 mm) at KDP, 0.625 in at IngramSpark, 0.75 in at Lulu — note that 15 mm is 0.591 in, not 0.51 in.</li>
+        <li><b>Low-resolution or wrong-colour artwork.</b>KDP and IngramSpark expect covers at 300 ppi (KDP colour interiors at 435 ppi) in CMYK, with fonts embedded, layers flattened and no crop marks or template text left in the PDF. Check the barcode area too: 2 × 1.2 in at KDP and Lulu, 1.75 × 1 in at IngramSpark.</li>
+      </ol>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section prose faq">
+      <h2 id="faq">Frequently asked questions</h2>
+
+      <details open>
+        <summary>How do I calculate the spine width of a paperback for Amazon KDP?</summary>
+        <p>Multiply the page count by the per-page thickness of your KDP paper: white and standard color 0.002252 in, cream 0.0025 in, groundwood 0.00235 in, premium color 0.002347 in. For example, 300 pages on white paper gives 300 × 0.002252 = 0.6756 in, rounded to 0.676 in. Full cover width = 0.125 in bleed + back cover + spine + front cover + 0.125 in bleed, and height = trim height + 0.25 in.</p>
+      </details>
+      <details>
+        <summary>Does the same spine width work at IngramSpark and Lulu?</summary>
+        <p>No. IngramSpark's 50 lb white paper is 512 pages per inch, so a 300-page spine is about 0.586 in, while KDP white at 300 pages is 0.676 in. Lulu paperbacks use pages ÷ 444 + 0.06 in, which gives 0.736 in at 300 pages. Always calculate per printer and confirm with that printer's template.</p>
+      </details>
+      <details>
+        <summary>Which page count should I use in the calculator?</summary>
+        <p>Use the page count of your final interior PDF, including the title page, copyright page and any blank pages. Page counts change whenever the layout reflows, so recalculate after the last change. Printers round odd counts up to an even number: KDP does it automatically, and IngramSpark templates are built with a page count divisible by two.</p>
+      </details>
+      <details>
+        <summary>How many pages does a book need before spine text is allowed?</summary>
+        <p>KDP prints spine text on paperbacks with 79 pages or more (Cover Creator and Cover Studio require 80). IngramSpark perfect bound books allow spine text from 48 pages. Lulu advises against spine text on books of 80 pages or fewer. Keep spine text 0.0625 in clear of each fold at KDP and IngramSpark, and 0.125 in at Lulu.</p>
+      </details>
+      <details>
+        <summary>Why is a cream-paper spine wider than a white-paper spine at KDP?</summary>
+        <p>Cream paper is thicker: 0.0025 in per page against 0.002252 in for white. At 300 pages that is 0.750 in versus 0.676 in — 0.074 in wider, which is more than the 0.0625 in fold variance KDP allows. A cover built for white paper will not fit a cream interior.</p>
+      </details>
+      <details>
+        <summary>Why can't I use the paperback formula for a hardcover?</summary>
+        <p>A case-laminate hardcover spine wraps a rigid board and case. KDP adds 0.189 in (4.8 mm) to the page-stack thickness, and Lulu and IngramSpark use stepped page-count tables. A hardcover cover file also includes a 15 mm (0.591 in) wrap at KDP, 0.625 in at IngramSpark or 0.75 in at Lulu, plus hinges, so the cover is much larger than the trimmed page size. Confirm the spine on the printer's template.</p>
+      </details>
+      <details>
+        <summary>What is the full cover size with bleed?</summary>
+        <p>Full cover width = 0.125 in bleed + trim width + spine width + trim width + 0.125 in bleed. Full cover height = 0.125 in bleed + trim height + 0.125 in bleed. For a 6 × 9 in book with a 0.676 in spine, that is 12.926 × 9.25 in, or 3,878 × 2,775 pixels at 300 DPI.</p>
+      </details>
+      <details>
+        <summary>How do I convert inches to pixels at 300 DPI?</summary>
+        <p>Multiply each dimension in inches by 300. A 12.926 × 9.25 in cover becomes 3,878 × 2,775 px. Place images at 100% scale with at least 300 pixels per inch of final size.</p>
+      </details>
+      <details>
+        <summary>What wrap and hinge size does a KDP hardcover use?</summary>
+        <p>KDP's cover calculator gives a wrap of 0.591 in (15 mm) on all four sides and a hinge of 0.394 in (10 mm) on each side of the spine. Keep text and images at least 0.635 in (16 mm) inside the cover edge and out of the hinge. The cover board is trim width + 0.197 in (5 mm) by trim height + 0.236 in (6 mm).</p>
+      </details>
+      <details>
+        <summary>Which trim sizes does the calculator support?</summary>
+        <p>Presets cover the common sizes for each printer — 5 × 8, 5.5 × 8.5, 6 × 9, 6.14 × 9.21, 7 × 10, 8.5 × 11 and more — and you can type any custom width and height in inches or millimetres. KDP hardcover is limited to five sizes: 5.5 × 8.5, 6 × 9, 6.14 × 9.21, 7 × 10 and 8.25 × 11 in.</p>
+      </details>
+      <details>
+        <summary>Where do I get the official cover template?</summary>
+        <p>KDP: the Print Cover Calculator and Templates at kdp.amazon.com/cover-calculator. IngramSpark: the Cover Template Generator under My Tools, emailed with your exact spine. Lulu: the cover template created in the Pricing Calculator or Project Creation Tool. Enter your paper, trim size and page count there and treat the spine printed on the template as final.</p>
+      </details>
+      <details>
+        <summary>Is this calculator affiliated with Amazon KDP, IngramSpark or Lulu?</summary>
+        <p>No. It is an independent tool. Amazon KDP, IngramSpark and Lulu are trademarks of their respective owners. Every figure is built from the printers' published specifications as verified on December 19, 2026.</p>
+      </details>
+    </section>
+
+    <!-- ===== GUIDES ===== -->
+    <section class="section prose">
+      <h2 id="guides">Related guides</h2>
+      <div class="related">
+        <a href="/guides/kdp-spine-width-chart.html"><div class="t">KDP spine width chart (24–828 pages)</div><div class="d">Every page count for white, cream, groundwood, standard and premium color paper.</div></a>
+        <a href="/guides/hardcover-spine-width-chart.html"><div class="t">Hardcover spine width chart</div><div class="d">KDP case laminate, Lulu's official steps and IngramSpark template samples, plus wrap and hinge.</div></a>
+        <a href="/guides/book-cover-size-guide.html"><div class="t">Book cover size guide</div><div class="d">Bleed, wrap, hinge, 300 DPI pixels, spine text rules and barcode placement in one place.</div></a>
+      </div>
+    </section>
+
+    <!-- ===== SOURCES ===== -->
+    <section class="section prose">
+      <h2 id="sources">Sources &amp; last verified</h2>
+      <p>All thicknesses and cover rules were checked against the printers' own documentation on <strong>December 19, 2026</strong>. Printers change specs without notice, so confirm the final spine on the template generator before you upload a cover.</p>
+      <ul>
+        <li>Amazon KDP Help — <a href="https://kdp.amazon.com/en_US/help/topic/G201953020" rel="nofollow noopener" target="_blank">Create a Paperback Cover</a> (paper thickness, bleed, spine text 79-page rule, 0.0625 in clearance)</li>
+        <li>Amazon KDP Help — <a href="https://kdp.amazon.com/en_US/help/topic/G201857950" rel="nofollow noopener" target="_blank">Paperback Submission Guidelines</a> (groundwood 0.00235 in, page count rounding, trim page ranges)</li>
+        <li>Amazon KDP Help — <a href="https://kdp.amazon.com/en_US/help/topic/GDTKFJPNQCBTMRV6" rel="nofollow noopener" target="_blank">Create a Hardcover Cover</a> (15 mm wrap, 10 mm hinge, 16 mm text edge) and <a href="https://kdp.amazon.com/en_US/help/topic/GAVW3FZZAKA2KY3B" rel="nofollow noopener" target="_blank">Hardcover</a> (5 trim sizes, 75–550 pages)</li>
+        <li>Amazon KDP — <a href="https://kdp.amazon.com/cover-calculator" rel="nofollow noopener" target="_blank">Print Cover Calculator and Templates</a> (used to verify the hardcover figures: 6 × 9 in, 300 white pages → 0.865 in spine, 14.439 × 10.417 in cover)</li>
+        <li>IngramSpark — <a href="https://www.ingramspark.com/hubfs/downloads/file-creation-guide.pdf" rel="nofollow noopener" target="_blank">File Creation Guide (8.24.26)</a> (bleed, spine safety, casebound wrap 0.625 in, 0.5 in gutter/hinge, board sizing, 48-page spine-text rule)</li>
+        <li>IngramSpark — <a href="https://www.ingramspark.com/hubfs/downloads/Paper_Specs_Spark.pdf" rel="nofollow noopener" target="_blank">Paper Specifications (Rev. 8/18/23)</a> (PPI: 512 white 50 lb, 444 cream 50 lb, 400 groundwood, 377 white 70 lb)</li>
+        <li>Lulu — <a href="https://help.api.lulu.com/en/support/solutions/articles/64000254616-how-is-spine-width-calculated-" rel="nofollow noopener" target="_blank">How is spine width calculated?</a> and <a href="https://assets.lulu.com/media/guides/en/lulu-book-creation-guide.pdf" rel="nofollow noopener" target="_blank">Book Creation Guide</a> (paperback formula, hardcover step table)</li>
+        <li>Lulu — <a href="https://help.lulu.com/en/support/solutions/articles/64000308572-creating-your-hardcover-casewrap-cover" rel="nofollow noopener" target="_blank">Casewrap Books: The Basics</a> and <a href="https://assets.lulu.com/media/guides/en/lulu-book-formatting-guide.pdf" rel="nofollow noopener" target="_blank">Book Formatting Guide</a> (0.75 in wrap, 0.125 in overhang, 0.25 in hinge, 0.125 in spine clearance, avoid spine text at 80 pages or fewer)</li>
+      </ul>
+      <p style="font-size:.88rem;color:var(--muted)">Amazon, Kindle, KDP, IngramSpark and Lulu are trademarks of their respective owners. ToolShelf is independent and is not affiliated with, endorsed by, or sponsored by any of them. The calculator provides planning figures; the printer's template and proof copy are the final authority.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--ink)">ToolShelf</strong>
+        <p style="margin:.4rem 0 0;max-width:38ch">Free, precise calculators and reference tools for people who make and sell things — starting with print-book formatting.</p>
+      </div>
+      <div>
+        <h4>Book tools</h4>
+        <a href="/book-spine-calculator/">Spine &amp; cover calculator</a>
+        <a href="/guides/kdp-spine-width-chart.html">KDP spine width chart</a>
+        <a href="/guides/hardcover-spine-width-chart.html">Hardcover spine chart</a>
+        <a href="/guides/book-cover-size-guide.html">Book cover size guide</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-legal">© 2026 ToolShelf. Independent reference tool — not affiliated with Amazon KDP, IngramSpark or Lulu. Specs verified December 19, 2026; always confirm with the printer's template.</div>
+  </div>
+</footer>
+
+<script src="/assets/spine-calculator.js"></script>
+<script src="/assets/spine-calculator-ui.js"></script>
+</body>
+</html>
