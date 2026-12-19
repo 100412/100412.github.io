@@ -15,7 +15,8 @@
   var state = { unit: 'in', last: null };
 
   function comboKey() {
-    return els.printer.value + '-' + (els.binding.value === 'paperback' ? 'pb' : 'hc');
+    var p = els.printer.value === 'ingramspark' ? 'ingram' : els.printer.value;
+    return p + '-' + (els.binding.value === 'paperback' ? 'pb' : 'hc');
   }
   function cfg() { return SC.CONFIGS[comboKey()]; }
   function mmToIn(v) { return v / 25.4; }
@@ -125,22 +126,22 @@
 
     els.resSpine.textContent = SC.fmt.f3(r.spine) + ' in';
     els.resSpineSub.textContent = SC.fmt.fMm(r.spine) + ' mm · ' + SC.fmt.fPx(r.spine) + ' px @ 300 DPI';
-    els.resCover.textContent = SC.fmt.f3(r.lay.fullW) + ' × ' + SC.fmt.f3(r.lay.fullH) + ' in';
+    els.resCover.textContent = SC.fmt.fT(r.lay.fullW) + ' × ' + SC.fmt.fT(r.lay.fullH) + ' in';
     els.resCoverSub.textContent = SC.fmt.fMm(r.lay.fullW) + ' × ' + SC.fmt.fMm(r.lay.fullH) + ' mm';
     els.resCoverPx.textContent = SC.fmt.fPx(r.lay.fullW) + ' × ' + SC.fmt.fPx(r.lay.fullH) + ' px @ 300 DPI';
 
     // details
     var rows = [];
-    rows.push(['Trim size', SC.fmt.f3(r.trimW) + ' × ' + SC.fmt.f3(r.trimH) + ' in (' + SC.fmt.fMm(r.trimW) + ' × ' + SC.fmt.fMm(r.trimH) + ' mm)']);
+    rows.push(['Trim size', SC.fmt.fT(r.trimW) + ' × ' + SC.fmt.fT(r.trimH) + ' in (' + SC.fmt.fMm(r.trimW) + ' × ' + SC.fmt.fMm(r.trimH) + ' mm)']);
     rows.push(['Pages used', r.pages === r.rawPages ? r.pages + ' (even)' : r.rawPages + ' → ' + r.pages + ' (rounded up to even)']);
     if (c.kind === 'paperback') {
       rows.push(['Paper thickness', paper.factor ? SC.fmt.f3(paper.factor) + ' in per page' : '1 ÷ ' + paper.ppi + ' in per page (' + paper.ppi + ' PPI)']);
       rows.push(['Bleed', '0.125 in (3.2 mm) on every outside edge']);
-      rows.push(['Front / back cover panel', SC.fmt.f3(r.trimW) + ' × ' + SC.fmt.f3(r.trimH) + ' in']);
+      rows.push(['Front / back cover panel', SC.fmt.fT(r.trimW) + ' × ' + SC.fmt.fT(r.trimH) + ' in']);
     } else {
       rows.push(['Paper thickness', (paper.factor ? SC.fmt.f3(paper.factor) + ' in per page' : '1 ÷ ' + paper.ppi + ' in per page (' + paper.ppi + ' PPI)') + (c.kind === 'hardcover-kdp' ? ' + 0.189 in case' : '')]);
-      rows.push(['Cover board', SC.fmt.f3(r.lay.boardW) + ' × ' + SC.fmt.f3(r.lay.boardH) + ' in']);
-      rows.push(['Wrap / hinge', SC.fmt.f3(c.wrap) + ' in wrap · ' + SC.fmt.f3(c.hinge) + ' in ' + (c.kind === 'hardcover-ingram' ? 'gutter / hinge' : 'hinge') + ' each side']);
+      rows.push(['Cover board', SC.fmt.fT(r.lay.boardW) + ' × ' + SC.fmt.fT(r.lay.boardH) + ' in']);
+      rows.push(['Wrap / hinge', SC.fmt.fT(c.wrap) + ' in wrap · ' + SC.fmt.fT(c.hinge) + ' in ' + (c.kind === 'hardcover-ingram' ? 'gutter / hinge' : 'hinge') + ' each side']);
     }
     rows.push(['Spine text zone', r.spineTextAllowed ? SC.fmt.f3(r.spineUsable) + ' × ' + SC.fmt.f3(Math.max(0, r.spineSafeHeight)) + ' in safe' : 'Not allowed at this page count']);
     rows.push(['Spine in pixels', SC.fmt.fPx(r.spine) + ' px wide @ 300 DPI']);

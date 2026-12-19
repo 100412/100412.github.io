@@ -135,6 +135,7 @@
 
   /* ---------- formatting helpers ---------- */
   function f3(v) { return (Math.round(v * 1000) / 1000).toFixed(3); }
+  function fT(v) { return String(Math.round(v * 1000) / 1000); }
   function f2(v) { return (Math.round(v * 100) / 100).toFixed(2); }
   function toMm(v) { return v * MM_PER_IN; }
   function fMm(v) { return (Math.round(toMm(v) * 10) / 10).toFixed(1); }
@@ -326,7 +327,7 @@
   /* ---------- SVG diagram ---------- */
   function svgDiagram(r) {
     var lay = r.lay, fullW = lay.fullW, fullH = lay.fullH;
-    var W = 1000, padL = 14, padR = 46, padTop = 86, padBottom = 76;
+    var W = 1000, padL = 14, padR = 34, padTop = 86, padBottom = 76;
     var s = (W - padL - padR) / fullW;
     var x0 = padL, y0 = padTop;
     var H = Math.round(padTop + fullH * s + padBottom);
@@ -335,15 +336,11 @@
     function Y(v) { return (y0 + v * s).toFixed(2); }
     function S(v) { return (v * s).toFixed(2); }
 
-    out.push('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cover spread diagram: back cover, spine of ' + f3(r.spine) + ' in, and front cover; full cover ' + f3(fullW) + ' by ' + f3(fullH) + ' in." xmlns="http://www.w3.org/2000/svg">');
+    out.push('<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cover spread diagram: back cover, spine of ' + f3(r.spine) + ' in, and front cover; full cover ' + fT(fullW) + ' by ' + fT(fullH) + ' in." xmlns="http://www.w3.org/2000/svg">');
     out.push('<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker></defs>');
 
     // full cover (bleed / wrap area)
     out.push('<rect x="' + x0 + '" y="' + y0 + '" width="' + S(fullW) + '" height="' + S(fullH) + '" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>');
-    // hinge bands
-    lay.hinges.forEach(function (h) {
-      out.push('<rect x="' + X(h.x) + '" y="' + Y(h.y) + '" width="' + S(h.w) + '" height="' + S(h.h) + '" fill="#b45309" fill-opacity="0.16"/>');
-    });
     // panels
     lay.panels.forEach(function (p) {
       if (p.kind === 'spine') {
@@ -351,6 +348,10 @@
       } else {
         out.push('<rect x="' + X(p.x) + '" y="' + Y(p.y) + '" width="' + S(p.w) + '" height="' + S(p.h) + '" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>');
       }
+    });
+    // hinge bands (drawn over the cover panels)
+    lay.hinges.forEach(function (h) {
+      out.push('<rect x="' + X(h.x) + '" y="' + Y(h.y) + '" width="' + S(h.w) + '" height="' + S(h.h) + '" fill="#b45309" fill-opacity="0.22"/>');
     });
     // safe areas
     lay.safe.forEach(function (a) {
@@ -396,7 +397,7 @@
     // right dim: full height
     var rx = x0 + fullW * s + 20;
     out.push('<line x1="' + rx + '" y1="' + y0 + '" x2="' + rx + '" y2="' + (y0 + fullH * s).toFixed(2) + '" stroke="#344054" stroke-width="1.6" marker-start="url(#arr)" marker-end="url(#arr)"/>');
-    out.push('<text x="' + (rx + 24) + '" y="' + (y0 + fullH * s / 2).toFixed(2) + '" transform="rotate(90 ' + (rx + 24) + ' ' + (y0 + fullH * s / 2).toFixed(2) + ')" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#1e293b">' + f3(fullH) + ' in</text>');
+    out.push('<text x="' + (W - 6) + '" y="28" text-anchor="end" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#1e293b">Height ' + fT(fullH) + ' in · ' + fMm(fullH) + ' mm</text>');
 
     // outer margin label (bleed / wrap)
     var edgeLabel = lay.kind === 'paperback' ? 'Bleed 0.125 in' : 'Wrap ' + f3(lay.wrap) + ' in';
@@ -411,13 +412,13 @@
     var cfg = r.cfg;
     var lines = [];
     lines.push('BOOK SPINE & COVER SPECS — ' + cfg.printer + ' · ' + cfg.binding);
-    lines.push('Trim: ' + f3(r.trimW) + ' × ' + f3(r.trimH) + ' in (' + fMm(r.trimW) + ' × ' + fMm(r.trimH) + ' mm)');
+    lines.push('Trim: ' + fT(r.trimW) + ' × ' + fT(r.trimH) + ' in (' + fMm(r.trimW) + ' × ' + fMm(r.trimH) + ' mm)');
     lines.push('Paper: ' + r.paper.name);
     lines.push('Pages: ' + r.pages + (r.pages !== r.rawPages ? ' (rounded up from ' + r.rawPages + ')' : ''));
     lines.push('Spine width: ' + f3(r.spine) + ' in (' + fMm(r.spine) + ' mm · ' + fPx(r.spine) + ' px @ 300 DPI)' + (r.spineNote === 'estimate' ? ' — estimate, confirm with printer template' : ''));
-    lines.push('Full cover: ' + f3(r.lay.fullW) + ' × ' + f3(r.lay.fullH) + ' in (' + fMm(r.lay.fullW) + ' × ' + fMm(r.lay.fullH) + ' mm · ' + fPx(r.lay.fullW) + ' × ' + fPx(r.lay.fullH) + ' px @ 300 DPI)');
+    lines.push('Full cover: ' + fT(r.lay.fullW) + ' × ' + fT(r.lay.fullH) + ' in (' + fMm(r.lay.fullW) + ' × ' + fMm(r.lay.fullH) + ' mm · ' + fPx(r.lay.fullW) + ' × ' + fPx(r.lay.fullH) + ' px @ 300 DPI)');
     if (cfg.kind !== 'paperback') {
-      lines.push('Cover board: ' + f3(r.lay.boardW) + ' × ' + f3(r.lay.boardH) + ' in · Wrap ' + f3(cfg.wrap) + ' in · Hinge ' + f3(cfg.hinge) + ' in');
+      lines.push('Cover board: ' + fT(r.lay.boardW) + ' × ' + fT(r.lay.boardH) + ' in · Wrap ' + fT(cfg.wrap) + ' in · Hinge ' + fT(cfg.hinge) + ' in');
     } else {
       lines.push('Bleed: 0.125 in on every outside edge');
     }
@@ -428,6 +429,6 @@
 
   window.SpineCalc = {
     CONFIGS: CONFIGS, TRIMS: TRIMS, calculate: calculate, svgDiagram: svgDiagram, summaryText: summaryText,
-    fmt: { f3: f3, f2: f2, fMm: fMm, fPx: fPx, toMm: toMm }
+    fmt: { f3: f3, fT: fT, f2: f2, fMm: fMm, fPx: fPx, toMm: toMm }
   };
 })();
