@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Choose a Newtonian Secondary Mirror — Size &amp; Offset</title>
+<meta name="description" content="How to choose a Newtonian secondary mirror: measure L, pick the fully illuminated field, calculate size and offset, check obstruction — and the 8 common mistakes.">
+<link rel="canonical" href="https://100412.github.io/guides/newtonian-secondary-mirror-guide.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to Choose a Newtonian Secondary Mirror — Size & Offset",
+      "description": "A step-by-step guide to sizing a Newtonian secondary mirror: measure the intercept distance, choose the fully illuminated field, compute the minor axis and offset, check obstruction and collimate.",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "author": { "@type": "Organization", "name": "ToolShelf", "url": "https://100412.github.io/" },
+      "publisher": { "@type": "Organization", "name": "ToolShelf", "url": "https://100412.github.io/" },
+      "mainEntityOfPage": "https://100412.github.io/guides/newtonian-secondary-mirror-guide.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://100412.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Newtonian Secondary Mirror Calculator", "item": "https://100412.github.io/newtonian-secondary-mirror-calculator/" },
+        { "@type": "ListItem", "position": 3, "name": "How to Choose a Newtonian Secondary Mirror", "item": "https://100412.github.io/guides/newtonian-secondary-mirror-guide.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How do I measure the secondary-to-focal-plane distance L?", "acceptedAnswer": { "@type": "Answer", "text": "L runs from the centre of the secondary mirror to the focal plane along the focuser. For a new build: tube inside diameter ÷ 2 + tube wall + focuser height racked in + any camera or filter-wheel spacing + a margin of about 10 mm for focus travel. On a finished telescope, tape paper across the focuser, point at the Moon and focus, then measure from the secondary centre to the paper." } },
+        { "@type": "Question", "name": "Should a Newtonian secondary mirror be offset?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Offset = minor axis ÷ (4 × focal ratio), toward the primary mirror and away from the focuser; along the diagonal face that is × √2. A 50 mm diagonal at f/6 is offset 2.08 mm per axis (2.95 mm along the face). A sight tube or laser collimator set up correctly usually applies this offset automatically; without it the fully illuminated field is off-centre in the focuser." } },
+        { "@type": "Question", "name": "Is 25% central obstruction bad in a Newtonian?", "acceptedAnswer": { "@type": "Answer", "text": "Nils Olof Carlin’s collimation guide gives 20–25% linear as the usual visual ceiling, and wide-field photography may need 30% or more to cover the sensor. In practice a 25% obstruction costs a little fine planetary contrast, but most commercial 8 in f/6 Dobsonians ship with 2.0 in secondaries (25%) or smaller. Going to 30%+ for visual is where the image noticeably softens on planets." } },
+        { "@type": "Question", "name": "How much does a low-profile focuser help?", "acceptedAnswer": { "@type": "Answer", "text": "Every millimetre of focuser height you remove comes straight off L. On an 8 in f/6, dropping L from 201 mm to 176 mm (a focuser 25 mm lower) takes the required secondary from 50.2 mm (2.0 in) down to 46.5 mm (1.83 in) for a 20 mm field — obstruction falls from 25.0% to 22.9%. Low-profile focusers are one of the cheapest ways to shrink the diagonal." } },
+        { "@type": "Question", "name": "What size secondary for a Newtonian used for photography?", "acceptedAnswer": { "@type": "Answer", "text": "Size it to the camera sensor diagonal: 1 in 16 mm, Micro Four Thirds 21.6 mm, APS-C 28.3 mm, full frame 43.3 mm. On an 8 in f/6 with a 70 mm focuser and 45 mm camera spacing (L ≈ 246 mm), APS-C wants 63.6 mm → a 2.6 in (66 mm) diagonal at 32.5% obstruction. A low-profile focuser (L ≈ 221 mm) drops it to 60.0 mm → 2.5 in (63.5 mm) at 31.2%." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#steps">Skip to steps</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4" fill="#2f4bd8"/><rect x="9" y="8" width="5" height="16" rx="1" fill="#fff"/><rect x="16" y="8" width="4" height="16" rx="1" fill="#c7d2fe"/><rect x="22" y="8" width="2" height="16" rx="1" fill="#c7d2fe"/></svg>
+      ToolShelf
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/book-spine-calculator/">Spine Calculator</a>
+      <a href="/focus-stacking-calculator/">Focus Stacking</a>
+      <a href="/hockey-stick-flex-calculator/">Hockey Flex</a>
+      <a href="/cabinet-door-calculator/">Cabinet Doors</a>
+      <a href="/rocket-parachute-calculator/">Rocket Chute</a>
+      <a href="/newtonian-secondary-mirror-calculator/">Newt Mirror</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="narrow">
+  <article>
+    <section class="article-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/newtonian-secondary-mirror-calculator/">Newtonian Secondary Mirror Calculator</a><span>›</span>How to choose a secondary mirror</nav>
+      <h1>How to Choose a Newtonian Secondary Mirror</h1>
+      <p class="meta">Measure L, pick the field, size the diagonal, offset it and collimate · Verified December 21, 2026 · 9 min read</p>
+    </section>
+
+    <section class="prose">
+      <p>Sizing a Newtonian’s secondary mirror is one of the few parts of telescope making that is pure geometry — and still gets argued about for pages on astronomy forums. The argument exists because two goals pull against each other: a <strong>bigger diagonal</strong> fully illuminates a wider field, while a <strong>smaller one</strong> raises contrast by reducing central obstruction. This guide walks through the decision in seven steps, with worked numbers for a typical 8&quot; f/6 Dobsonian. Keep the <a href="/newtonian-secondary-mirror-calculator/">Newtonian Secondary Mirror Calculator</a> open beside it and the <a href="/guides/newtonian-secondary-mirror-size-chart.html">size chart</a> for reference tables.</p>
+
+      <div class="callout">
+        <strong>The formula you will use three times:</strong> <strong>d = D·L/F + w·(F − L)/F</strong> — the on-axis cone at the secondary plus the allowance for the fully illuminated field. And for the offset: <strong>offset = d ÷ (4 × f/#)</strong>. Offsets and field diameters are in the same unit (mm is easiest).
+      </div>
+
+      <h2 id="steps">Step 1 — Write down your primary’s real numbers</h2>
+      <ul>
+        <li><strong>D</strong> — primary mirror diameter (not the tube diameter). An 8&quot; mirror is 203.2 mm.</li>
+        <li><strong>F</strong> — primary focal length. An 8&quot; f/6 is 8 × 6 = 48 in = 1,219.2 mm. Use the mirror’s measured focal length if you have it.</li>
+        <li><strong>f/#</strong> — F ÷ D (6.0 here). Everything is more sensitive on fast mirrors: at f/4 the same L adds 50% more secondary than at f/6.</li>
+      </ul>
+
+      <h2>Step 2 — Measure the intercept distance L</h2>
+      <p>L is the distance from the <strong>centre of the secondary mirror to the focal plane</strong>, measured along the focuser. It is the number most often mis-estimated, and on an 8&quot; f/6 every 10 mm of error moves the required size by about 1.5 mm.</p>
+      <div class="equation">For a new build:
+L = tube inside diameter ÷ 2  +  tube wall  +  focuser height (racked in)
+    +  camera / filter-wheel / Paracorr spacing  +  margin (~10 mm for focus travel)
+
+8" f/6 example: 230 ÷ 2 + 6 + 70 + 0 + 10 = 201 mm</div>
+      <p>On a finished telescope, tape a piece of paper or frosted tape across the focuser, point the scope at the Moon and rack the focuser until the image is sharp: the paper is now the focal plane. Measure from the centre of the secondary to the paper. A stock 1.25&quot; rack-and-pinion focuser sits roughly 65–80 mm above the tube, a 2&quot; focuser 80–110 mm, and a low-profile focuser can be 30–50 mm.</p>
+
+      <h2>Step 3 — Decide the fully illuminated field w</h2>
+      <p>w is the diameter of the focal-plane circle that must still see 100% of the primary. Outside it, light falls off gradually (the calculator draws the curve). Pick it from what you use most:</p>
+      <ul>
+        <li><strong>Planetary visual</strong>: 6.4–9.5 mm — keeps the secondary as small as possible.</li>
+        <li><strong>General visual</strong>: 12.7 mm (0.5&quot;) is the classic advice (Beish); it fully covers the centre of any eyepiece with dimmer corners.</li>
+        <li><strong>1.25&quot; eyepiece</strong>: typical field stop 20 mm, widest about 27 mm.</li>
+        <li><strong>2&quot; eyepiece</strong>: 36–46 mm.</li>
+        <li><strong>Camera</strong>: match the sensor diagonal — 1&quot; 16 mm · Micro Four Thirds 21.6 mm · APS-C 28.3 mm · full frame 43.3 mm.</li>
+      </ul>
+
+      <h2>Step 4 — Calculate d and round up to a standard size</h2>
+      <div class="equation">d = D·L/F  +  w·(F − L)/F
+
+8" f/6, L = 201 mm, w = 20 mm:
+  on-axis cone   203.2 × 201 / 1219.2 = 33.5 mm
+  field term     20 × (1219.2 − 201) / 1219.2 = 16.7 mm
+  d = 33.5 + 16.7 = 50.2 mm  →  next standard size  2.0" (50.8 mm)</div>
+      <p>Round <strong>up</strong> to the next commercial size: 1.52, 1.83, 1.97 (50 mm), 2.0, 2.14, 2.6, 3.1, 3.5, 4.0 inches and so on (full list in the <a href="/guides/newtonian-secondary-mirror-size-chart.html">size chart</a>). Jeff Beish (ALPO) advises the next size larger from the calculated value. Mike Lockwood goes further: don’t size to the absolute minimum — a diagonal sized to the exact edge is hard to place and uses the outer glass where coating and figure defects are most common — so if the result lands close to a standard size, go one flat size up.</p>
+      <p><strong>If you add a low-profile focuser</strong> (25 mm lower → L = 176 mm), the same build needs 46.45 mm → a 1.83&quot; (46.5 mm) diagonal, with a 20.0 mm fully illuminated field and 22.9% obstruction instead of 25.0%.</p>
+
+      <h2>Step 5 — Check the central obstruction</h2>
+      <div class="equation">linear obstruction = d / D × 100 %      area obstruction = (d / D)² × 100 %</div>
+      <ul>
+        <li><strong>Visual</strong>: Nils Olof Carlin’s collimation guide puts diagonals at no more than about <strong>20–25%</strong> of the primary diameter. For the 8&quot; f/6 above: 1.83&quot; is 22.9% (5.2% of the area), 2.0&quot; is 25.0% (6.3%), 2.6&quot; is 32.5% (10.6%).</li>
+        <li><strong>Imaging</strong>: wide-field photography may need 30% or more to fully illuminate the sensor — a trade most imagers accept because the sensor needs the coverage.</li>
+        <li><strong>Commercial practice</strong>: makers typically pick 0.18–0.22 × primary diameter (Newport Glass Works). If your number falls well outside that for visual use, check that L and w are what you intend.</li>
+      </ul>
+
+      <h2>Step 6 — Offset the secondary and collimate</h2>
+      <p>Because the diagonal sits at 45°, its edge nearest the focus is closer to the focal plane and looks larger in projection. Slide the mirror <strong>toward the primary and away from the focuser</strong> by:</p>
+      <div class="equation">offset per axis     = d / (4 × f/#)
+offset along face   = offset × √2
+
+2.0" (50.8 mm) at f/6  →  50.8 / 24 = 2.12 mm per axis  →  3.0 mm along the face
+1.83" (46.5 mm) at f/6 →  46.5 / 24 = 1.94 mm per axis  →  2.74 mm along the face</div>
+      <p>Mark the offset on the mirror (a fine permanent marker at the calculated position along the major axis) if your holder allows it. With a sight tube the standard procedure — seeing the secondary appear circular and centred under the focuser, then centring the primary’s reflection — already moves the diagonal toward the primary, giving what Carlin calls “partially offset collimation”, which is fine for visual use. Mel Bartels notes that the offset barely changes what you see visually; its main job is to centre the fully illuminated field in the eyepiece.</p>
+      <ol>
+        <li><strong>Centre the secondary</strong> under the focuser with a sight tube (or a cap with a peep hole).</li>
+        <li><strong>Align the secondary</strong> so the primary mirror’s reflection is centred in it (laser or Cheshire).</li>
+        <li><strong>Align the primary</strong> so the return beam or Cheshire spot hits the centre mark.</li>
+        <li><strong>Star test</strong> on a real star at high power to confirm the collimation is true.</li>
+      </ol>
+
+      <h2>Step 7 — Imaging or fast-scope adjustments</h2>
+      <p>Cameras add spacing after the focuser, which moves the focal plane further from the secondary and grows the required diagonal. On the same 8&quot; f/6 with a 70 mm focuser and 45 mm camera spacing (L = 246 mm), an APS-C sensor (28.3 mm diagonal) needs 63.6 mm → a 2.6&quot; (66.0 mm) diagonal at 32.5% obstruction. A low-profile focuser (L = 221 mm) brings it back to 60.0 mm → 2.5&quot; (63.5 mm) at 31.2%. Coma correctors, filter wheels and off-axis guiders each add to L — add them before you buy the mirror, not after.</p>
+
+      <h2>Checklist before you buy</h2>
+      <ol class="checklist">
+        <li>D and F from the mirror’s own spec sheet (not the tube length).</li>
+        <li>L measured or built up from tube radius + wall + focuser + spacing + 10 mm margin.</li>
+        <li>w matched to your widest eyepiece field stop or camera sensor diagonal.</li>
+        <li>d = D·L/F + w·(F − L)/F, rounded up to a standard size.</li>
+        <li>Obstruction checked against the 20–25% visual guideline (30%+ for full-frame imaging).</li>
+        <li>Offset marked: d ÷ (4 × f/#) per axis, × √2 along the face.</li>
+        <li>Clear aperture confirmed: subtract the holder lip/bevel (Beish’s OR) from the quoted size if it is not the clear glass.</li>
+      </ol>
+
+      <h2>Mistakes that ruin a secondary purchase</h2>
+      <ol class="mistake-list">
+        <li><b>Using the tube length as the focal length.</b>An 8&quot; f/6 has a 1,219 mm focal length; the tube is closer to 1,100 mm with the cell and focuser. Use the mirror’s F.</li>
+        <li><b>Measuring L to the tube wall.</b>L ends at the focal plane along the focuser, not at the tube. That mistake typically makes the diagonal 5–10 mm too small.</li>
+        <li><b>Sizing for the eyepiece barrel.</b>A 1.25&quot; barrel does not mean a 31.75 mm field: the field stop is usually 20–27 mm, and a 2&quot; eyepiece stops at 36–46 mm.</li>
+        <li><b>Buying the smallest diagonal that “works”.</b>A diagonal sized to the exact edge leaves no margin for focuser height, collimation or camera spacing — Lockwood recommends a step up.</li>
+        <li><b>Buying too big “to be safe”.</b>On an 8&quot; f/6 a 2.6&quot; diagonal is 32.5% obstruction — fine for APS-C imaging, a visible contrast cost on planets for visual.</li>
+        <li><b>Skipping the offset.</b>Without it the fully illuminated field is off-centre; sight-tube centring or a short offset mark fixes it.</li>
+        <li><b>Forgetting the holder rim.</b>The bevel and holder lip (Beish’s 2 × OR) reduce the clear aperture — enter the rim per side in the calculator if the seller quotes the blank size.</li>
+        <li><b>Not checking the clear aperture on delivery.</b>Measure the coated surface with calipers before installing: commercial “2.0 inch” diagonals vary in clear aperture by a millimetre or more.</li>
+      </ol>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details open>
+          <summary>How do I measure the secondary-to-focal-plane distance L?</summary>
+          <p>L runs from the centre of the secondary mirror to the focal plane along the focuser. For a new build: tube inside diameter ÷ 2 + tube wall + focuser height racked in + any camera or filter-wheel spacing + a margin of about 10 mm for focus travel. On a finished telescope, tape paper across the focuser, point at the Moon and focus, then measure from the secondary centre to the paper.</p>
+        </details>
+        <details>
+          <summary>Should a Newtonian secondary mirror be offset?</summary>
+          <p>Yes. Offset = minor axis ÷ (4 × focal ratio), toward the primary mirror and away from the focuser; along the diagonal face that is × √2. A 50 mm diagonal at f/6 is offset 2.08 mm per axis (2.95 mm along the face). A sight tube or laser collimator set up correctly usually applies this offset automatically; without it the fully illuminated field is off-centre in the focuser.</p>
+        </details>
+        <details>
+          <summary>Is 25% central obstruction bad in a Newtonian?</summary>
+          <p>Nils Olof Carlin’s collimation guide gives 20–25% linear as the usual visual ceiling, and wide-field photography may need 30% or more to cover the sensor. In practice a 25% obstruction costs a little fine planetary contrast, but most commercial 8 in f/6 Dobsonians ship with 2.0 in secondaries (25%) or smaller. Going to 30%+ for visual is where the image noticeably softens on planets.</p>
+        </details>
+        <details>
+          <summary>How much does a low-profile focuser help?</summary>
+          <p>Every millimetre of focuser height you remove comes straight off L. On an 8 in f/6, dropping L from 201 mm to 176 mm (a focuser 25 mm lower) takes the required secondary from 50.2 mm (2.0 in) down to 46.5 mm (1.83 in) for a 20 mm field — obstruction falls from 25.0% to 22.9%. Low-profile focusers are one of the cheapest ways to shrink the diagonal.</p>
+        </details>
+        <details>
+          <summary>What size secondary for a Newtonian used for photography?</summary>
+          <p>Size it to the camera sensor diagonal: 1 in 16 mm, Micro Four Thirds 21.6 mm, APS-C 28.3 mm, full frame 43.3 mm. On an 8 in f/6 with a 70 mm focuser and 45 mm camera spacing (L ≈ 246 mm), APS-C wants 63.6 mm → a 2.6 in (66 mm) diagonal at 32.5% obstruction. A low-profile focuser (L ≈ 221 mm) drops it to 60.0 mm → 2.5 in (63.5 mm) at 31.2%.</p>
+        </details>
+      </div>
+
+      <h2>Related tools</h2>
+      <div class="related">
+        <a href="/newtonian-secondary-mirror-calculator/"><div class="t">Newtonian Secondary Mirror Calculator</div><div class="d">Required minor axis, FIF, obstruction, offset and an illumination curve for your build.</div></a>
+        <a href="/guides/newtonian-secondary-mirror-size-chart.html"><div class="t">Newtonian secondary mirror size chart</div><div class="d">Required size for 6&quot;–16&quot; primaries, L sensitivity, obstruction and offset tables.</div></a>
+        <a href="/focus-stacking-calculator/"><div class="t">Macro Focus Stacking Calculator</div><div class="d">Tool #2 on the shelf — depth of field, step size, frames and diffraction warnings.</div></a>
+      </div>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.bbastrodesigns.com/kolli/kolli.html" rel="nofollow noopener" target="_blank">Nils Olof Carlin — FAQ about Collimating a Newtonian telescope</a>: d = x + b(D − x)/F; offset = minor axis/(4 × focal ratio); visual diagonals ≤ 20–25% obstruction.</li>
+        <li><a href="https://skyandtelescope.org/astronomy-equipment/offsetting-your-secondary-mirror/" rel="nofollow noopener" target="_blank">Sky &amp; Telescope — Nils Olof Carlin, “Offsetting Your Secondary Mirror”</a> (2006): full and partial offset collimation; offset formula.</li>
+        <li><a href="https://www.alpo-astronomy.org/jbeish/Newt_Sec_Mirror.pdf" rel="nofollow noopener" target="_blank">Jeff Beish (ALPO) — Practical Calculations for Designing a Newtonian Telescope</a> (rev. Feb 2019): minimum and 100% illuminated secondary formulas; 2 × OR rim; commercial sizes; 12.7 mm general visual field.</li>
+        <li><a href="https://www.loptics.com/ATM/diagonals.html" rel="nofollow noopener" target="_blank">Michael E. Lockwood — Table of Secondary Mirror Sizes for Visual Newtonian Telescopes</a> (2007, upd. 2019): don’t undersize; intercept ≈ half the mirror + 4 in; go up one flat size when close.</li>
+        <li><a href="https://www.bbastrodesigns.com/NewtDesigner.html" rel="nofollow noopener" target="_blank">Mel Bartels — Newtonian Reflecting Telescope Designer</a> and <a href="https://www2.arnes.si/~gljsentvid10/NDAin.htm" rel="nofollow noopener" target="_blank">Newtonian Diagonal Analysis</a>: offset and off-axis illumination; offset is hard to see visually and matters most for centring the illuminated field.</li>
+        <li><a href="https://stellafane.org/tm/dob/ota/diagonal.html" rel="nofollow noopener" target="_blank">Stellafane — The Diagonal Mirror</a> and <a href="http://www.newportglass.com/ngwdiag2.htm" rel="nofollow noopener" target="_blank">Newport Glass Works — Selecting Your Diagonal Mirror</a>: standard sizes, 45° diagonals by minor axis, makers’ 0.18–0.22 × D rule.</li>
+      </ul>
+      <p style="font-size:.88rem;color:var(--muted)">Figures verified December 21, 2026. Mel Bartels, Stellafane, Newport Glass Works and other names are trademarks or service marks of their respective owners; ToolShelf is independent and not affiliated with them. Planning estimates from published geometry — confirm the actual mirror, holder and focuser, and run a full ray-trace for fast or large mirrors.</p>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--ink)">ToolShelf</strong>
+        <p style="margin:.4rem 0 0;max-width:38ch">Free, precise calculators and reference tools for people who make and fly things — books, macro photography, hockey, cabinets, model rockets and telescopes.</p>
+      </div>
+      <div>
+        <h4>Tools &amp; guides</h4>
+        <a href="/book-spine-calculator/">Spine &amp; cover calculator</a>
+        <a href="/focus-stacking-calculator/">Focus stacking calculator</a>
+        <a href="/hockey-stick-flex-calculator/">Hockey stick flex calculator</a>
+        <a href="/cabinet-door-calculator/">Cabinet door overlay calculator</a>
+        <a href="/rocket-parachute-calculator/">Rocket parachute calculator</a>
+        <a href="/newtonian-secondary-mirror-calculator/">Newtonian secondary mirror calculator</a>
+        <a href="/guides/rocket-parachute-size-chart.html">Rocket parachute size chart</a>
+        <a href="/guides/newtonian-secondary-mirror-size-chart.html">Secondary mirror size chart</a>
+        <a href="/guides/cabinet-door-overlay-chart.html">Cabinet door overlay chart</a>
+        <a href="/guides/hockey-stick-flex-chart.html">Hockey stick flex chart</a>
+        <a href="/guides/focus-stacking-step-size-chart.html">Step size chart</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-legal">© 2026 ToolShelf. Independent reference tool — not affiliated with Amazon KDP, IngramSpark, Lulu, Zerene Stacker, any camera maker, Bauer, CCM, Warrior, Pure Hockey, Blum, Rockler, Woodcraft, Hampton Bay, Cabinet Now, Barker Door, WalzCraft, Estes, Apogee, Aerotech, Fruity Chutes, NAR, Mel Bartels, Stellafane or any other brand or organization named on this site. Specs and formulas verified December 19–21, 2026; always confirm with the maker’s instructions before ordering or cutting.</div>
+  </div>
+</footer>
+</body>
+</html>

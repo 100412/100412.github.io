@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newtonian Secondary Mirror Calculator — Free Size &amp; Offset</title>
+<meta name="description" content="Free Newtonian secondary mirror calculator: instant diagonal size in mm and inches, fully illuminated field, obstruction %, offset and illumination curve.">
+<link rel="canonical" href="https://100412.github.io/newtonian-secondary-mirror-calculator/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Newtonian Secondary Mirror Calculator — Free Size &amp; Offset">
+<meta property="og:description" content="Free Newtonian secondary mirror calculator: instant diagonal size in mm and inches, fully illuminated field, obstruction %, offset and illumination curve.">
+<meta property="og:url" content="https://100412.github.io/newtonian-secondary-mirror-calculator/">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Newtonian Secondary Mirror Size & Offset Calculator",
+      "url": "https://100412.github.io/newtonian-secondary-mirror-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Calculate the secondary (diagonal) mirror size for a Newtonian telescope: required minor axis from primary diameter, focal length and secondary-to-focal-plane distance; fully illuminated field, central obstruction, diagonal offset and edge illumination for a candidate size — in mm and inches.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isPartOf": { "@type": "WebSite", "name": "ToolShelf", "url": "https://100412.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://100412.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Newtonian Secondary Mirror Calculator", "item": "https://100412.github.io/newtonian-secondary-mirror-calculator/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How do I calculate the secondary mirror size for a Newtonian telescope?", "acceptedAnswer": { "@type": "Answer", "text": "Use d = D·L/F + w·(F − L)/F, where D is the primary diameter, F the primary focal length, L the distance from the secondary centre to the focal plane, and w the fully illuminated field diameter you want. For a 200 mm f/6 primary (F = 1200 mm) with L = 200 mm and w = 20 mm: d = 200×200/1200 + 20×(1200 − 200)/1200 = 33.3 + 16.7 = 50.0 mm (1.97 in), the next standard size 1.97 in (50.0 mm, a metric 50 mm diagonal) with 25.0% linear obstruction; an imperial 2.0 in (50.8 mm) gives a 21.0 mm field and 25.4% obstruction." } },
+        { "@type": "Question", "name": "What size secondary mirror does an 8 inch f/6 Newtonian need?", "acceptedAnswer": { "@type": "Answer", "text": "With an 8 in (203.2 mm) f/6 primary (F = 1219 mm) and a 200 mm secondary-to-focus distance: a 1.83 in (46.5 mm) diagonal gives a 15.7 mm fully illuminated field at 22.9% obstruction, a 2.0 in (50.8 mm) gives 20.9 mm at 25.0%, and a 2.14 in (54.4 mm) gives 25.1 mm at 26.8%. Visual 1.25 in eyepieces (field stop about 20 mm) fit the 2.0 in; a low-profile focuser that shortens L to 160 mm drops the requirement to about 1.83 in." } },
+        { "@type": "Question", "name": "What is the fully illuminated field and what size should I choose?", "acceptedAnswer": { "@type": "Answer", "text": "The fully illuminated field is the focal-plane circle that still sees 100% of the primary mirror; outside it, illumination falls off gradually. For visual use, 12.7 mm (0.5 in) is the classic minimum and a 1.25 in eyepiece field stop is typically 20 mm (27 mm at most). A 2 in eyepiece wants 36–46 mm. For imaging, match the camera sensor diagonal: 1 in sensor 16 mm, Micro Four Thirds 21.6 mm, APS-C 28.3 mm, full frame 43.3 mm." } },
+        { "@type": "Question", "name": "How do I measure the secondary-to-focal-plane distance L?", "acceptedAnswer": { "@type": "Answer", "text": "L is measured from the centre of the secondary mirror to the focal plane, along the focuser: half the tube inside diameter + tube wall + focuser height racked in + any extension for a camera or filter wheel + a small margin (about 10 mm) so the focuser still has travel. For an 8 in mirror in a 230 mm inside-diameter tube with a 6 mm wall and a 70 mm focuser height, L ≈ 115 + 6 + 70 + 10 = 201 mm. On a finished scope, tape paper across the focuser, focus on the Moon and measure from the secondary centre to the paper." } },
+        { "@type": "Question", "name": "What is the secondary mirror offset and how much do I need?", "acceptedAnswer": { "@type": "Answer", "text": "Because the diagonal is tilted at 45°, its near edge is closer to the focus, so the mirror is offset towards the primary and away from the focuser by offset = minor axis ÷ (4 × focal ratio) (Nils Olof Carlin). A 50 mm diagonal in an f/6 telescope is offset 50 ÷ 24 = 2.08 mm in each direction, which is 2.95 mm along the diagonal’s face. Many builders use a sight tube or laser collimator that sets this offset automatically; the offset barely affects visual images but does center the fully illuminated field." } },
+        { "@type": "Question", "name": "How much central obstruction is acceptable in a Newtonian?", "acceptedAnswer": { "@type": "Answer", "text": "Nils Olof Carlin’s collimation guide puts visual diagonals at no more than about 20–25% of the primary diameter; wide-field photography may need 30% or more to cover the sensor. Above 30% linear obstruction, contrast loss on planets becomes noticeable for visual use. Mike Lockwood warns against choosing the smallest possible secondary, and recommends going up one standard size when the calculation lands close to a standard size." } },
+        { "@type": "Question", "name": "Should I buy the next standard size up or a smaller secondary?", "acceptedAnswer": { "@type": "Answer", "text": "Jeff Beish (ALPO) advises taking the next commercially available size above the calculated value. Going one size below saves a little contrast (obstruction drops about 2–3 points) but shrinks the fully illuminated field and can leave the corners of a wide eyepiece dim — the calculator’s illumination curve shows exactly how much. Going one size up adds margin and is the safer choice for imaging or if you may add a Paracorr or filter wheel later." } },
+        { "@type": "Question", "name": "What is the smallest secondary that still catches the whole primary mirror?", "acceptedAnswer": { "@type": "Answer", "text": "For the on-axis point only, the minimum clear minor axis is D·L/F — the diameter of the primary’s light cone where it reaches the secondary. For a 200 mm f/6 primary with L = 200 mm that is 200×200/1200 = 33.3 mm. A secondary that small fully illuminates only a point at the centre of the field; anything larger adds the fully illuminated field w·(F − L)/F. Jeff Beish adds the holder’s overlap rim (2 × OR) to the minimum." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4" fill="#2f4bd8"/><rect x="9" y="8" width="5" height="16" rx="1" fill="#fff"/><rect x="16" y="8" width="4" height="16" rx="1" fill="#c7d2fe"/><rect x="22" y="8" width="2" height="16" rx="1" fill="#c7d2fe"/></svg>
+      ToolShelf
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/book-spine-calculator/">Spine Calculator</a>
+      <a href="/focus-stacking-calculator/">Focus Stacking</a>
+      <a href="/hockey-stick-flex-calculator/">Hockey Flex</a>
+      <a href="/cabinet-door-calculator/">Cabinet Doors</a>
+      <a href="/rocket-parachute-calculator/">Rocket Chute</a>
+      <a href="/newtonian-secondary-mirror-calculator/" aria-current="page">Newt Mirror</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span>Newtonian Secondary Mirror Calculator</nav>
+
+    <section class="hero">
+      <span class="eyebrow">Free telescope-making tool</span>
+      <h1>Newtonian Secondary Mirror Size &amp; Offset Calculator</h1>
+      <p class="lead">Size the <strong>diagonal (secondary) mirror</strong> for a Newtonian telescope — and check a size you already have. Enter the primary diameter and focal length, the secondary-to-focal-plane distance (L) and the fully illuminated field you want, and get the <strong>required minor axis</strong> in mm and inches, the next standard size up (e.g. <em>200 mm f/6, L 200 mm, 20 mm field → 50.0 mm, a 1.97 in (50 mm) diagonal</em>), the central obstruction, the <strong>offset</strong> and an illumination curve across the field.</p>
+      <div class="hero-meta">
+        <span><i class="dot"></i>Sources verified December 21, 2026</span>
+        <span>Minor axis mm/in · FIF · obstruction · offset · illumination curve</span>
+        <span>No sign-up, nothing uploaded</span>
+      </div>
+    </section>
+
+    <section id="calculator" class="calc-grid" aria-label="Newtonian secondary mirror size calculator">
+      <!-- ===== INPUTS ===== -->
+      <div class="card calc-inputs">
+        <h2 style="font-size:1.1rem;margin-bottom:.9rem">Your telescope</h2>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="preset">Typical primary setup</label>
+            <div class="seg" role="group" aria-label="Input unit">
+              <button type="button" data-unit="mm" aria-pressed="true">mm</button>
+              <button type="button" data-unit="in" aria-pressed="false">in</button>
+            </div>
+          </div>
+          <select id="preset"></select>
+          <div class="hint">Fills in mirror diameter, focal length and a typical intercept distance — edit any value afterwards.</div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="D">Primary diameter (D)</label>
+            <input type="text" id="D" inputmode="decimal" value="200" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="F">Primary focal length (F)</label>
+            <input type="text" id="F" inputmode="decimal" value="1200" autocomplete="off">
+          </div>
+        </div>
+        <div class="hint" id="fHint" style="margin:-.55rem 0 .9rem"></div>
+
+        <div class="field">
+          <label for="L">Secondary to focal plane (L)</label>
+          <input type="text" id="L" inputmode="decimal" value="200" autocomplete="off">
+          <div class="hint" id="lHint"></div>
+        </div>
+
+        <div class="sub-grid">
+          <label class="check-row" style="margin-bottom:.6rem"><input type="checkbox" id="useTube"> Estimate L from my tube</label>
+          <div id="tubeFields">
+            <div class="row-2">
+              <div class="field">
+                <label for="tubeID">Tube inside diameter (mm)</label>
+                <input type="text" id="tubeID" inputmode="decimal" value="230" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="wall">Tube wall (mm)</label>
+                <input type="text" id="wall" inputmode="decimal" value="6" autocomplete="off">
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="focuserH">Focuser height, racked in (mm)</label>
+                <input type="text" id="focuserH" inputmode="decimal" value="70" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="extra">Camera / extension spacing (mm)</label>
+                <input type="text" id="extra" inputmode="decimal" value="0" autocomplete="off">
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="margin">Margin for focus travel (mm)</label>
+                <input type="text" id="margin" inputmode="decimal" value="10" autocomplete="off">
+              </div>
+              <div class="field">
+                <label>Result</label>
+                <div class="pill info" id="tubeL" style="font-size:.92rem;padding:.55rem .65rem;display:block">L = —</div>
+              </div>
+            </div>
+            <div class="hint" id="tubeHint" style="margin:-.4rem 0 .8rem"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="wPreset">Fully illuminated field — target</label>
+          <select id="wPreset"></select>
+          <div class="row-2" style="margin-top:.5rem">
+            <div>
+              <label for="w">Field diameter (w)</label>
+              <input type="text" id="w" inputmode="decimal" value="20" autocomplete="off">
+            </div>
+            <div></div>
+          </div>
+          <div class="hint" id="wHint"></div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="s">Candidate secondary minor axis</label>
+            <input type="text" id="s" inputmode="decimal" value="50" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="rim">Holder rim / bevel per side</label>
+            <input type="text" id="rim" inputmode="decimal" value="0" autocomplete="off">
+          </div>
+        </div>
+        <div class="hint" id="sHint" style="margin:-.55rem 0 .3rem"></div>
+        <div class="hint" id="rimHint" style="margin:0 0 .9rem"></div>
+
+        <p class="hint" style="margin-bottom:0">Results update as you type. Everything runs in your browser and your setup is written to the URL so you can bookmark or share it.</p>
+      </div>
+
+      <!-- ===== RESULTS ===== -->
+      <div class="card sticky-col" aria-live="polite">
+        <div class="summary-line" id="summaryLine">—</div>
+
+        <div class="result-headline">
+          <div class="metric">
+            <div class="k">Required secondary minor axis</div>
+            <div class="v" id="resReq">—</div>
+            <div class="s" id="resReqSub"></div>
+          </div>
+          <div class="metric alt">
+            <div class="k">Next standard size up</div>
+            <div class="v" id="resNext">—</div>
+            <div class="s" id="resNextSub"></div>
+          </div>
+        </div>
+
+        <div class="notices" id="notices"></div>
+
+        <div class="compare-grid" id="compareGrid" aria-label="Standard secondary sizes compared"></div>
+        <div class="alt-row" id="altPills"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="copyBtn">Copy sizing summary</button>
+          <button type="button" class="btn btn-ghost" id="linkBtn">Copy share link</button>
+        </div>
+        <div class="copy-feedback" id="copyFeedback" role="status"></div>
+
+        <div class="detail-grid" id="details"></div>
+
+        <div class="diagram-wrap">
+          <div id="diagram"></div>
+          <p class="diagram-cap">Left: the folded light path — the cone from the primary narrows to the secondary and turns 90° to the focal plane. Right: what fraction of the primary reaches each point of the field, with the 100% fully illuminated zone shaded. The dashed line marks the edge of the field you asked for.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AT A GLANCE ===== -->
+    <section class="section" aria-label="Required secondary size for typical Newtonian setups">
+      <div class="card">
+        <h2 style="font-size:1.2rem">Required secondary size at a glance — typical setups</h2>
+        <p class="small-muted" style="margin-top:-.3rem">Required clear minor axis (and the next standard size up) for common primaries, using a typical intercept distance L for each. A 20 mm field suits 1.25&quot; eyepieces; 43.3 mm covers a full-frame camera.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Primary</th><th class="num">Focal length</th><th class="num">Typical L</th><th class="num">On-axis min</th><th class="num">For 20 mm field</th><th class="num">For 43.3 mm field</th><th class="num">Obstruction at 20 mm size</th></tr></thead>
+            <tbody>
+              <tr><td><strong>6&quot; f/8</strong> (152 mm)</td><td class="num">1,219 mm</td><td class="num">145 mm</td><td class="num">18.1 mm (0.71&quot;)</td><td class="num">35.7 mm (1.41&quot;) → 1.5&quot;</td><td class="num">56.3 mm (2.22&quot;) → 2.25&quot;</td><td class="num">25.0%</td></tr>
+              <tr><td><strong>6&quot; f/5</strong> (152 mm)</td><td class="num">762 mm</td><td class="num">145 mm</td><td class="num">29.0 mm (1.14&quot;)</td><td class="num">45.2 mm (1.78&quot;) → 1.83&quot;</td><td class="num">64.1 mm (2.52&quot;) → 2.6&quot;</td><td class="num">30.5%</td></tr>
+              <tr><td><strong>8&quot; f/6</strong> (203 mm)</td><td class="num">1,219 mm</td><td class="num">200 mm</td><td class="num">33.3 mm (1.31&quot;)</td><td class="num">50.1 mm (1.97&quot;) → 2.0&quot;</td><td class="num">69.5 mm (2.74&quot;) → 3.0&quot;</td><td class="num">25.0%</td></tr>
+              <tr><td><strong>8&quot; f/5</strong> (203 mm)</td><td class="num">1,016 mm</td><td class="num">200 mm</td><td class="num">40.0 mm (1.57&quot;)</td><td class="num">56.1 mm (2.21&quot;) → 2.25&quot;</td><td class="num">74.8 mm (2.94&quot;) → 3.0&quot;</td><td class="num">28.1%</td></tr>
+              <tr><td><strong>8&quot; f/4</strong> (203 mm)</td><td class="num">813 mm</td><td class="num">200 mm</td><td class="num">50.0 mm (1.97&quot;)</td><td class="num">65.1 mm (2.56&quot;) → 2.6&quot;</td><td class="num">82.6 mm (3.25&quot;) → 3.5&quot;</td><td class="num">32.5%</td></tr>
+              <tr><td><strong>10&quot; f/5</strong> (254 mm)</td><td class="num">1,270 mm</td><td class="num">230 mm</td><td class="num">46.0 mm (1.81&quot;)</td><td class="num">62.4 mm (2.46&quot;) → 2.5&quot;</td><td class="num">81.5 mm (3.21&quot;) → 3.5&quot;</td><td class="num">25.0%</td></tr>
+              <tr><td><strong>12&quot; f/5</strong> (305 mm)</td><td class="num">1,524 mm</td><td class="num">260 mm</td><td class="num">52.0 mm (2.05&quot;)</td><td class="num">68.6 mm (2.70&quot;) → 3.0&quot;</td><td class="num">87.9 mm (3.46&quot;) → 3.5&quot;</td><td class="num">25.0%</td></tr>
+              <tr><td><strong>12&quot; f/4</strong> (305 mm)</td><td class="num">1,219 mm</td><td class="num">260 mm</td><td class="num">65.0 mm (2.56&quot;)</td><td class="num">80.7 mm (3.18&quot;) → 3.5&quot;</td><td class="num">99.1 mm (3.90&quot;) → 4.0&quot;</td><td class="num">29.2%</td></tr>
+              <tr><td><strong>16&quot; f/4.5</strong> (406 mm)</td><td class="num">1,829 mm</td><td class="num">315 mm</td><td class="num">70.0 mm (2.76&quot;)</td><td class="num">86.6 mm (3.41&quot;) → 3.5&quot;</td><td class="num">105.8 mm (4.17&quot;) → 4.25&quot;</td><td class="num">21.9%</td></tr>
+              <tr><td><strong>16&quot; f/4</strong> (406 mm)</td><td class="num">1,626 mm</td><td class="num">315 mm</td><td class="num">78.8 mm (3.10&quot;)</td><td class="num">94.9 mm (3.74&quot;) → 4.0&quot;</td><td class="num">113.7 mm (4.47&quot;) → 4.5&quot;</td><td class="num">25.0%</td></tr>
+            </tbody>
+            <caption>d = D·L/F + w·(F − L)/F with no rim allowance. L is a typical intercept distance (tube inside radius + wall + focuser + margin: roughly half the mirror diameter plus 4 in, Lockwood’s rule of thumb). Obstruction is the linear central obstruction of the standard size at the 20 mm field column. Use the calculator above with your measured L and field for your own build.</caption>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8 inch f/6 TABLE ===== -->
+    <section class="section" aria-label="Standard secondary sizes compared for an 8 inch f/6">
+      <div class="card">
+        <h2 style="font-size:1.2rem">What each standard secondary does in an 8&quot; f/6 (L = 200 mm)</h2>
+        <p class="small-muted" style="margin-top:-.3rem">An 8 in f/6 with a 1,219 mm focal length and a 200 mm secondary-to-focus distance, so the on-axis cone at the secondary is 33.3 mm. “FIF” is the fully illuminated field diameter; offset is the Carlin offset per axis (minor axis ÷ 4 × focal ratio).</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th class="num">Secondary (minor axis)</th><th class="num">FIF</th><th class="num">Linear obstruction</th><th class="num">Area obstruction</th><th class="num">Offset per axis</th><th>Covers</th></tr></thead>
+            <tbody>
+              <tr><td class="num">1.52&quot; (38.6 mm)</td><td class="num">6.3 mm</td><td class="num">19.0%</td><td class="num">3.6%</td><td class="num">1.61 mm</td><td>Planetary visual (9.5 mm field just misses)</td></tr>
+              <tr><td class="num">1.83&quot; (46.5 mm)</td><td class="num">15.7 mm</td><td class="num">22.9%</td><td class="num">5.2%</td><td class="num">1.94 mm</td><td>General visual 12.7 mm (0.5&quot;)</td></tr>
+              <tr><td class="num">2.00&quot; (50.8 mm)</td><td class="num">20.9 mm</td><td class="num">25.0%</td><td class="num">6.3%</td><td class="num">2.12 mm</td><td>1.25&quot; eyepiece field stop (20 mm)</td></tr>
+              <tr><td class="num">2.14&quot; (54.4 mm)</td><td class="num">25.1 mm</td><td class="num">26.8%</td><td class="num">7.2%</td><td class="num">2.26 mm</td><td>1.25&quot; eyepiece maximum (27 mm is just short)</td></tr>
+              <tr><td class="num">2.60&quot; (66.0 mm)</td><td class="num">39.1 mm</td><td class="num">32.5%</td><td class="num">10.6%</td><td class="num">2.75 mm</td><td>2&quot; eyepiece field stop (36 mm); APS-C imaging</td></tr>
+              <tr><td class="num">3.10&quot; (78.7 mm)</td><td class="num">54.3 mm</td><td class="num">38.8%</td><td class="num">15.0%</td><td class="num">3.28 mm</td><td>Full-frame sensor (43.3 mm) with margin</td></tr>
+            </tbody>
+            <caption>Computed with the calculator’s engine, D = 203.2 mm, F = 1219.2 mm, L = 200 mm, no rim allowance. Obstruction = minor axis ÷ diameter (linear) and its square (area). A 1.25&quot; focuser and low-profile focuser that cut L to 160 mm would take 19 mm off the on-axis cone and about 8 mm off the required size.</caption>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section prose">
+      <h2 id="how-it-works">How the calculator works</h2>
+      <p>A Newtonian’s secondary has to do two things: catch the whole converging cone from the primary on axis, and catch the slightly shifted cones from the edges of the field you want to use. Both are plain geometry — similar triangles through the cone.</p>
+
+      <h3>The secondary size formula</h3>
+      <div class="equation">on-axis cone at secondary   c = D · L / F
+required minor axis         d = D·L/F  +  w · (F − L) / F
+                           = c + w · (1 − L/F)
+
+D = primary diameter · F = primary focal length · L = secondary centre to focal plane
+w = fully illuminated field diameter · (add 2 × rim if the holder eats into the clear aperture)
+
+— equivalent form (Carlin):  x = (F·d − D·b)/(F − b)   with b = L</div>
+      <p>This is Nils Olof Carlin’s fully illuminated field equation solved for the diagonal <em>d</em>, and the same expression as Jeff Beish’s “100% illuminated secondary”: <em>c = l(D − i)/F + i</em> (with <em>l = L</em>, <em>i = w</em>). Inside that field every point sees the whole primary; outside it, only part of the primary’s light reaches the focal plane.</p>
+
+      <h3>Why the field term is (F − L)/F, not 1</h3>
+      <p>A star at the edge of the field — at radius w/2 in the focal plane — sends a bundle of rays that leaves the primary at an angle. At the secondary plane (distance F − L down the tube from the focal plane) that bundle’s centre is shifted away from the optical axis by <strong>(w/2) × (F − L)/F</strong>, while the bundle itself is a circle of diameter <strong>D·L/F</strong>. To keep the shifted bundle inside the diagonal, the minor axis must be <em>D·L/F + w·(F − L)/F</em>: for a field radius r, shift = r·(F − L)/F, and over the full field diameter w that doubles to w·(F − L)/F. The further the focal plane is from the secondary (higher L), the bigger the cone at the secondary and the bigger the secondary needed.</p>
+
+      <h3>Standard sizes and the next size up</h3>
+      <p>The calculator rounds the requirement up to the next commercial minor-axis size: 0.75, 1.0, 1.22, 1.25, 1.30, 1.33, 1.5, 1.52, 1.61, 1.75, 1.83, 1.97 (50 mm), 2.0, 2.14, 2.25, 2.5, 2.6, 3.0, 3.1, 3.5, 4.0, 4.25, 4.5, 5.0 and 6.0 inches. 45° diagonals are always sold by their <strong>minor axis</strong> (Stellafane; Beish). Beish’s advice is to take the next size larger from the calculated value; Lockwood goes one step further and adds a full step when the result lands close to a standard size, because a secondary sized to the exact minimum is hard to place and uses the edge of the glass where defects are most likely.</p>
+
+      <h3>Central obstruction</h3>
+      <div class="equation">linear obstruction = d / D × 100 %
+area obstruction   = (d / D)² × 100 %</div>
+      <p>Carlin’s collimation guide puts visual diagonals at no more than about 20–25% of the primary diameter, and wide-field photography may need 30% or more. For the 8&quot; f/6 above, a 1.83&quot; secondary is 22.9% linear (5.2% of the area) and a 2.0&quot; is 25.0% (6.3%). That is the trade: the larger secondary covers a wider field at the cost of a few points of contrast on planets.</p>
+
+      <h3>Offset — why the secondary is not centered</h3>
+      <div class="equation">offset (each direction) = minor axis / (4 × focal ratio)
+offset along the diagonal face = offset × √2
+
+50 mm diagonal at f/6  →  50 / 24 = 2.08 mm toward the primary and away from the focuser
+                          = 2.95 mm along the mirror’s face</div>
+      <p>Because the diagonal sits at 45°, its edge nearest the focus is closer to the focal plane and appears larger in projection. Sliding the mirror down toward the primary and away from the focuser by the offset centres the fully illuminated field on the focuser axis (Nils Olof Carlin, Sky &amp; Telescope; Mel Bartels’ diagonal analysis). Many builders let a sight tube or laser collimator set this automatically — centering the primary’s reflection in the sight tube already offsets the diagonal toward the primary.</p>
+
+      <h3>The illumination curve</h3>
+      <p>Outside the fully illuminated field, illumination falls gradually rather than cutting off. At a field radius r the beam is shifted by r·(F − L)/F at the secondary; the calculator takes the overlap between that beam circle (diameter D·L/F) and the secondary’s clear aperture (diameter d) and divides by the beam area. This circular-aperture overlap approximation ignores the 45° ellipse projection (Mel Bartels’ analysis uses the ellipse), so it is slightly optimistic and very close near the 100% zone; use it as a planning curve, not a ray-trace. Illumination loss in magnitudes is −2.5·log₁₀(fraction).</p>
+
+      <h3>Assumptions and limits</h3>
+      <ul>
+        <li>Paraxial geometry with a circular, unobstructed primary. It does not model the spider vanes, the holder lip (unless you enter a rim allowance), focuser drawtube vignetting, coma correctors, filter wheels, or alignment error.</li>
+        <li>The candidate size is treated as the clear reflective minor axis unless you enter a rim/bevel per side, which is subtracted from the candidate and added to the requirement (Beish’s 2 × OR).</li>
+        <li>Sources verified <strong>December 21, 2026</strong>. Always check the actual clear aperture of the diagonal you buy — commercial sizes sometimes quote the glass blank rather than the coated surface.</li>
+      </ul>
+    </section>
+
+    <!-- ===== WORKED EXAMPLES ===== -->
+    <section class="section prose">
+      <h2 id="examples">Worked examples</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Setup</th><th>Formula</th><th class="num">Required</th><th class="num">Next standard → result</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>A.</strong> 200 mm f/6 (F 1,200 mm) · L 200 mm · 20 mm field <em>(the default)</em></td>
+              <td>200×200/1200 + 20×1000/1200 = 33.3 + 16.7</td>
+              <td class="num">50.0 mm (1.97&quot;)</td>
+              <td class="num">1.97&quot; (50.0 mm) — 20.0 mm FIF, 25.0% obstruction, offset 2.08 mm/axis</td>
+            </tr>
+            <tr>
+              <td><strong>B.</strong> 8&quot; f/6 (203.2 / 1,219.2 mm) · L 200 mm · 20 mm field</td>
+              <td>203.2×200/1219.2 + 20×1019.2/1219.2 = 33.3 + 16.7</td>
+              <td class="num">50.1 mm (1.97&quot;)</td>
+              <td class="num">2.0&quot; (50.8 mm) — 20.9 mm FIF, 25.0% obstruction, offset 2.12 mm/axis</td>
+            </tr>
+            <tr>
+              <td><strong>C.</strong> 12&quot; f/5 (304.8 / 1,524 mm) · L 260 mm · 43.3 mm field (full frame)</td>
+              <td>304.8×260/1524 + 43.3×1264/1524 = 52.0 + 35.9</td>
+              <td class="num">87.9 mm (3.46&quot;)</td>
+              <td class="num">3.5&quot; (88.9 mm) — 44.5 mm FIF, 29.2% obstruction, offset 4.45 mm/axis</td>
+            </tr>
+          </tbody>
+          <caption>A is the calculator’s default: a 200 mm f/6 with L = 200 mm and a 20 mm target field lands exactly on a 50 mm (1.97&quot;) metric diagonal — 20.0 mm FIF and 25.0% obstruction (an imperial 2.0&quot; / 50.8 mm would give 21.0 mm and 25.4%). B is the same build in imperial mirror sizes. C shows why full-frame imaging needs a bigger diagonal: a 12&quot; f/5 with a 43.3 mm sensor wants 3.46&quot;, so a 3.5&quot; diagonal — while a visual 20 mm field in the same scope needs only 2.70&quot; → a 3.0&quot; (25.0% obstruction).</caption>
+        </table>
+      </div>
+      <p class="small-muted">A: d = 33.333 + 16.667 = 50.00 mm; with d = 50 mm, FIF = (50 − 33.333)×1200/1000 = 20.0 mm, obstruction 50/200 = 25.0% (6.3% area), offset 50/(4×6) = 2.08 mm per axis, 2.95 mm along the face. B: d = 33.333 + 16.719 = 50.05 mm → 2.0 in (50.8 mm) → FIF = (50.8 − 33.333)×1219.2/1019.2 = 20.9 mm, obstruction 50.8/203.2 = 25.0% linear (6.3% area), offset 50.8/(4×6) = 2.12 mm per axis, 2.99 mm along the face. C: d = 52.0 + 35.9 = 87.9 mm → 3.5 in (88.9 mm) → FIF = (88.9 − 52.0)×1524/1264 = 44.5 mm, obstruction 88.9/304.8 = 29.2% linear (8.5% area), offset 88.9/(4×5) = 4.45 mm per axis, 6.29 mm along the face.</p>
+    </section>
+
+    <!-- ===== MISTAKES ===== -->
+    <section class="section prose">
+      <h2 id="mistakes">8 mistakes when sizing a Newtonian secondary</h2>
+      <ol class="mistake-list">
+        <li><b>Using the tube length as the focal length.</b>The mirror’s focal length is what the cone follows; an 8&quot; f/6 has a 1,219 mm focal length even though the tube is only about 1,100 mm long with the cell and focuser.</li>
+        <li><b>Measuring L to the tube wall instead of the focal plane.</b>L runs from the secondary centre to the focal plane along the focuser: half the tube inside diameter + wall + focuser height racked in + camera spacing + a margin for travel. A 20 mm error in L moves the required size by about D × 20 / F mm (3 mm on an 8&quot; f/6).</li>
+        <li><b>Forgetting the camera or filter wheel.</b>Every millimetre of backfocus you add moves the focal plane further from the secondary and grows the required diagonal — why imaging Newtonians need bigger secondaries than the same scope used visually.</li>
+        <li><b>Sizing for the eyepiece barrel rather than the field stop.</b>A 1.25&quot; barrel does not mean a 31.75 mm field: most 1.25&quot; eyepieces stop at 20–27 mm, and a 2&quot; eyepiece at 36–46 mm. Size the fully illuminated field to the field stop of the eyepiece or the diagonal of the sensor.</li>
+        <li><b>Picking the absolutely smallest diagonal.</b>A secondary that only fully illuminates a point is hard to place and uses the edge of the glass, where defects live (Lockwood, 2019). Go up one standard size when the calculation lands close to a standard size.</li>
+        <li><b>Going too big “to be safe”.</b>Every step up adds 2–3 points of linear obstruction. On an 8&quot; f/6, moving from 1.83&quot; to 2.6&quot; raises obstruction from about 23% to 32% and costs planetary contrast. Check the illumination curve before upsizing.</li>
+        <li><b>Ignoring the offset.</b>Without the offset the fully illuminated field is not centered in the focuser and one side of a wide-field view is dimmer. Offset = minor axis ÷ (4 × focal ratio) toward the primary and away from the focuser — many builders mark it and let a sight tube or laser finish the job.</li>
+        <li><b>Quoting the glass size instead of the clear aperture.</b>Some sellers list the blank or the holder size; the bevel and holder lip (Beish’s OR) do not reflect light. Enter the rim per side to see what the clear aperture really is.</li>
+      </ol>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section prose faq">
+      <h2 id="faq">Frequently asked questions</h2>
+
+      <details open>
+        <summary>How do I calculate the secondary mirror size for a Newtonian telescope?</summary>
+        <p>Use d = D·L/F + w·(F − L)/F, where D is the primary diameter, F the primary focal length, L the distance from the secondary centre to the focal plane, and w the fully illuminated field diameter you want. For a 200 mm f/6 primary (F = 1200 mm) with L = 200 mm and w = 20 mm: d = 200×200/1200 + 20×(1200 − 200)/1200 = 33.3 + 16.7 = 50.0 mm (1.97 in), the next standard size 1.97 in (50.0 mm, a metric 50 mm diagonal) with 25.0% linear obstruction; an imperial 2.0 in (50.8 mm) gives a 21.0 mm field and 25.4% obstruction.</p>
+      </details>
+      <details>
+        <summary>What size secondary mirror does an 8 inch f/6 Newtonian need?</summary>
+        <p>With an 8 in (203.2 mm) f/6 primary (F = 1219 mm) and a 200 mm secondary-to-focus distance: a 1.83 in (46.5 mm) diagonal gives a 15.7 mm fully illuminated field at 22.9% obstruction, a 2.0 in (50.8 mm) gives 20.9 mm at 25.0%, and a 2.14 in (54.4 mm) gives 25.1 mm at 26.8%. Visual 1.25 in eyepieces (field stop about 20 mm) fit the 2.0 in; a low-profile focuser that shortens L to 160 mm drops the requirement to about 1.83 in.</p>
+      </details>
+      <details>
+        <summary>What is the fully illuminated field and what size should I choose?</summary>
+        <p>The fully illuminated field is the focal-plane circle that still sees 100% of the primary mirror; outside it, illumination falls off gradually. For visual use, 12.7 mm (0.5 in) is the classic minimum and a 1.25 in eyepiece field stop is typically 20 mm (27 mm at most). A 2 in eyepiece wants 36–46 mm. For imaging, match the camera sensor diagonal: 1 in sensor 16 mm, Micro Four Thirds 21.6 mm, APS-C 28.3 mm, full frame 43.3 mm.</p>
+      </details>
+      <details>
+        <summary>How do I measure the secondary-to-focal-plane distance L?</summary>
+        <p>L is measured from the centre of the secondary mirror to the focal plane, along the focuser: half the tube inside diameter + tube wall + focuser height racked in + any extension for a camera or filter wheel + a small margin (about 10 mm) so the focuser still has travel. For an 8 in mirror in a 230 mm inside-diameter tube with a 6 mm wall and a 70 mm focuser height, L ≈ 115 + 6 + 70 + 10 = 201 mm. On a finished scope, tape paper across the focuser, focus on the Moon and measure from the secondary centre to the paper.</p>
+      </details>
+      <details>
+        <summary>What is the secondary mirror offset and how much do I need?</summary>
+        <p>Because the diagonal is tilted at 45°, its near edge is closer to the focus, so the mirror is offset towards the primary and away from the focuser by offset = minor axis ÷ (4 × focal ratio) (Nils Olof Carlin). A 50 mm diagonal in an f/6 telescope is offset 50 ÷ 24 = 2.08 mm in each direction, which is 2.95 mm along the diagonal’s face. Many builders use a sight tube or laser collimator that sets this offset automatically; the offset barely affects visual images but does center the fully illuminated field.</p>
+      </details>
+      <details>
+        <summary>How much central obstruction is acceptable in a Newtonian?</summary>
+        <p>Nils Olof Carlin’s collimation guide puts visual diagonals at no more than about 20–25% of the primary diameter; wide-field photography may need 30% or more to cover the sensor. Above 30% linear obstruction, contrast loss on planets becomes noticeable for visual use. Mike Lockwood warns against choosing the smallest possible secondary, and recommends going up one standard size when the calculation lands close to a standard size.</p>
+      </details>
+      <details>
+        <summary>Should I buy the next standard size up or a smaller secondary?</summary>
+        <p>Jeff Beish (ALPO) advises taking the next commercially available size above the calculated value. Going one size below saves a little contrast (obstruction drops about 2–3 points) but shrinks the fully illuminated field and can leave the corners of a wide eyepiece dim — the calculator’s illumination curve shows exactly how much. Going one size up adds margin and is the safer choice for imaging or if you may add a Paracorr or filter wheel later.</p>
+      </details>
+      <details>
+        <summary>What is the smallest secondary that still catches the whole primary mirror?</summary>
+        <p>For the on-axis point only, the minimum clear minor axis is D·L/F — the diameter of the primary’s light cone where it reaches the secondary. For a 200 mm f/6 primary with L = 200 mm that is 200×200/1200 = 33.3 mm. A secondary that small fully illuminates only a point at the centre of the field; anything larger adds the fully illuminated field w·(F − L)/F. Jeff Beish adds the holder’s overlap rim (2 × OR) to the minimum.</p>
+      </details>
+    </section>
+
+    <!-- ===== GUIDES ===== -->
+    <section class="section prose">
+      <h2 id="guides">Related guides</h2>
+      <div class="related">
+        <a href="/guides/newtonian-secondary-mirror-size-chart.html"><div class="t">Newtonian secondary mirror size chart</div><div class="d">Required minor axis for 6&quot; to 16&quot; primaries, standard sizes, obstruction, offset and the effect of intercept distance.</div></a>
+        <a href="/guides/newtonian-secondary-mirror-guide.html"><div class="t">How to choose a Newtonian secondary mirror</div><div class="d">Measuring L, picking the fully illuminated field, offset and collimation, imaging vs visual, and common mistakes.</div></a>
+        <a href="/rocket-parachute-calculator/"><div class="t">Model Rocket Parachute Size Calculator</div><div class="d">Tool #5 on the shelf — chute diameter from rocket weight, descent rate, Cd and air density.</div></a>
+        <a href="/focus-stacking-calculator/"><div class="t">Macro Focus Stacking Calculator</div><div class="d">Tool #2 on the shelf — depth of field, step size, frames and diffraction warnings.</div></a>
+      </div>
+    </section>
+
+    <!-- ===== SOURCES ===== -->
+    <section class="section prose">
+      <h2 id="sources">Sources &amp; last verified</h2>
+      <p>Every formula, size list, range and example above was checked against the references below on <strong>December 21, 2026</strong>.</p>
+      <ul>
+        <li><a href="https://www.bbastrodesigns.com/kolli/kolli.html" rel="nofollow noopener" target="_blank">Nils Olof Carlin — FAQ about Collimating a Newtonian telescope</a>: x = (F·d − D·b)/(F − b) → d = x + b(D − x)/F; offset = minor axis/(4 × focal ratio), ×1.414 along the face; visual diagonals ≤ 20–25% obstruction, wide-field photo 30%+.</li>
+        <li><a href="https://skyandtelescope.org/astronomy-equipment/offsetting-your-secondary-mirror/" rel="nofollow noopener" target="_blank">Sky &amp; Telescope — Nils Olof Carlin, “Offsetting Your Secondary Mirror”</a> (2006): Offset = (secondary size)/(4 × focal ratio).</li>
+        <li><a href="https://www.alpo-astronomy.org/jbeish/Newt_Sec_Mirror.pdf" rel="nofollow noopener" target="_blank">Jeff Beish (ALPO) — “Practical Calculations for Designing a Newtonian Telescope”</a> (rev. Feb 2019): minimum c = D·l/F + 2·OR; 100% illuminated c = l(D − i)/F + i + 2·OR; typical field lens 19–25.4 mm (1.25&quot;), 12.7 mm general visual, 6.4–9.5 mm planetary; commercial sizes 0.75–5.0&quot; (incl. 1.22, 1.3, 1.52, 1.83, 1.97, 2.14, 2.6, 3.1, 3.5, 4.25); choose the next size larger.</li>
+        <li><a href="https://stellafane.org/tm/dob/ota/diagonal.html" rel="nofollow noopener" target="_blank">Stellafane — The Diagonal Mirror</a>: 45° diagonals are specified by minor axis; standard small sizes 0.75, 1.00, 1.30, 1.52, 1.83, 2.14 in.</li>
+        <li><a href="https://www.loptics.com/ATM/diagonals.html" rel="nofollow noopener" target="_blank">Michael E. Lockwood — Table of Secondary Mirror Sizes for Visual Newtonian Telescopes</a> (2007, updated 2019): don’t undersize; intercept ≈ half mirror diameter + 4 in, divide by f/#, go up one flat size when close to a standard size.</li>
+        <li><a href="https://www.bbastrodesigns.com/NewtDesigner.html" rel="nofollow noopener" target="_blank">Mel Bartels — Newtonian Reflecting Telescope Designer</a> and <a href="https://www2.arnes.si/~gljsentvid10/NDAin.htm" rel="nofollow noopener" target="_blank">Newtonian Diagonal Analysis</a>: diagonal offset and the overlapping-aperture off-axis illumination method.</li>
+        <li><a href="http://www.newportglass.com/ngwdiag2.htm" rel="nofollow noopener" target="_blank">Newport Glass Works — Selecting Your Diagonal Mirror</a>: makers typically use 0.18–0.22 × primary diameter; standard vs low-profile focuser examples (8&quot; f/6 → 1.83&quot; / 1.52&quot;).</li>
+        <li><a href="https://www.astrosystems.biz/secm1.htm" rel="nofollow noopener" target="_blank">AstroSystems — Secondary Mirrors</a>: commercial minor-axis sizes 1.30, 1.52, 1.83, 2.14, 2.60, 3.10, 3.50, 4.00, 4.25, 4.50, 5.00, 5.50 in.</li>
+      </ul>
+      <p style="font-size:.88rem;color:var(--muted)">Mel Bartels, Stellafane, AstroSystems, Newport Glass Works and other names are trademarks or service marks of their respective owners. ToolShelf is independent and is not affiliated with, endorsed by or sponsored by any of them. The calculator gives planning sizes from published geometry; a real build should be checked against the actual mirror, holder and focuser, and — for large or fast mirrors — against a full ray-trace such as Mel Bartels’ Newtonian Designer.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--ink)">ToolShelf</strong>
+        <p style="margin:.4rem 0 0;max-width:38ch">Free, precise calculators and reference tools for people who make and fly things — books, macro photography, hockey, cabinets, model rockets and telescopes.</p>
+      </div>
+      <div>
+        <h4>Tools &amp; guides</h4>
+        <a href="/book-spine-calculator/">Spine &amp; cover calculator</a>
+        <a href="/focus-stacking-calculator/">Focus stacking calculator</a>
+        <a href="/hockey-stick-flex-calculator/">Hockey stick flex calculator</a>
+        <a href="/cabinet-door-calculator/">Cabinet door overlay calculator</a>
+        <a href="/rocket-parachute-calculator/">Rocket parachute calculator</a>
+        <a href="/newtonian-secondary-mirror-calculator/">Newtonian secondary mirror calculator</a>
+        <a href="/guides/rocket-parachute-size-chart.html">Rocket parachute size chart</a>
+        <a href="/guides/newtonian-secondary-mirror-size-chart.html">Secondary mirror size chart</a>
+        <a href="/guides/cabinet-door-overlay-chart.html">Cabinet door overlay chart</a>
+        <a href="/guides/hockey-stick-flex-chart.html">Hockey stick flex chart</a>
+        <a href="/guides/focus-stacking-step-size-chart.html">Step size chart</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-legal">© 2026 ToolShelf. Independent reference tool — not affiliated with Amazon KDP, IngramSpark, Lulu, Zerene Stacker, any camera maker, Bauer, CCM, Warrior, Pure Hockey, Blum, Rockler, Woodcraft, Hampton Bay, Cabinet Now, Barker Door, WalzCraft, Estes, Apogee, Aerotech, Fruity Chutes, NAR, Mel Bartels, Stellafane or any other brand or organization named on this site. Specs and formulas verified December 19–21, 2026; always confirm with the maker’s instructions before ordering or cutting.</div>
+  </div>
+</footer>
+
+<script src="/assets/newtonian-secondary.js"></script>
+<script src="/assets/newtonian-secondary-ui.js"></script>
+</body>
+</html>

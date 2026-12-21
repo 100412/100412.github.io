@@ -262,3 +262,10 @@ input:disabled { background: var(--surface-2); color: var(--muted); }
 @media (max-width: 920px) { .calc-grid { grid-template-columns: minmax(0, 1fr); } }
 .calc-grid > * { min-width: 0; }
 .calc-inputs select, .calc-inputs input { max-width: 100%; }
+
+/* ===== Tool #5 & #6 additions (Rocket Parachute, Newtonian Secondary Mirror) — appended only ===== */
+.calc-inputs .field-head { flex-wrap: wrap; row-gap: .25rem; }
+.calc-inputs .field-head > * { min-width: 0; }
+.calc-inputs .seg { flex: 0 0 auto; max-width: 100%; }
+.calc-inputs .sub-grid .row-2 > * { min-width: 0; }
+.calc-inputs .row-2 > * { min-width: 0; }

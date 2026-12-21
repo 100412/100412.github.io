@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Rocket Parachute Size Calculator — Free &amp; Instant</title>
+<meta name="description" content="Free model rocket parachute size calculator: instant chute diameter in inches and cm for your rocket weight, landing speed (ft/s) and Cd — plus wind drift.">
+<link rel="canonical" href="https://100412.github.io/rocket-parachute-calculator/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Model Rocket Parachute Size Calculator — Free &amp; Instant">
+<meta property="og:description" content="Free model rocket parachute size calculator: instant chute diameter in inches and cm for your rocket weight, landing speed (ft/s) and Cd — plus wind drift.">
+<meta property="og:url" content="https://100412.github.io/rocket-parachute-calculator/">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Model Rocket Parachute Size Calculator",
+      "url": "https://100412.github.io/rocket-parachute-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Calculate model rocket parachute diameter from rocket weight, target landing speed (ft/s or m/s), canopy drag coefficient and air density by altitude — with the next standard chute size, descent rate check, landing energy, wind drift estimate and a live diagram.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isPartOf": { "@type": "WebSite", "name": "ToolShelf", "url": "https://100412.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://100412.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Model Rocket Parachute Size Calculator", "item": "https://100412.github.io/rocket-parachute-calculator/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What size parachute do I need for a model rocket?", "acceptedAnswer": { "@type": "Answer", "text": "Size the canopy from D = √(8·m·g / (π·ρ·Cd·v²)). For a 100 g rocket (with motor), a 15 ft/s target landing speed, Cd 0.75 for a flat parasheet and sea-level air at 15 °C, the exact diameter is 14.2 in (36.1 cm); the nearest standard chute is 15 in, which lands at 14.2 ft/s. A 1 oz per 44 in² rule of thumb gives a similar 14.1 in for the same rocket." } },
+        { "@type": "Question", "name": "How do you calculate parachute size from rocket weight?", "acceptedAnswer": { "@type": "Answer", "text": "At steady descent the chute's drag equals the rocket's weight: ½·ρ·Cd·A·v² = m·g. Solve for canopy area A = 2·m·g / (ρ·Cd·v²), then diameter D = √(4A/π) = √(8·m·g / (π·ρ·Cd·v²)). Use the ready-to-fly weight in kilograms (including motor and recovery), air density in kg/m³, and the target landing speed in m/s. The Handbook of Model Rocketry rule of thumb — 1 oz of rocket per 44 in² of chute — works out to about 13 ft/s at Cd 1.0." } },
+        { "@type": "Question", "name": "What drag coefficient should I use for a model rocket parachute?", "acceptedAnswer": { "@type": "Answer", "text": "For a flat sheet parasheet — the plastic or nylon chute in most low-power kits (Estes, Apogee, Aerotech) — Cd is about 0.75. A hemispherical or domed canopy is about 1.4–1.5 (NASA SP-8066 lists 1.4), an elliptical or semi-ellipsoid canopy about 1.5–1.6 (Fruity Chutes states 1.5–1.6), and an X-form or cruciform chute about 0.62 (ASP). When the maker publishes a Cd for your exact canopy, use theirs." } },
+        { "@type": "Question", "name": "What descent rate should a model rocket have?", "acceptedAnswer": { "@type": "Answer", "text": "NAR Safety Committee Chairman Steve Lubliner (eRocketeer, September 2025) writes that the generally acceptable final descent rate for model rockets is 15 ft/s (4.6 m/s) or less. Flying clubs commonly aim for 11–15 ft/s over hard ground such as asphalt, packed dirt or a dry lakebed, and accept 15–20 ft/s on soft grass or snow. A drogue chute used in dual deployment is much faster, typically 60–80 ft/s." } },
+        { "@type": "Question", "name": "Do altitude and temperature affect parachute size?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Air density falls with elevation and heat: sea level at 15 °C is 1.225 kg/m³, 1,000 m (3,300 ft) at 15 °C is about 1.11 kg/m³, and 1,000 m at 25 °C is about 1.07 kg/m³. In thinner air the same parachute descends faster, so a high-altitude or hot-day launch needs a larger chute — about 6% larger at 1,000 m and 25 °C, about 17% larger at 1,600 m (Denver). The calculator sizes the chute for the air you enter." } },
+        { "@type": "Question", "name": "How much will my rocket drift under the parachute?", "acceptedAnswer": { "@type": "Answer", "text": "Drift ≈ wind speed × descent time, and descent time ≈ deployment height ÷ descent speed. A rocket opening its main at 500 ft with a 15 ft/s descent spends 33 s in the air; in a 5 mph (7.3 ft/s) wind that is about 245 ft (75 m) of drift. The calculator multiplies a steady wind by the descent time from your deployment height, so you can see whether the field is big enough or whether to open lower (dual deploy or a chute release)." } },
+        { "@type": "Question", "name": "What is the difference between a streamer and a parachute?", "acceptedAnswer": { "@type": "Answer", "text": "A streamer adds much less drag than a canopy of the same size, so it brings a rocket down faster. Streamers are used on small, light low-power rockets where a quick descent is fine; a parachute is the right choice when the model has to land slowly enough to protect fins, a camera payload or a heavier airframe. If you need a specific descent rate, size a circle or X-form chute as above." } },
+        { "@type": "Question", "name": "Can I use a bigger parachute than the calculator says?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — a larger chute lands more slowly, which is safer for the rocket but means longer drift and a longer walk. Going one standard size up is common when the calculation lands just under a standard size or the landing area is hard. In wind, do not keep enlarging the chute to compensate for poor tracking: open it lower instead, or use dual deployment with a small drogue at apogee and the main chute near the ground." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4" fill="#2f4bd8"/><rect x="9" y="8" width="5" height="16" rx="1" fill="#fff"/><rect x="16" y="8" width="4" height="16" rx="1" fill="#c7d2fe"/><rect x="22" y="8" width="2" height="16" rx="1" fill="#c7d2fe"/></svg>
+      ToolShelf
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/book-spine-calculator/">Spine Calculator</a>
+      <a href="/focus-stacking-calculator/">Focus Stacking</a>
+      <a href="/hockey-stick-flex-calculator/">Hockey Flex</a>
+      <a href="/cabinet-door-calculator/">Cabinet Doors</a>
+      <a href="/rocket-parachute-calculator/" aria-current="page">Rocket Chute</a>
+      <a href="/newtonian-secondary-mirror-calculator/">Newt Mirror</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span>Model Rocket Parachute Size Calculator</nav>
+
+    <section class="hero">
+      <span class="eyebrow">Free model rocket tool</span>
+      <h1>Model Rocket Parachute Size Calculator</h1>
+      <p class="lead">Find the <strong>parachute diameter</strong> your model rocket needs for a safe landing speed — from rocket weight, target descent rate (ft/s or m/s), canopy drag coefficient (Cd) and the air density at your field. It returns the exact size and the <strong>nearest standard chute</strong> (e.g. <em>100 g at 15 ft/s → 14.2 in, so a 15 in chute lands at 14.2 ft/s</em>), plus landing energy, wind drift and a live diagram.</p>
+      <div class="hero-meta">
+        <span><i class="dot"></i>Sources verified December 21, 2026</span>
+        <span>Diameter in in/cm · descent ft/s or m/s · drift &amp; energy</span>
+        <span>No sign-up, nothing uploaded</span>
+      </div>
+    </section>
+
+    <section id="calculator" class="calc-grid" aria-label="Model rocket parachute size calculator">
+      <!-- ===== INPUTS ===== -->
+      <div class="card calc-inputs">
+        <h2 style="font-size:1.1rem;margin-bottom:.9rem">Your rocket &amp; field</h2>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="weight">Rocket weight (with motor &amp; recovery)</label>
+            <div class="seg" role="group" aria-label="Weight unit">
+              <button type="button" data-wunit="g" aria-pressed="true">g</button>
+              <button type="button" data-wunit="oz" aria-pressed="false">oz</button>
+            </div>
+          </div>
+          <input type="text" id="weight" inputmode="decimal" value="100" autocomplete="off" aria-label="Rocket weight">
+          <div class="hint">Use the ready-to-fly weight — airframe, nose, fins, recovery and the motor you fly.</div>
+        </div>
+
+        <div class="field">
+          <label for="surface">Landing surface (sets the target speed)</label>
+          <select id="surface"></select>
+          <div class="hint">Hard surface → slower; soft grass → faster (shorter walk). NAR: 15 ft/s or less is the usual safe final rate.</div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="speed">Target landing speed</label>
+            <div class="seg" role="group" aria-label="Speed unit">
+              <button type="button" data-sunit="fps" aria-pressed="true">ft/s</button>
+              <button type="button" data-sunit="mps" aria-pressed="false">m/s</button>
+            </div>
+          </div>
+          <input type="text" id="speed" inputmode="decimal" value="15" autocomplete="off" aria-label="Target landing speed">
+          <div class="hint" id="speedHint"></div>
+        </div>
+
+        <div class="field">
+          <label for="cdPreset">Parachute type (drag coefficient)</label>
+          <select id="cdPreset"></select>
+          <div class="row-2" style="margin-top:.5rem">
+            <div>
+              <label for="cd">Cd value</label>
+              <input type="text" id="cd" inputmode="decimal" value="0.75" autocomplete="off">
+            </div>
+            <div></div>
+          </div>
+          <div class="hint" id="cdHint"></div>
+        </div>
+
+        <div class="sub-grid">
+          <div class="row-2">
+            <div class="field">
+              <div class="field-head">
+                <label for="alt">Field elevation</label>
+                <div class="seg" role="group" aria-label="Elevation unit">
+                  <button type="button" data-aunit="m" aria-pressed="true">m</button>
+                  <button type="button" data-aunit="ft" aria-pressed="false">ft</button>
+                </div>
+              </div>
+              <input type="text" id="alt" inputmode="decimal" value="0" autocomplete="off" aria-label="Field elevation">
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="temp">Air temperature</label>
+                <div class="seg" role="group" aria-label="Temperature unit">
+                  <button type="button" data-tunit="c" aria-pressed="true">°C</button>
+                  <button type="button" data-tunit="f" aria-pressed="false">°F</button>
+                </div>
+              </div>
+              <input type="text" id="temp" inputmode="decimal" value="15" autocomplete="off" aria-label="Air temperature">
+            </div>
+          </div>
+          <div class="hint" id="rhoHint" style="margin:-.4rem 0 .8rem">Hot or high air is thinner, so the same chute descends faster. Air density at sea level, 15 °C is 1.225 kg/m³.</div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="chute">A chute you already have (optional)</label>
+            <div class="seg" role="group" aria-label="Chute diameter unit">
+              <button type="button" data-cunit="in" aria-pressed="true">in</button>
+              <button type="button" data-cunit="cm" aria-pressed="false">cm</button>
+            </div>
+          </div>
+          <input type="text" id="chute" inputmode="decimal" value="15" autocomplete="off" aria-label="Candidate parachute diameter">
+          <div class="hint" id="chuteHint"></div>
+        </div>
+
+        <div class="sub-grid">
+          <div class="row-2">
+            <div class="field">
+              <div class="field-head">
+                <label for="wind">Wind speed</label>
+                <div class="seg" role="group" aria-label="Wind unit">
+                  <button type="button" data-wnunit="mph" aria-pressed="true">mph</button>
+                  <button type="button" data-wnunit="kmh" aria-pressed="false">km/h</button>
+                  <button type="button" data-wnunit="mps" aria-pressed="false">m/s</button>
+                </div>
+              </div>
+              <input type="text" id="wind" inputmode="decimal" value="3.5" autocomplete="off" aria-label="Wind speed">
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="deploy">Chute opening height</label>
+                <div class="seg" role="group" aria-label="Opening height unit">
+                  <button type="button" data-dunit="ft" aria-pressed="true">ft</button>
+                  <button type="button" data-dunit="m" aria-pressed="false">m</button>
+                </div>
+              </div>
+              <input type="text" id="deploy" inputmode="decimal" value="150" autocomplete="off" aria-label="Chute deployment height above ground">
+            </div>
+          </div>
+          <div class="hint" style="margin:-.4rem 0 .8rem">Drift = wind × descent time (opening height ÷ descent speed). For single-deployment kits, enter the apogee height; for dual deploy, the main-chute opening height.</div>
+        </div>
+
+        <p class="hint" style="margin-bottom:0">Results update as you type. Everything runs in your browser and your setup is written to the URL so you can bookmark or share it.</p>
+      </div>
+
+      <!-- ===== RESULTS ===== -->
+      <div class="card sticky-col" aria-live="polite">
+        <div class="summary-line" id="summaryLine">—</div>
+
+        <div class="result-headline">
+          <div class="metric">
+            <div class="k">Chute diameter needed</div>
+            <div class="v" id="resD">—</div>
+            <div class="s" id="resDSub"></div>
+          </div>
+          <div class="metric alt">
+            <div class="k">Nearest standard size up</div>
+            <div class="v" id="resStd">—</div>
+            <div class="s" id="resStdSub"></div>
+          </div>
+        </div>
+
+        <div class="notices" id="notices"></div>
+
+        <div class="compare-grid" id="compareGrid" aria-label="Chute size by canopy shape"></div>
+        <div class="alt-row" id="altPills"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="copyBtn">Copy sizing summary</button>
+          <button type="button" class="btn btn-ghost" id="linkBtn">Copy share link</button>
+        </div>
+        <div class="copy-feedback" id="copyFeedback" role="status"></div>
+
+        <div class="detail-grid" id="details"></div>
+
+        <div class="diagram-wrap">
+          <div id="diagram"></div>
+          <p class="diagram-cap">Drawn to scale from your inputs. The dome is the canopy diameter, the shroud lines run to the rocket, and the dashed path is the wind drift from your opening height. The blue arrow is the descent speed at touchdown.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SIZE AT A GLANCE ===== -->
+    <section class="section" aria-label="Parachute size by rocket weight and descent rate">
+      <div class="card">
+        <h2 style="font-size:1.2rem">Parachute size at a glance — flat parasheet (Cd 0.75), sea level, 15 °C</h2>
+        <p class="small-muted" style="margin-top:-.3rem">Exact diameter in inches for a rocket of each ready-to-fly weight at three common landing speeds. The standard chute column is the next commercial size up.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th class="num">Rocket weight</th><th class="num">At 11 ft/s (hard surface)</th><th class="num">At 15 ft/s (typical)</th><th class="num">At 20 ft/s (soft grass)</th><th>Next standard chute at 15 ft/s → landing speed</th></tr></thead>
+            <tbody>
+              <tr><td class="num">50 g (1.8 oz)</td><td class="num">13.7 in (35 cm)</td><td class="num">10.0 in (25 cm)</td><td class="num">7.5 in (19 cm)</td><td>10 in → 15.0 ft/s · one step up: 12 in → 12.5 ft/s</td></tr>
+              <tr><td class="num">100 g (3.5 oz)</td><td class="num">19.4 in (49 cm)</td><td class="num">14.2 in (36 cm)</td><td class="num">10.6 in (27 cm)</td><td>15 in → 14.2 ft/s · one step up: 18 in → 11.8 ft/s</td></tr>
+              <tr><td class="num">200 g (7.1 oz)</td><td class="num">27.4 in (70 cm)</td><td class="num">20.1 in (51 cm)</td><td class="num">15.1 in (38 cm)</td><td>21 in → 14.4 ft/s · one step up: 24 in → 12.6 ft/s</td></tr>
+              <tr><td class="num">400 g (14.1 oz)</td><td class="num">38.7 in (98 cm)</td><td class="num">28.4 in (72 cm)</td><td class="num">21.3 in (54 cm)</td><td>30 in → 14.2 ft/s · one step up: 36 in → 11.8 ft/s</td></tr>
+              <tr><td class="num">800 g (1.8 lb)</td><td class="num">54.8 in (139 cm)</td><td class="num">40.2 in (102 cm)</td><td class="num">30.1 in (76 cm)</td><td>42 in → 14.4 ft/s · one step up: 48 in → 12.6 ft/s</td></tr>
+              <tr><td class="num">1,600 g (3.5 lb)</td><td class="num">77.4 in (197 cm)</td><td class="num">56.8 in (144 cm)</td><td class="num">42.6 in (108 cm)</td><td>60 in → 14.2 ft/s · one step up: 72 in → 11.8 ft/s</td></tr>
+            </tbody>
+            <caption>D = √(8·m·g / (π·ρ·Cd·v²)) with ρ = 1.225 kg/m³, v = 4.572 m/s, Cd = 0.75. “One step up” is the next standard size larger, which is the chute to buy when you want the landing no faster than 15 ft/s. Use the calculator above for your own weight, speed, Cd and air.</caption>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DRAG COEFFICIENTS ===== -->
+    <section class="section" aria-label="Parachute drag coefficients by canopy type">
+      <div class="card">
+        <h2 style="font-size:1.2rem">Drag coefficient (Cd) by canopy type</h2>
+        <p class="small-muted" style="margin-top:-.3rem">Cd is measured against the canopy’s spread diameter (reference area = π D²/4). When a maker publishes a Cd for your exact chute, use that figure — the same shape can vary by 0.1 or more between makers.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Canopy type</th><th class="num">Typical Cd</th><th>Where it comes from</th><th>Typical use</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Flat sheet / parasheet</strong></td><td class="num">0.75</td><td>Estes, Apogee, Aerotech, ASP, Custom, Madcow, Rocketarium (Maker list); Rocketmime</td><td>Most low-power kits — plastic or nylon hexagonal or round sheet</td></tr>
+              <tr><td><strong>X-form / cruciform</strong></td><td class="num">~0.62</td><td>ASP X-form; Spherachutes modified cruciform 0.61</td><td>Compact packs, small rockets</td></tr>
+              <tr><td><strong>Hemispherical / domed</strong></td><td class="num">1.40–1.50</td><td>NASA SP-8066 lists 1.4; Dragon 1.47; Fruity Chutes 1.50</td><td>Mid- and high-power main chutes — more drag per pack volume</td></tr>
+              <tr><td><strong>Elliptical / semi-ellipsoid</strong></td><td class="num">1.50–1.60</td><td>Fruity Chutes 1.60; Rocketry Forum calculator ~1.5</td><td>High-drag shaped canopies; check the maker’s figure</td></tr>
+              <tr><td><strong>Parabolic cupped</strong></td><td class="num">~0.45</td><td>Dragon Rocketry (maker list)</td><td>Specialty / low-drag drogue canopies</td></tr>
+            </tbody>
+            <caption>Sources: Mountain Man Rockets parachute Cd master list (26 makers), RocketPy documentation (NASA SP-8066 values), The Rocketmime — Parachute Descent Calculations (2008), Fruity Chutes. Verified December 21, 2026.</caption>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DESCENT RATE TARGETS ===== -->
+    <section class="section" aria-label="Model rocket descent rate targets by landing surface">
+      <div class="card">
+        <h2 style="font-size:1.2rem">Target descent rate by landing surface</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Landing surface</th><th class="num">Target final speed</th><th class="num">Metric</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Asphalt, packed dirt, dry lakebed / playa</strong></td><td class="num">11–13 ft/s</td><td class="num">3.4–4.0 m/s</td><td>Hard hit — a bigger main chute or dual deployment. Rocketry Forum fliers cite 13 ft/s for playa.</td></tr>
+              <tr><td><strong>Short grass, gravel, frozen field (typical)</strong></td><td class="num">13–15 ft/s</td><td class="num">4.0–4.6 m/s</td><td>The common default; NAR safety committee: about 15 ft/s or less is generally acceptable.</td></tr>
+              <tr><td><strong>Soft grass or snow</strong></td><td class="num">15–20 ft/s</td><td class="num">4.6–6.1 m/s</td><td>Shorter walk and less wind drift — but check fins and balsa airframes.</td></tr>
+              <tr><td><strong>Drogue chute (dual deployment)</strong></td><td class="num">60–80 ft/s</td><td class="num">18–24 m/s</td><td>Fast descent from apogee to keep drift small; the main chute opens near the ground.</td></tr>
+            </tbody>
+            <caption>NAR eRocketeer, September 2025 (Steve Lubliner, NAR Safety Committee Chairman): “the generally acceptable final descent rate for model rockets is 15 feet per second or less.” Rocketry Forum threads (2011–2021) and Richard Nakka’s rocketry pages agree: 15 ft/s is the usual hard-ground target, 20 ft/s acceptable on grass; a drogue is 60–80 ft/s.</caption>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section prose">
+      <h2 id="how-it-works">How the calculator works</h2>
+      <p>Under a parachute the rocket quickly reaches a steady descent where the chute’s drag force balances the rocket’s weight. Equal those two and solve for the canopy diameter. Everything else — the standard size, landing energy, drift and air density — is built on that one equation.</p>
+
+      <h3>The formula</h3>
+      <div class="equation">drag  =  ½ · ρ · Cd · A · v²          (equals m · g at steady descent)
+area  A  =  2·m·g / (ρ · Cd · v²)
+diameter D = √(4·A / π)  =  √( 8·m·g / (π · ρ · Cd · v²) )
+
+m = rocket mass (kg) · g = 9.80665 m/s² · ρ = air density (kg/m³)
+Cd = canopy drag coefficient (reference area = π D²/4) · v = descent speed (m/s)</div>
+      <p>This is the same steady-descent equation used by The Rocketmime’s parachute calculator (2008), OpenRocket and the Rocketry Forum’s recovery calculator. The only thing that differs between calculators is the Cd they assume for your canopy and the air density they use.</p>
+
+      <h3>Air density: altitude and temperature</h3>
+      <div class="equation">ISA temperature  T = 288.15 − 0.0065·h  (K)
+pressure         p = 101325 · (T / 288.15)^5.25588  (Pa)
+density          ρ = ρ_ISA × T_ISA / T_actual
+
+sea level, 15 °C → 1.225 kg/m³      1,000 m, 15 °C → 1.11 kg/m³
+1,000 m, 25 °C   → 1.07 kg/m³       1,600 m, 15 °C → 1.05 kg/m³</div>
+      <p>Hot air and high fields are thinner, so the same chute descends faster. At 1,000 m and 25 °C a canopy has to be about 6% larger in diameter than at sea level, 15 °C; at Denver’s 1,600 m on a 15 °C day, about 17% larger. The calculator applies this automatically from your elevation and temperature. (Source: NAR eRocketeer — “hot temperatures and high altitudes reduce the air density and increase descent rates”; ISA equations.)</p>
+
+      <h3>Standard chute sizes</h3>
+      <p>The calculator rounds the exact diameter up to the next standard commercial size: 6, 8, 9, 10, 12, 15, 18, 21, 24, 30, 36, 42, 48, 54, 60, 72, 84, 96 and 120 inches. A chute one size up has more area than needed, so it lands slower and drifts further — that is why the result also shows the exact speed at the standard size, and the next size down is shown in the table above when you prefer a faster, shorter-walk descent.</p>
+
+      <h3>Drift and landing energy</h3>
+      <div class="equation">descent time  t = deployment height / descent speed
+wind drift    D = wind speed × t
+landing energy E = ½·m·v²        equivalent drop height = v² / (2g)</div>
+      <p>Drift is the reason a bigger chute is not always better. A rocket that opens its main at 150 m with a 4.33 m/s descent spends about 35 s in the air; in a 3.5 m/s (7.8 mph) wind that is about 121 m (398 ft) of drift. The calculator shows that number so you can pick a field or a lower opening height. Landing energy tells you how hard the hit is: doubling the descent speed quadruples it, and a 100 g rocket at 15 ft/s carries about 1.05 J — the energy of dropping a 100 g weight from 1.07 m (3.5 ft). A 1 kg rocket at the same 15 ft/s carries 10.5 J from the same 1.07 m drop height.</p>
+
+      <h3>The 1 oz per 44 in² rule of thumb</h3>
+      <p>The Handbook of Model Rocketry’s classic rule — one ounce of rocket per 44 square inches of parachute — is a quick cross-check. For 100 g (3.53 oz) it gives 155 in² of area, a 14.1 in chute, and works out to about 13 ft/s at Cd 1.0 (NAR eRocketeer, September 2025). Our calculator defaults to Cd 0.75 for the same flat sheet, so its answer for 15 ft/s is 14.2 in — almost the same size, with the drag coefficient made explicit.</p>
+
+      <h3>Assumptions and limits</h3>
+      <ul>
+        <li>The calculation is steady-state, straight-down descent. It does not model canopy inflation time, oscillation (coning), gliding, or a chute that fails to open — plan recovery so the rocket is safe even if the chute tangles or does not deploy.</li>
+        <li>Cd is the value for your canopy’s spread/constructed diameter. Makers sometimes quote Cd against surface area or “nominal diameter” (1.1284 × √area); that changes the number a lot — check the reference area before typing a vendor’s Cd.</li>
+        <li>Drift uses the wind you enter as a steady horizontal speed. Real winds change with height and gust — treat the number as a planning estimate, not a landing prediction.</li>
+        <li>Weights must include the motor, recovery hardware and any payload. Sources verified <strong>December 21, 2026</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- ===== WORKED EXAMPLES ===== -->
+    <section class="section prose">
+      <h2 id="examples">Worked examples</h2>
+      <p>Three setups run through the same engine as the calculator, all at sea-level air (15 °C, ρ = 1.225 kg/m³) unless noted.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Setup</th><th>Numbers</th><th class="num">Exact chute</th><th class="num">Nearest standard → speed</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>A.</strong> 100 g rocket · 15 ft/s target · flat sheet Cd 0.75 <em>(the default)</em></td>
+              <td>m = 0.100 kg · v = 4.572 m/s · ρ = 1.225</td>
+              <td class="num">14.2 in (36.1 cm)</td>
+              <td class="num">15 in → 14.2 ft/s (4.33 m/s)</td>
+            </tr>
+            <tr>
+              <td><strong>B.</strong> Estes Big Bertha · 62.3 g · 3 m/s (9.84 ft/s) · Cd 0.75 · ρ = 1.225</td>
+              <td>m = 0.0623 kg · v = 3.0 m/s</td>
+              <td class="num">17.1 in (43.4 cm)</td>
+              <td class="num">18 in (the kit chute) → 2.85 m/s (9.3 ft/s)</td>
+            </tr>
+            <tr>
+              <td><strong>C.</strong> 1,000 g rocket · 15 ft/s · hemispherical Cd 1.40 · 1,000 m elevation, 25 °C</td>
+              <td>m = 1.0 kg · v = 4.572 m/s · ρ = 1.074 kg/m³</td>
+              <td class="num">35.1 in (89.2 cm)</td>
+              <td class="num">36 in → 14.6 ft/s (4.46 m/s)</td>
+            </tr>
+          </tbody>
+          <caption>A is the calculator’s default. B is the worked example from The Rocketmime’s parachute descent page — the 18 in kit chute is one standard size above the 17.1 in calculation, which is why it lands a little under 10 ft/s. C shows the effect of thin air: the same 15 ft/s target needs 35.1 in at 1,000 m and 25 °C instead of 32.9 in in sea-level air at 15 °C.</caption>
+        </table>
+      </div>
+      <p class="small-muted">A: D = √(8 × 0.1 × 9.80665 / (π × 1.225 × 0.75 × 4.572²)) = 0.3606 m = 14.2 in; at 15 in (0.381 m), v = √(8 × 0.1 × 9.80665 / (π × 1.225 × 0.75 × 0.381²)) = 4.327 m/s = 14.2 ft/s. C: at 1,000 m and 25 °C, ρ = 1.074 kg/m³ → D = √(8 × 1.0 × 9.80665 / (π × 1.074 × 1.4 × 4.572²)) = 0.8916 m = 35.1 in; at 36 in, v = 4.458 m/s = 14.6 ft/s. Sea-level comparison for C: D = √(8 × 1.0 × 9.80665 / (π × 1.225 × 1.4 × 4.572²)) = 0.8346 m = 32.9 in.</p>
+    </section>
+
+    <!-- ===== MISTAKES ===== -->
+    <section class="section prose">
+      <h2 id="mistakes">8 mistakes when sizing a model rocket parachute</h2>
+      <ol class="mistake-list">
+        <li><b>Weighing the rocket without the motor.</b>Use the ready-to-fly weight: airframe, nose, fins, recovery, payload and the motor case plus propellant. A 30 g rocket with a 50 g motor is an 80 g rocket, and the chute has to be √(80/30) = 1.6× wider.</li>
+        <li><b>Using the canopy’s flat-cut diameter after a maker quotes Cd against another area.</b>Cd is only meaningful with its reference area. A “Cd 1.5” hemispherical figure is measured against the constructed skirt diameter, not the fabric area — if your source uses a different basis, recompute before trusting the number.</li>
+        <li><b>Ignoring hot or high air.</b>At 1,000 m and 25 °C the air is about 12% thinner than sea level at 15 °C, so the same chute lands about 6% faster. Size for the field you actually fly, not the catalog’s sea-level example.</li>
+        <li><b>Rounding down to the nearest chute.</b>The exact diameter is a minimum; a smaller standard size means a faster landing than you targeted. Round up to the next standard size, or accept the faster speed knowingly.</li>
+        <li><b>Chasing a huge chute in wind.</b>A gentle 10 ft/s landing in a 10 mph wind drifts well over a quarter mile. Pick a chute for the landing surface, and use dual deployment or a chute release to open it lower.</li>
+        <li><b>Forgetting the drogue is a different size.</b>In dual deployment the drogue is sized for a fast, stable fall (typically 60–80 ft/s) and the main for the landing speed. Sizing both with the landing-speed formula makes the rocket drift from apogee.</li>
+        <li><b>Using a streamer where a chute is needed.</b>Streamers add much less drag; they are fine on small, light rockets, but a heavier model or camera payload needs a canopy sized with the formula above.</li>
+        <li><b>Testing a new chute on a windy day on a small field.</b>Make the first flight with the new chute on a calm day, in a big open field, and check the descent by eye against the calculated rate before you trust it with a heavier motor.</li>
+      </ol>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section prose faq">
+      <h2 id="faq">Frequently asked questions</h2>
+
+      <details open>
+        <summary>What size parachute do I need for a model rocket?</summary>
+        <p>Size the canopy from D = √(8·m·g / (π·ρ·Cd·v²)). For a 100 g rocket (with motor), a 15 ft/s target landing speed, Cd 0.75 for a flat parasheet and sea-level air at 15 °C, the exact diameter is 14.2 in (36.1 cm); the nearest standard chute is 15 in, which lands at 14.2 ft/s. A 1 oz per 44 in² rule of thumb gives a similar 14.1 in for the same rocket.</p>
+      </details>
+      <details>
+        <summary>How do you calculate parachute size from rocket weight?</summary>
+        <p>At steady descent the chute’s drag equals the rocket’s weight: ½·ρ·Cd·A·v² = m·g. Solve for canopy area A = 2·m·g / (ρ·Cd·v²), then diameter D = √(4A/π) = √(8·m·g / (π·ρ·Cd·v²)). Use the ready-to-fly weight in kilograms (including motor and recovery), air density in kg/m³, and the target landing speed in m/s. The Handbook of Model Rocketry rule of thumb — 1 oz of rocket per 44 in² of chute — works out to about 13 ft/s at Cd 1.0.</p>
+      </details>
+      <details>
+        <summary>What drag coefficient should I use for a model rocket parachute?</summary>
+        <p>For a flat sheet parasheet — the plastic or nylon chute in most low-power kits (Estes, Apogee, Aerotech) — Cd is about 0.75. A hemispherical or domed canopy is about 1.4–1.5 (NASA SP-8066 lists 1.4), an elliptical or semi-ellipsoid canopy about 1.5–1.6 (Fruity Chutes states 1.5–1.6), and an X-form or cruciform chute about 0.62 (ASP). When the maker publishes a Cd for your exact canopy, use theirs.</p>
+      </details>
+      <details>
+        <summary>What descent rate should a model rocket have?</summary>
+        <p>NAR Safety Committee Chairman Steve Lubliner (eRocketeer, September 2025) writes that the generally acceptable final descent rate for model rockets is 15 ft/s (4.6 m/s) or less. Flying clubs commonly aim for 11–15 ft/s over hard ground such as asphalt, packed dirt or a dry lakebed, and accept 15–20 ft/s on soft grass or snow. A drogue chute used in dual deployment is much faster, typically 60–80 ft/s.</p>
+      </details>
+      <details>
+        <summary>Do altitude and temperature affect parachute size?</summary>
+        <p>Yes. Air density falls with elevation and heat: sea level at 15 °C is 1.225 kg/m³, 1,000 m (3,300 ft) at 15 °C is about 1.11 kg/m³, and 1,000 m at 25 °C is about 1.07 kg/m³. In thinner air the same parachute descends faster, so a high-altitude or hot-day launch needs a larger chute — about 6% larger at 1,000 m and 25 °C, about 17% larger at 1,600 m (Denver). The calculator sizes the chute for the air you enter.</p>
+      </details>
+      <details>
+        <summary>How much will my rocket drift under the parachute?</summary>
+        <p>Drift ≈ wind speed × descent time, and descent time ≈ deployment height ÷ descent speed. A rocket opening its main at 500 ft with a 15 ft/s descent spends 33 s in the air; in a 5 mph (7.3 ft/s) wind that is about 245 ft (75 m) of drift. The calculator multiplies a steady wind by the descent time from your deployment height, so you can see whether the field is big enough or whether to open lower (dual deploy or a chute release).</p>
+      </details>
+      <details>
+        <summary>What is the difference between a streamer and a parachute?</summary>
+        <p>A streamer adds much less drag than a canopy of the same size, so it brings a rocket down faster. Streamers are used on small, light low-power rockets where a quick descent is fine; a parachute is the right choice when the model has to land slowly enough to protect fins, a camera payload or a heavier airframe. If you need a specific descent rate, size a circle or X-form chute as above.</p>
+      </details>
+      <details>
+        <summary>Can I use a bigger parachute than the calculator says?</summary>
+        <p>Yes — a larger chute lands more slowly, which is safer for the rocket but means longer drift and a longer walk. Going one standard size up is common when the calculation lands just under a standard size or the landing area is hard. In wind, do not keep enlarging the chute to compensate for poor tracking: open it lower instead, or use dual deployment with a small drogue at apogee and the main chute near the ground.</p>
+      </details>
+    </section>
+
+    <!-- ===== GUIDES ===== -->
+    <section class="section prose">
+      <h2 id="guides">Related guides</h2>
+      <div class="related">
+        <a href="/guides/rocket-parachute-size-chart.html"><div class="t">Model rocket parachute size chart</div><div class="d">Chute diameter by rocket weight (50 g–1.6 kg) and descent speed (11, 15, 20 ft/s), Cd table, standard chute sizes and the 1 oz / 44 in² rule of thumb.</div></a>
+        <a href="/guides/model-rocket-descent-rate-guide.html"><div class="t">Model rocket descent rate guide</div><div class="d">Choosing 11–20 ft/s by landing surface, air density by elevation, wind drift, dual deployment and NAR/TRA safety notes.</div></a>
+        <a href="/newtonian-secondary-mirror-calculator/"><div class="t">Newtonian Secondary Mirror Calculator</div><div class="d">Tool #6 on the shelf — diagonal minor axis, fully illuminated field, obstruction and offset.</div></a>
+        <a href="/focus-stacking-calculator/"><div class="t">Macro Focus Stacking Calculator</div><div class="d">Tool #2 on the shelf — depth of field, step size, frames and diffraction warnings.</div></a>
+      </div>
+    </section>
+
+    <!-- ===== SOURCES ===== -->
+    <section class="section prose">
+      <h2 id="sources">Sources &amp; last verified</h2>
+      <p>Every formula, Cd, speed range and example above was checked against the references below on <strong>December 21, 2026</strong>.</p>
+      <ul>
+        <li><a href="https://www.rocketmime.com/rockets/descent.html" rel="nofollow noopener" target="_blank">The Rocketmime — Parachute Descent Calculations</a> (2008): F<sub>D</sub> = ½·ρ·Cd·A·v²; A = 2mg/(ρCdv²); D = √(8mg/(πρCdv²)); Cd 0.75 parasheet, 1.5 dome; Big Bertha 62.3 g at 3 m/s → 17 in, 18 in kit chute.</li>
+        <li><a href="https://www.nar.org/content.aspx?club_id=114127&amp;module_id=741301&amp;page_id=22" rel="nofollow noopener" target="_blank">NAR eRocketeer, September 2025 — Steve Lubliner, NAR Safety Committee Chairman, “Model Rocket Parachute Sizing”</a>: no NAR-mandated chute size; 1 oz per 44 in² rule of thumb ≈ 13 ft/s at Cd 1.0; acceptable final descent rate 15 ft/s or less; hot temperatures and high altitudes increase descent rate; Fruity Chutes semi-ellipsoid Cd 1.5–1.6.</li>
+        <li><a href="https://docs.rocketpy.org/en/latest/reference/classes/Parachute.html" rel="nofollow noopener" target="_blank">RocketPy documentation — Parachute class</a>: NASA SP-8066 typical drag coefficients — 1.4 hemispherical, 0.75 flat circular, 1.5 extended-skirt.</li>
+        <li><a href="https://www.rocketryforum.com/rocket-calculators/recovery/" rel="nofollow noopener" target="_blank">Rocketry Forum — Parachute Descent Rate and Size Calculator</a>: flat sheet / parasheet Cd ≈ 0.75, cruciform ≈ 0.8, domed / elliptical / toroidal ≈ 1.5.</li>
+        <li><a href="https://www.mountainmanrockets.com/lists/parachute-cd/" rel="nofollow noopener" target="_blank">Mountain Man Rockets — Parachute Drag Coefficient Master List</a>: 26 makers — flat nylon 0.75 (Estes, Apogee, Aerotech, ASP, Custom, Madcow, Rocketarium), Dragon hemispherical 1.47, Fruity Chutes elliptical 1.60 / hemispherical 1.50, ASP X-form ~0.62, Spherachutes modified cruciform 0.61, parabolic cupped 0.45.</li>
+        <li><a href="https://www.rocketryforum.com/threads/how-fast-should-the-rocket-come-down.165089/" rel="nofollow noopener" target="_blank">Rocketry Forum — How fast should the rocket come down?</a> (2021) and <a href="https://www.rocketryforum.com/threads/ground-hit-velocity-whats-practical.24171/" rel="nofollow noopener" target="_blank">Ground hit velocity — what’s practical?</a> (2011): ~15 ft/s typical, 20 ft/s acceptable on grass, 13 ft/s on playa; NAR/TRA field practice.</li>
+        <li><a href="https://nakka-rocketry.net/Appendix-K.htm" rel="nofollow noopener" target="_blank">Richard Nakka — Sizing the Parachute (Appendix K)</a>: drogue 70–80 ft/s, main 20–30 ft/s depending on terrain hardness.</li>
+        <li><a href="https://info-central.rocketlabdelta.com/archive/recovery_psize.html" rel="nofollow noopener" target="_blank">Rocket Lab Delta (Dean Roth) — Main Chute Sizing</a>: 15 ft/s circular chute size = √(weight_lb × 0.454) × 39.6 in; X-form × 51.5 in.</li>
+        <li><a href="https://www.engineeringtoolbox.com/standard-atmosphere-d_604.html" rel="nofollow noopener" target="_blank">Engineering ToolBox — Standard Atmosphere</a> and <a href="https://www.noaa.gov/jetstream/atmosphere/air-pressure" rel="nofollow noopener" target="_blank">NOAA JetStream — Air Pressure</a>: ISA temperature lapse rate 0.0065 K/m, sea-level 101,325 Pa, 288.15 K, 1.225 kg/m³; density corrected for actual temperature at constant pressure.</li>
+      </ul>
+      <p style="font-size:.88rem;color:var(--muted)">Estes, Apogee, Aerotech, ASP, Custom, Madcow, Rocketarium, Dragon Rocketry, Fruity Chutes, Spherachutes, NAR (National Association of Rocketry) and other product and organization names are trademarks of their respective owners. ToolShelf is independent and is not affiliated with, endorsed by or sponsored by any of them. The calculator gives planning estimates from published formulas; follow the rocket and chute makers’ instructions and the NAR/TRA safety codes, and fly in a safe, open field.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--ink)">ToolShelf</strong>
+        <p style="margin:.4rem 0 0;max-width:38ch">Free, precise calculators and reference tools for people who make and fly things — books, macro photography, hockey, cabinets, model rockets and telescopes.</p>
+      </div>
+      <div>
+        <h4>Tools &amp; guides</h4>
+        <a href="/book-spine-calculator/">Spine &amp; cover calculator</a>
+        <a href="/focus-stacking-calculator/">Focus stacking calculator</a>
+        <a href="/hockey-stick-flex-calculator/">Hockey stick flex calculator</a>
+        <a href="/cabinet-door-calculator/">Cabinet door overlay calculator</a>
+        <a href="/rocket-parachute-calculator/">Rocket parachute calculator</a>
+        <a href="/newtonian-secondary-mirror-calculator/">Newtonian secondary mirror calculator</a>
+        <a href="/guides/rocket-parachute-size-chart.html">Rocket parachute size chart</a>
+        <a href="/guides/newtonian-secondary-mirror-size-chart.html">Secondary mirror size chart</a>
+        <a href="/guides/cabinet-door-overlay-chart.html">Cabinet door overlay chart</a>
+        <a href="/guides/hockey-stick-flex-chart.html">Hockey stick flex chart</a>
+        <a href="/guides/focus-stacking-step-size-chart.html">Step size chart</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-legal">© 2026 ToolShelf. Independent reference tool — not affiliated with Amazon KDP, IngramSpark, Lulu, Zerene Stacker, any camera maker, Bauer, CCM, Warrior, Pure Hockey, Blum, Rockler, Woodcraft, Hampton Bay, Cabinet Now, Barker Door, WalzCraft, Estes, Apogee, Aerotech, Fruity Chutes, NAR, Mel Bartels, Stellafane or any other brand or organization named on this site. Specs and formulas verified December 19–21, 2026; always confirm with the maker’s instructions before ordering or cutting.</div>
+  </div>
+</footer>
+
+<script src="/assets/rocket-parachute.js"></script>
+<script src="/assets/rocket-parachute-ui.js"></script>
+</body>
+</html>
