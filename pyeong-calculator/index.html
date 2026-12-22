@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pyeong to sq ft &amp; m² Calculator — Korean Apartment Sizes</title>
+<meta name="description" content="Free Korean pyeong calculator: convert pyeong to m² and sq ft, compare exclusive, supply and contract areas with the exclusive ratio, and get price per pyeong.">
+<link rel="canonical" href="https://100412.github.io/pyeong-calculator/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pyeong to sq ft &amp; m² Calculator — Korean Apartment Sizes">
+<meta property="og:description" content="Free Korean pyeong calculator: convert pyeong to m² and sq ft, compare exclusive, supply and contract areas with the exclusive ratio, and get price per pyeong.">
+<meta property="og:url" content="https://100412.github.io/pyeong-calculator/">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Korean Pyeong ↔ m² / sq ft Converter",
+      "url": "https://100412.github.io/pyeong-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Convert Korean pyeong (평) to square metres and square feet. Compare exclusive (전용), supply (공급) and contract (계약) areas with the exclusive ratio, and convert a sale price to price per pyeong, per m² and per sq ft.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isPartOf": { "@type": "WebSite", "name": "ToolShelf", "url": "https://100412.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://100412.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Korean Pyeong ↔ m² / sq ft Converter", "item": "https://100412.github.io/pyeong-calculator/" }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to convert Korean pyeong to m² and sq ft",
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Enter the area", "text": "Enter the number from the Korean listing and choose whether it is in m², pyeong (평) or square feet." },
+        { "@type": "HowToStep", "position": 2, "name": "Choose the area type", "text": "Select whether the number is the exclusive (전용), supply (공급) or contract (계약) area — or “convert only” if you just want the unit conversion." },
+        { "@type": "HowToStep", "position": 3, "name": "Set the exclusive ratio", "text": "Enter the exclusive ratio (exclusive ÷ supply, usually 70–80% for apartments) and any other common area to split supply and contract area." },
+        { "@type": "HowToStep", "position": 4, "name": "Read the conversion", "text": "Read the area in pyeong, m² and sq ft together with the exclusive, supply and contract breakdown." },
+        { "@type": "HowToStep", "position": 5, "name": "Add a price", "text": "Optionally enter the sale price (e.g. 12억 5000 or 125000 in 만원) to see price per pyeong, per m² and per sq ft on both supply and exclusive areas." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How many square feet is 1 pyeong?", "acceptedAnswer": { "@type": "Answer", "text": "1 pyeong = 400/121 m² = 3.305785 m² = 35.583175 sq ft (1 ft = 0.3048 m, so 1 m² = 10.763910 sq ft). For example, 84 m² = 25.41 pyeong = 904.2 sq ft, and 34 pyeong = 112.40 m² = 1,209.8 sq ft." } },
+        { "@type": "Question", "name": "How do I convert pyeong to square meters?", "acceptedAnswer": { "@type": "Answer", "text": "Multiply pyeong by 3.305785 (exactly 400/121 m²). Going the other way, multiply m² by 0.3025 (exactly 121/400) to get pyeong. So 25 pyeong = 82.64 m² and 34 pyeong = 112.40 m². The commonly quoted shortcut of 3.3 m² per pyeong is off by about 0.58 m² per 100 pyeong — 100 pyeong is 330.58 m², not 330." } },
+        { "@type": "Question", "name": "Why is an 84 m² apartment called a 34-pyeong apartment?", "acceptedAnswer": { "@type": "Answer", "text": "The 84 m² is the exclusive area — about 25.4 pyeong — which is the floor inside your door. The “34-pyeong type” is a marketing label based on the supply area (exclusive plus stairs, corridors and lifts). At a typical exclusive ratio of 75%, an exclusive 84.9 m² becomes a supply area of 113.2 m², which is 34.24 pyeong. Check the exclusive area on the listing or the building register to know the real size." } },
+        { "@type": "Question", "name": "What is the difference between exclusive, supply and contract area in Korea?", "acceptedAnswer": { "@type": "Answer", "text": "Exclusive area (전용면적) is inside the household — rooms, kitchen, bathroom and entrance. Supply area (공급면적) is exclusive plus residential common area (stairs, corridors, lifts), and is the basis for the traditional “pyeong type”. Contract area (계약면적) is supply plus other common area such as parking, the management office and community rooms. Exclusive is the only one that is your usable floor." } },
+        { "@type": "Question", "name": "What is the exclusive ratio (전용률) and which value should I use?", "acceptedAnswer": { "@type": "Answer", "text": "Exclusive ratio = exclusive area ÷ supply area × 100. Korean apartments are usually 70–80%; officetels are often 30–40%. If you know the exclusive area, supply = exclusive × 100 ÷ ratio. The ratio varies by building, so use the numbers on the actual listing, sale announcement or building register when comparing homes." } },
+        { "@type": "Question", "name": "Is a balcony counted in Korean apartment area?", "acceptedAnswer": { "@type": "Answer", "text": "No. Balconies are service area (서비스면적) and are not included in exclusive, supply or contract area. Even when a balcony is extended into the living space, the recorded exclusive area does not change. Adding exclusive area and service area gives the “real usable area” (실면적) some agents quote, but it is not a legal area figure." } },
+        { "@type": "Question", "name": "How do I read price per pyeong on Korean listings?", "acceptedAnswer": { "@type": "Answer", "text": "Price per pyeong = price ÷ area in pyeong. Korean ads usually quote price per pyeong on the supply area, which makes the number smaller than on the exclusive area. For a ₩1,200,000,000 flat with 84.9 m² exclusive at a 75% ratio, the supply area is 34.24 pyeong (₩35,043,659 per pyeong) while the exclusive area is 25.68 pyeong (₩46,724,878 per pyeong). Compare listings on the same basis." } },
+        { "@type": "Question", "name": "Is pyeong a legal unit in Korea?", "acceptedAnswer": { "@type": "Answer", "text": "No. Since July 2007 pyeong has not been a legal unit in Korea: contracts, registries and official listings use square metres (계량에 관한 법률). Pyeong is still used in everyday conversation, and one pyeong is exactly 400/121 m² (about 3.305785 m²) — the area of a square six ja (about 1.818 m) on a side." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4" fill="#2f4bd8"/><rect x="9" y="8" width="5" height="16" rx="1" fill="#fff"/><rect x="16" y="8" width="4" height="16" rx="1" fill="#c7d2fe"/><rect x="22" y="8" width="2" height="16" rx="1" fill="#c7d2fe"/></svg>
+      ToolShelf
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/book-spine-calculator/">Spine Calculator</a>
+      <a href="/focus-stacking-calculator/">Focus Stacking</a>
+      <a href="/hockey-stick-flex-calculator/">Hockey Flex</a>
+      <a href="/cabinet-door-calculator/">Cabinet Doors</a>
+      <a href="/rocket-parachute-calculator/">Rocket Chute</a>
+      <a href="/newtonian-secondary-mirror-calculator/">Newt Mirror</a>
+      <a href="/pyeong-calculator/" aria-current="page">Pyeong</a>
+      <a href="/jeonse-calculator/">Jeonse</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span>Korean Pyeong Converter</nav>
+
+    <section class="hero">
+      <span class="eyebrow">Free Korea housing tool</span>
+      <h1>Korean Pyeong ↔ m² / sq ft Converter</h1>
+      <p class="lead">Convert Korean <strong>pyeong (평)</strong> to square metres and square feet — and read a Korean apartment listing properly. Enter an area in any unit, see all three at once, compare the <strong>exclusive (전용), supply (공급) and contract (계약)</strong> areas using the exclusive ratio, and turn a price in 억/만원 into <strong>price per pyeong, m² and sq ft</strong>. Example: <em>84 m² = 25.41 pyeong = 904.2 sq ft — and at a 75% exclusive ratio its supply area is 112 m² (33.88 pyeong), which is why it is sold as a “34-pyeong type”.</em></p>
+      <div class="hero-meta">
+        <span><i class="dot"></i>Sources verified December 22, 2026</span>
+        <span>1 pyeong = 400/121 m² = 3.305785 m²</span>
+        <span>No sign-up, nothing uploaded</span>
+      </div>
+    </section>
+
+    <section id="calculator" class="calc-grid" aria-label="Korean pyeong area and price converter">
+      <!-- ===== INPUTS ===== -->
+      <div class="card calc-inputs">
+        <h2 style="font-size:1.1rem;margin-bottom:.9rem">Your area</h2>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="sizePreset">Typical Korean size</label>
+            <div class="seg" role="group" aria-label="Area unit">
+              <button type="button" data-unit="m2" aria-pressed="true">m²</button>
+              <button type="button" data-unit="pyeong" aria-pressed="false">pyeong</button>
+              <button type="button" data-unit="sqft" aria-pressed="false">sq ft</button>
+            </div>
+          </div>
+          <select id="sizePreset"></select>
+          <div class="hint">Fills in a common size — edit the number afterwards.</div>
+        </div>
+
+        <div class="field">
+          <label for="areaValue">Area (in the unit selected above)</label>
+          <input type="text" id="areaValue" inputmode="decimal" value="84" autocomplete="off">
+          <div class="hint" id="valueHint"></div>
+        </div>
+
+        <div class="sub-grid">
+          <div class="field">
+            <label for="basis">What does this number describe?</label>
+            <select id="basis">
+              <option value="exclusive">Exclusive area (전용면적) — inside your door</option>
+              <option value="supply">Supply area (공급면적) — the “pyeong type”</option>
+              <option value="contract">Contract area (계약면적) — supply + other common</option>
+              <option value="none">Not sure — just convert the unit</option>
+            </select>
+            <div class="hint" id="basisHint"></div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="ratio">Exclusive ratio (%)</label>
+              <input type="text" id="ratio" inputmode="decimal" value="75" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="other">Other common area (m²)</label>
+              <input type="text" id="other" inputmode="decimal" value="0" autocomplete="off">
+            </div>
+          </div>
+          <div class="hint" id="ratioHint" style="margin:-.2rem 0 .5rem"></div>
+          <div class="hint" id="otherHint" style="margin:-.2rem 0 .8rem"></div>
+        </div>
+
+        <div class="field">
+          <label for="price">Sale price — optional (억/만원 or 만원)</label>
+          <div class="row-2">
+            <input type="text" id="price" inputmode="text" value="100000" autocomplete="off" placeholder="e.g. 12억 5000 or 125000">
+            <select id="pricePreset" aria-label="Price preset"></select>
+          </div>
+          <div class="hint" id="priceHint"></div>
+        </div>
+
+        <div class="field">
+          <label for="priceBasis">Price per pyeong basis</label>
+          <select id="priceBasis">
+            <option value="supply">Supply area — Korean listing convention (default)</option>
+            <option value="exclusive">Exclusive area — usable floor space</option>
+            <option value="contract">Contract area — includes parking etc.</option>
+          </select>
+          <div class="hint" id="priceBasisHint"></div>
+        </div>
+
+        <p class="hint" style="margin-bottom:0">Results update as you type. Everything runs in your browser and your setup is written to the URL so you can bookmark or share it.</p>
+      </div>
+
+      <!-- ===== RESULTS ===== -->
+      <div class="card sticky-col" aria-live="polite">
+        <div class="summary-line" id="summaryLine">—</div>
+
+        <div class="result-headline three">
+          <div class="metric">
+            <div class="k">Pyeong (평)</div>
+            <div class="v" id="resPyeong">—</div>
+            <div class="s" id="resPyeongSub"></div>
+          </div>
+          <div class="metric alt">
+            <div class="k">Square metres</div>
+            <div class="v" id="resM2">—</div>
+            <div class="s" id="resM2Sub"></div>
+          </div>
+          <div class="metric">
+            <div class="k">Square feet</div>
+            <div class="v" id="resSqft">—</div>
+            <div class="s" id="resSqftSub"></div>
+          </div>
+        </div>
+
+        <div class="notices" id="notices"></div>
+
+        <div class="compare-grid three" id="areaCards" aria-label="Exclusive, supply and contract areas compared"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="copyBtn">Copy area summary</button>
+          <button type="button" class="btn btn-ghost" id="linkBtn">Copy share link</button>
+        </div>
+        <div class="copy-feedback" id="copyFeedback" role="status"></div>
+
+        <div class="detail-grid" id="details"></div>
+
+        <div class="diagram-wrap">
+          <div id="diagram"></div>
+          <p class="diagram-cap">Left: the three areas drawn to scale — exclusive sits inside supply, which sits inside contract. Right: how your contract area splits into exclusive floor, residential common space and other common space, with the same split applied to typical Korean flat sizes (59–114 m²).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AT A GLANCE ===== -->
+    <section class="section" aria-label="Pyeong to square metres and square feet chart">
+      <div class="card">
+        <h2 style="font-size:1.2rem">Pyeong to m² and sq ft — quick chart</h2>
+        <p class="small-muted" style="margin-top:-.3rem">Exact conversion: 1 pyeong = 400/121 m² = 3.305785 m² = 35.583175 sq ft. Values are rounded for display; the calculator keeps full precision.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th class="num">Pyeong (평)</th><th class="num">m²</th><th class="num">sq ft</th><th>What it feels like</th></tr></thead>
+            <tbody>
+              <tr><td class="num">1</td><td class="num">3.31</td><td class="num">35.6</td><td>A square 1.818 m on a side (6 ja × 6 ja)</td></tr>
+              <tr><td class="num">5</td><td class="num">16.53</td><td class="num">177.9</td><td>Very small studio</td></tr>
+              <tr><td class="num">10</td><td class="num">33.06</td><td class="num">355.8</td><td>Small studio / one-room</td></tr>
+              <tr><td class="num">18</td><td class="num">59.50</td><td class="num">640.5</td><td>Around a 59 m² exclusive flat</td></tr>
+              <tr><td class="num">24</td><td class="num">79.34</td><td class="num">854.0</td><td>Around the supply area of a 59 m² type</td></tr>
+              <tr><td class="num">25</td><td class="num">82.64</td><td class="num">889.6</td><td>Around a 25-pyeong type</td></tr>
+              <tr><td class="num">30</td><td class="num">99.17</td><td class="num">1,067.5</td><td>Around a 30-pyeong type</td></tr>
+              <tr><td class="num">32</td><td class="num">105.79</td><td class="num">1,138.7</td><td>Common older 32-pyeong flat</td></tr>
+              <tr><td class="num">34</td><td class="num">112.40</td><td class="num">1,209.8</td><td>Around the supply area of an 84 m² type</td></tr>
+              <tr><td class="num">40</td><td class="num">132.23</td><td class="num">1,423.3</td><td>Large family flat</td></tr>
+              <tr><td class="num">50</td><td class="num">165.29</td><td class="num">1,779.2</td><td>Large apartment</td></tr>
+              <tr><td class="num">60</td><td class="num">198.35</td><td class="num">2,135.0</td><td>Very large apartment / small house</td></tr>
+              <tr><td class="num">100</td><td class="num">330.58</td><td class="num">3,558.3</td><td>Plot-size / large home</td></tr>
+            </tbody>
+            <caption>Pyeong × 400/121 = m² · m² × 10.763910 = sq ft. Note 100 pyeong = 330.58 m², not 330 m² — 3.3 is a shortcut, not the exact factor.</caption>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== APARTMENT TYPES ===== -->
+    <section class="section" aria-label="Korean apartment sizes explained">
+      <div class="card">
+        <h2 style="font-size:1.2rem">Korean apartment sizes decoded — 59, 74, 84, 101, 114 m²</h2>
+        <p class="small-muted" style="margin-top:-.3rem">The “59 m²”, “84 m²” names in Korean housing always mean the <strong>exclusive area</strong>. The pyeong type people say out loud is the <strong>supply area</strong>, which depends on the building’s exclusive ratio. Below: exclusive area converted, and the supply area at the usual 75% ratio.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Type name (exclusive)</th><th class="num">Exclusive pyeong</th><th class="num">Exclusive sq ft</th><th class="num">Supply m² at 75%</th><th class="num">Supply pyeong at 75%</th><th>Usually called</th></tr></thead>
+            <tbody>
+              <tr><td><strong>59 m²</strong> type</td><td class="num">17.85</td><td class="num">635.1</td><td class="num">78.7</td><td class="num">23.8</td><td>~24–25-pyeong type</td></tr>
+              <tr><td><strong>74 m²</strong> type</td><td class="num">22.38</td><td class="num">796.5</td><td class="num">98.7</td><td class="num">29.9</td><td>~30-pyeong type</td></tr>
+              <tr><td><strong>84 m²</strong> type</td><td class="num">25.41</td><td class="num">904.2</td><td class="num">112.0</td><td class="num">33.9</td><td>~34-pyeong type</td></tr>
+              <tr><td><strong>101 m²</strong> type</td><td class="num">30.55</td><td class="num">1,087.2</td><td class="num">134.7</td><td class="num">40.7</td><td>~40–41-pyeong type</td></tr>
+              <tr><td><strong>114 m²</strong> type</td><td class="num">34.48</td><td class="num">1,227.1</td><td class="num">152.0</td><td class="num">46.0</td><td>~43–46-pyeong type</td></tr>
+            </tbody>
+            <caption>Exclusive area × 0.3025 = pyeong · exclusive ÷ 0.75 = supply at a 75% ratio. Real ratios run roughly 70–80% for apartments (and vary by complex and by building), so the type name moves one or two pyeong. Always check the exclusive area and supply area printed on the listing or the building register (건축물대장).</caption>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section prose">
+      <h2 id="how-it-works">How the converter works</h2>
+      <p>Korean listings mix three different area figures and two different units. The maths is simple once the definitions are clear — the confusion is in the labels, not the arithmetic.</p>
+
+      <h3>Pyeong is exactly 400/121 m²</h3>
+      <div class="equation">1 pyeong = 6 ja × 6 ja = (6 × 10/33 m)² = 400/121 m² = 3.30578512397 m²
+1 m²     = 121/400 pyeong = 0.3025 pyeong
+1 pyeong = 3.305785 m² × 10.763910 sq ft/m² = 35.583175 sq ft
+
+pyeong → m² :  pyeong × 400/121        m² → pyeong :  m² × 121/400
+m² → sq ft  :  m² × 10.7639104         sq ft → m²  :  sq ft × 0.09290304</div>
+      <p>The factor comes from the <em>ja</em> (자), a traditional Korean length of 10/33 m (30.303… cm). Six ja is about 1.818 m, so a pyeong is a square roughly 1.82 m on a side. Korea's national metrology institute (KRISS) lists 1 pyeong = 3.3057851 m² (400/121 m²) and the national standards agency (KATS) lists 1 pyeong ≈ 3.3058 m². Pyeong is <strong>not a legal unit</strong> in Korea — square metres are — but it is still how Koreans talk about house size.</p>
+
+      <h3>Why 3.3 is a bad habit</h3>
+      <p>Many Koreans and some calculators approximate 1 pyeong as 3.3 m². That is fine for a rough guess, but the error accumulates: 100 pyeong is 330.5785 m², not 330 m² (off by 0.58 m²); a 34-pyeong flat is 112.40 m², not 112.2 m². The converter uses 400/121 exactly, and only rounds the numbers it shows.</p>
+
+      <h3>Exclusive, supply and contract area</h3>
+      <div class="equation">exclusive (전용면적) = the floor inside your door — rooms, kitchen, bathroom, entrance
+supply    (공급면적) = exclusive + residential common  (stairs, corridors, lift, entrance hall)
+contract  (계약면적) = supply + other common         (parking, management office, community rooms)
+exclusive ratio (전용률) = exclusive ÷ supply × 100
+
+supply   = exclusive ÷ (ratio ÷ 100)
+exclusive = supply × (ratio ÷ 100)
+contract = supply + other common</div>
+      <ul>
+        <li><strong>Exclusive (전용)</strong> is the only figure that tells you how much floor you actually live on. New apartment sale announcements and building registers show it in m².</li>
+        <li><strong>Supply (공급)</strong> is the traditional “pyeong type” — the 34-pyeong label on an 84 m² flat comes from this. It adds your share of the stairs, corridors and lifts.</li>
+        <li><strong>Contract (계약)</strong> adds everything else shared in the complex — car park, management office, community facilities. It is much larger than what you live in, and officetels quote their “sale area” on this basis.</li>
+        <li><strong>Balconies are none of the above.</strong> They are service area (서비스면적); extending a balcony into the living room does not change the recorded exclusive area.</li>
+      </ul>
+      <p>Typical apartment exclusive ratios are 70–80% (MOLIT). Officetels are much lower, often 30–40%, so an officetel “contract area” of the same number of square metres contains far less usable floor than an apartment.</p>
+
+      <h3>Reading a price in 억 and 만원</h3>
+      <div class="equation">price per pyeong = price ÷ area in pyeong
+price per m²     = price ÷ area in m²
+price per sq ft  = price ÷ area in sq ft
+
+₩1,200,000,000 (12억) · exclusive 84.9 m² at 75% → supply 113.2 m² = 34.24 pyeong
+  per supply pyeong  = ₩1,200,000,000 ÷ 34.24 = ₩35,043,659
+  per exclusive pyeong = ₩1,200,000,000 ÷ 25.68 = ₩46,724,878</div>
+      <p>Korean property ads usually quote <strong>price per pyeong on the supply area</strong>, because it makes the unit price look lower. When you compare two flats, or compare a Korean listing with a price per m² in another country, put both on the same basis. The calculator shows price per pyeong on all three areas plus price per m² and per sq ft.</p>
+
+      <h3>Assumptions and limits</h3>
+      <ul>
+        <li>The exclusive ratio is a user input. It varies by complex, building type and even by unit; the listing, the sale announcement (입주자모집공고) or the building register (건축물대장) is the authority.</li>
+        <li>“Contract area” and “supply area” are industry terms built from the statutory areas (residential exclusive area, residential common area, other common area); the calculator follows the Ministry of Land, Infrastructure and Transport’s explanation of the sums.</li>
+        <li>Balconies, terraces, storage and parking spaces are not part of the areas shown. Service area (balcony) is not counted in any of them.</li>
+        <li>Sources verified <strong>December 22, 2026</strong>. Pyeong is not a legal unit; always confirm areas on the contract or register.</li>
+      </ul>
+    </section>
+
+    <!-- ===== WORKED EXAMPLES ===== -->
+    <section class="section prose">
+      <h2 id="examples">Worked examples</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Case</th><th>Working</th><th class="num">Result</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>A.</strong> 84 m² exclusive <em>(the default)</em></td>
+              <td>84 × 0.3025 = 25.41 pyeong · 84 × 10.76391 = 904.2 sq ft · supply 84 ÷ 0.75 = 112.0 m² (33.88 pyeong)</td>
+              <td class="num">25.41 pyeong · 904.2 sq ft · supply 33.88 pyeong</td>
+            </tr>
+            <tr>
+              <td><strong>B.</strong> 34 pyeong (marketing type)</td>
+              <td>34 × 3.305785 = 112.40 m² · 112.40 × 10.76391 = 1,209.8 sq ft</td>
+              <td class="num">112.40 m² · 1,209.8 sq ft</td>
+            </tr>
+            <tr>
+              <td><strong>C.</strong> 84.9 m² exclusive at a 75% ratio</td>
+              <td>exclusive 25.68 pyeong → supply 84.9 ÷ 0.75 = 113.2 m² = 34.24 pyeong</td>
+              <td class="num">exclusive 25.68 · supply 34.24 pyeong</td>
+            </tr>
+            <tr>
+              <td><strong>D.</strong> ₩1.2 billion on 84.9 m² exclusive (75%)</td>
+              <td>supply 34.24 pyeong → ₩35,043,659/pyeong · exclusive 25.68 pyeong → ₩46,724,878/pyeong · ₩10,600,707/m² (supply)</td>
+              <td class="num">₩35.0M / supply pyeong · ₩46.7M / exclusive pyeong</td>
+            </tr>
+            <tr>
+              <td><strong>E.</strong> 1,000 sq ft</td>
+              <td>1,000 × 0.09290304 = 92.90 m² · × 0.3025 = 28.10 pyeong</td>
+              <td class="num">92.90 m² · 28.10 pyeong</td>
+            </tr>
+          </tbody>
+          <caption>All values computed with the calculator’s engine from 1 pyeong = 400/121 m² and 1 ft = 0.3048 m. B and C show why “34 pyeong” and “84 m²” describe the same flat from two different starting points.</caption>
+        </table>
+      </div>
+      <p class="small-muted">A: 84 × 0.3025 = 25.41 pyeong; 84 × 10.7639104 = 904.17 → 904.2 sq ft; supply 84 × 100 ÷ 75 = 112.00 m²; 112 × 0.3025 = 33.88 pyeong. B: 34 × 400/121 = 112.3967 → 112.40 m²; × 10.7639104 = 1,209.84 → 1,209.8 sq ft. C: 84.9 × 0.3025 = 25.68 pyeong; 84.9 ÷ 0.75 = 113.20 m²; × 0.3025 = 34.24 pyeong. D: ₩1,200,000,000 ÷ 34.243 = ₩35,043,659 per supply pyeong; ₩1,200,000,000 ÷ 25.682 = ₩46,724,878 per exclusive pyeong; per m² (supply) = ₩1,200,000,000 ÷ 113.2 = ₩10,600,707; per sq ft (supply) = ₩1,200,000,000 ÷ 1,218.5 = ₩984,838. E: 1,000 × 0.09290304 = 92.903 m²; 92.903 × 0.3025 = 28.10 pyeong.</p>
+    </section>
+
+    <!-- ===== MISTAKES ===== -->
+    <section class="section prose">
+      <h2 id="mistakes">8 mistakes when converting Korean apartment sizes</h2>
+      <ol class="mistake-list">
+        <li><b>Mixing up exclusive and supply area.</b>A “34-pyeong” flat is not 34 pyeong of floor. The exclusive area of an 84 m² flat is 25.4 pyeong; the rest is stairs, corridors and lifts. Compare floor sizes on the exclusive area.</li>
+        <li><b>Treating the pyeong-type name as the home’s size.</b>“25-pyeong”, “34-pyeong” and “40-pyeong” are rounded supply-area labels from when apartments were advertised in pyeong. The same 84 m² exclusive flat can be called 33, 34 or 35 pyeong depending on the building.</li>
+        <li><b>Multiplying by 3.3 instead of 3.305785.</b>It looks harmless, but 100 pyeong becomes 330 m² instead of 330.58 m², and four pyeong of error is a whole room. Use 400/121 for anything that matters.</li>
+        <li><b>Multiplying when you should divide.</b>Pyeong → m² is × 3.305785; m² → pyeong is × 0.3025. Going from m² to pyeong makes the number smaller (84 m² → 25.41 pyeong), not bigger.</li>
+        <li><b>Using the length factor for area.</b>1 m is 3.281 ft, but 1 m² is 10.7639 sq ft (3.281²). Converting sq ft to m² uses 0.09290304, not 0.3048.</li>
+        <li><b>Comparing price per pyeong on different bases.</b>Korean listings usually price the supply area. On the same flat, the supply-basis price per pyeong can be about 25% lower than the exclusive-basis price. Compare like with like.</li>
+        <li><b>Counting the balcony as floor area.</b>Balconies (service area) are in none of the three areas, even when extended. They add comfort, but they do not change the exclusive area on the contract or register.</li>
+        <li><b>Relying on a listing’s approximate ratio.</b>The exclusive ratio differs by complex (apartments 70–80%, officetels 30–40%). Take the exclusive and supply figures from the actual sale announcement or building register before you sign.</li>
+      </ol>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section prose faq">
+      <h2 id="faq">Frequently asked questions</h2>
+
+      <details open>
+        <summary>How many square feet is 1 pyeong?</summary>
+        <p>1 pyeong = 400/121 m² = 3.305785 m² = 35.583175 sq ft (1 ft = 0.3048 m, so 1 m² = 10.763910 sq ft). For example, 84 m² = 25.41 pyeong = 904.2 sq ft, and 34 pyeong = 112.40 m² = 1,209.8 sq ft.</p>
+      </details>
+      <details>
+        <summary>How do I convert pyeong to square meters?</summary>
+        <p>Multiply pyeong by 3.305785 (exactly 400/121 m²). Going the other way, multiply m² by 0.3025 (exactly 121/400) to get pyeong. So 25 pyeong = 82.64 m² and 34 pyeong = 112.40 m². The commonly quoted shortcut of 3.3 m² per pyeong is off by about 0.58 m² per 100 pyeong — 100 pyeong is 330.58 m², not 330.</p>
+      </details>
+      <details>
+        <summary>Why is an 84 m² apartment called a 34-pyeong apartment?</summary>
+        <p>The 84 m² is the exclusive area — about 25.4 pyeong — which is the floor inside your door. The “34-pyeong type” is a marketing label based on the supply area (exclusive plus stairs, corridors and lifts). At a typical exclusive ratio of 75%, an exclusive 84.9 m² becomes a supply area of 113.2 m², which is 34.24 pyeong. Check the exclusive area on the listing or the building register to know the real size.</p>
+      </details>
+      <details>
+        <summary>What is the difference between exclusive, supply and contract area in Korea?</summary>
+        <p>Exclusive area (전용면적) is inside the household — rooms, kitchen, bathroom and entrance. Supply area (공급면적) is exclusive plus residential common area (stairs, corridors, lifts), and is the basis for the traditional “pyeong type”. Contract area (계약면적) is supply plus other common area such as parking, the management office and community rooms. Exclusive is the only one that is your usable floor.</p>
+      </details>
+      <details>
+        <summary>What is the exclusive ratio (전용률) and which value should I use?</summary>
+        <p>Exclusive ratio = exclusive area ÷ supply area × 100. Korean apartments are usually 70–80%; officetels are often 30–40%. If you know the exclusive area, supply = exclusive × 100 ÷ ratio. The ratio varies by building, so use the numbers on the actual listing, sale announcement or building register when comparing homes.</p>
+      </details>
+      <details>
+        <summary>Is a balcony counted in Korean apartment area?</summary>
+        <p>No. Balconies are service area (서비스면적) and are not included in exclusive, supply or contract area. Even when a balcony is extended into the living space, the recorded exclusive area does not change. Adding exclusive area and service area gives the “real usable area” (실면적) some agents quote, but it is not a legal area figure.</p>
+      </details>
+      <details>
+        <summary>How do I read price per pyeong on Korean listings?</summary>
+        <p>Price per pyeong = price ÷ area in pyeong. Korean ads usually quote price per pyeong on the supply area, which makes the number smaller than on the exclusive area. For a ₩1,200,000,000 flat with 84.9 m² exclusive at a 75% ratio, the supply area is 34.24 pyeong (₩35,043,659 per pyeong) while the exclusive area is 25.68 pyeong (₩46,724,878 per pyeong). Compare listings on the same basis.</p>
+      </details>
+      <details>
+        <summary>Is pyeong a legal unit in Korea?</summary>
+        <p>No. Since July 2007 pyeong has not been a legal unit in Korea: contracts, registries and official listings use square metres (계량에 관한 법률). Pyeong is still used in everyday conversation, and one pyeong is exactly 400/121 m² (about 3.305785 m²) — the area of a square six ja (about 1.818 m) on a side.</p>
+      </details>
+    </section>
+
+    <!-- ===== GUIDES ===== -->
+    <section class="section prose">
+      <h2 id="guides">Related guides</h2>
+      <div class="related">
+        <a href="/guides/pyeong-to-sq-ft-chart.html"><div class="t">Pyeong to sq ft &amp; m² chart</div><div class="d">1–100 pyeong in square metres and square feet, Korean apartment sizes, worked examples and the 400/121 derivation.</div></a>
+        <a href="/guides/exclusive-vs-supply-area-korea.html"><div class="t">Exclusive vs supply vs contract area in Korea</div><div class="d">What each area includes, the exclusive ratio, why 84 m² is a 34-pyeong type, balconies and price-per-pyeong comparisons.</div></a>
+        <a href="/jeonse-calculator/"><div class="t">Korea Jeonse ↔ Monthly Rent Converter</div><div class="d">Tool #8 on the shelf — the statutory deposit-to-rent conversion cap (5.25% in December 2026) and an offer checker.</div></a>
+        <a href="/cabinet-door-calculator/"><div class="t">Cabinet Door Overlay &amp; Size Calculator</div><div class="d">Tool #4 on the shelf — the other ToolShelf tool for people measuring Korean homes.</div></a>
+      </div>
+    </section>
+
+    <!-- ===== SOURCES ===== -->
+    <section class="section prose">
+      <h2 id="sources">Sources &amp; last verified</h2>
+      <p>Every factor, range and example above was checked against the references below on <strong>December 22, 2026</strong>.</p>
+      <ul>
+        <li><a href="https://www.kriss.re.kr/menu.es?mid=a10302070000" rel="nofollow noopener" target="_blank">KRISS — 단위와 환산 (SI 소개)</a>: 척관법 면적 환산표 — 1 평 = 400/121 m² = 3.3057851 m² (6자 × 6자; 1자 = 10/33 m).</li>
+        <li><a href="https://www.kats.go.kr/content.do?cmsid=78" rel="nofollow noopener" target="_blank">국가기술표준원 (KATS) — 법정단위 FAQ</a>: 법정단위는 m², 평은 비법정단위; 1 평 ≈ 3.3058 m²; 2007년부터 평 사용 금지.</li>
+        <li><a href="https://www.law.go.kr/" rel="nofollow noopener" target="_blank">계량에 관한 법률</a> (국가법령정보센터): legal units and restrictions on non-legal units in trade and advertising.</li>
+        <li><a href="https://v.daum.net/v/cT1rL9rhDN" rel="nofollow noopener" target="_blank">국토교통부 — 아파트 전용면적, 공급면적, 계약면적? 헷갈리는 용어들</a>: definitions of exclusive, residential common, other common, supply and contract area; balconies (service area); apartment exclusive ratio 70–80%, officetel 30–40%; 59 m² ≈ 17.85 pyeong, 84 m² ≈ 25.4 pyeong; 59 m² sold as 24–25 pyeong, 84 m² as 33–34 pyeong.</li>
+        <li><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148890758" rel="nofollow noopener" target="_blank">대한민국 정책브리핑 (국토교통부) — 3기 신도시 사전청약, 이 단어만은 알고 하자!</a>: 공급면적 = 전용 + 주거공용; 계약면적 = 전용 + 주거공용 + 기타공용; 서비스면적 = 베란다(발코니).</li>
+        <li><a href="https://kbthink.com/main/real-estate/basic-information/first-time-real-estate/first-time-real-estate-230406.html" rel="nofollow noopener" target="_blank">KB부동산 — 국민평형 전용면적 84㎡는 왜 34평형일까요?</a>: 전용 84 m² (25평형) → 공급 34평형 (114 m²); 59 m² → 25평형, 74 m² → 30평형.</li>
+        <li><a href="https://www.news1.kr/realestate/general/6309115" rel="nofollow noopener" target="_blank">뉴스1 (2026-10-02) — 전용 84㎡는 34평? 25평? …헷갈리는 집 면적</a>: 전용 84 m² ≈ 25.4평, 공급 112 m² 안팎 ≈ 34평; 2009년 4월 이후 공급면적 대신 전용면적 표시; 발코니는 서비스면적.</li>
+        <li><a href="https://www.law.go.kr/LSW/lsInfoP.do?lsId=001528" rel="nofollow noopener" target="_blank">주택법 제2조·시행규칙 제2조, 주택공급에 관한 규칙 제21조</a> (국가법령정보센터): 주거전용면적은 외벽 내부선 기준; 주거공용면적·그 밖의 공용면적 구분.</li>
+        <li>NIST — <a href="https://www.nist.gov/pml/owm/metric-si/unit-conversion" rel="nofollow noopener" target="_blank">Unit conversion</a>: 1 international foot = 0.3048 m exactly → 1 sq ft = 0.09290304 m².</li>
+      </ul>
+      <p style="font-size:.88rem;color:var(--muted)">ToolShelf is independent and is not affiliated with KRISS, KATS, the Ministry of Land, Infrastructure and Transport, KB Real Estate, or any real-estate platform or agency named on this site. The converter is a planning tool: the exclusive and supply areas on the sale announcement, contract and building register are the authoritative figures.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--ink)">ToolShelf</strong>
+        <p style="margin:.4rem 0 0;max-width:38ch">Free, precise calculators and reference tools for people who make and fly things — books, macro photography, hockey, cabinets, model rockets, telescopes, Korean apartment sizes and jeonse rent.</p>
+      </div>
+      <div>
+        <h4>Tools &amp; guides</h4>
+        <a href="/book-spine-calculator/">Spine &amp; cover calculator</a>
+        <a href="/focus-stacking-calculator/">Focus stacking calculator</a>
+        <a href="/hockey-stick-flex-calculator/">Hockey stick flex calculator</a>
+        <a href="/cabinet-door-calculator/">Cabinet door overlay calculator</a>
+        <a href="/rocket-parachute-calculator/">Rocket parachute calculator</a>
+        <a href="/newtonian-secondary-mirror-calculator/">Newtonian secondary mirror calculator</a>
+        <a href="/pyeong-calculator/">Korean pyeong calculator</a>
+        <a href="/jeonse-calculator/">Jeonse ↔ monthly rent converter</a>
+        <a href="/guides/pyeong-to-sq-ft-chart.html">Pyeong to sq ft chart</a>
+        <a href="/guides/exclusive-vs-supply-area-korea.html">Exclusive vs supply area</a>
+        <a href="/guides/jeonse-to-monthly-rent-guide.html">Jeonse to monthly rent guide</a>
+        <a href="/guides/jeonse-conversion-rate-cap.html">Jeonse conversion rate cap</a>
+        <a href="/guides/rocket-parachute-size-chart.html">Rocket parachute size chart</a>
+        <a href="/guides/newtonian-secondary-mirror-size-chart.html">Secondary mirror size chart</a>
+        <a href="/guides/cabinet-door-overlay-chart.html">Cabinet door overlay chart</a>
+        <a href="/guides/hockey-stick-flex-chart.html">Hockey stick flex chart</a>
+        <a href="/guides/focus-stacking-step-size-chart.html">Step size chart</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-legal">© 2026 ToolShelf. Independent reference tool — not affiliated with Amazon KDP, IngramSpark, Lulu, Zerene Stacker, any camera maker, Bauer, CCM, Warrior, Pure Hockey, Blum, Rockler, Woodcraft, Hampton Bay, Cabinet Now, Barker Door, WalzCraft, Estes, Apogee, Aerotech, Fruity Chutes, NAR, Mel Bartels, Stellafane, KRISS, KATS, the Ministry of Land, Infrastructure and Transport, KB Real Estate, Bank of Korea, Korea Real Estate Board or any other brand or organization named on this site. Specs and formulas verified December 19–22, 2026; always confirm with the maker’s instructions, the contract, or the current statute before ordering, signing or relying on a figure.</div>
+  </div>
+</footer>
+
+<script src="/assets/pyeong.js"></script>
+<script src="/assets/pyeong-ui.js"></script>
+</body>
+</html>

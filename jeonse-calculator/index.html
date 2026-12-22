@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korea Jeonse to Monthly Rent Calculator — Wolse Converter</title>
+<meta name="description" content="Free Korea jeonse calculator: convert a deposit to monthly rent at the statutory cap (BOK base rate 3.25% + 2% = 5.25%), check an offer and find the equivalent deposit.">
+<link rel="canonical" href="https://100412.github.io/jeonse-calculator/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Korea Jeonse to Monthly Rent Calculator — Wolse Converter">
+<meta property="og:description" content="Free Korea jeonse calculator: convert a deposit to monthly rent at the statutory cap (BOK base rate 3.25% + 2% = 5.25%), check an offer and find the equivalent deposit.">
+<meta property="og:url" content="https://100412.github.io/jeonse-calculator/">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Korea Jeonse ↔ Monthly Rent (Wolse) Converter",
+      "url": "https://100412.github.io/jeonse-calculator/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Convert a Korean jeonse deposit into monthly rent (wolse) at the statutory cap — the lower of 10% and the Bank of Korea base rate plus 2% (5.25% in December 2026) — check an offer's implied conversion rate against the cap, and calculate an equivalent jeonse deposit.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isPartOf": { "@type": "WebSite", "name": "ToolShelf", "url": "https://100412.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://100412.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Korea Jeonse ↔ Monthly Rent Converter", "item": "https://100412.github.io/jeonse-calculator/" }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to convert a Korean jeonse deposit to monthly rent",
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Choose the calculation", "text": "Pick Deposit → monthly rent, Monthly rent → deposit, or Check an offer." },
+        { "@type": "HowToStep", "position": 2, "name": "Set the conversion rate", "text": "Use the statutory cap — the Bank of Korea base rate plus 2% (5.25% from November 26, 2026) — or enter a custom rate." },
+        { "@type": "HowToStep", "position": 3, "name": "Enter the amounts in 만원", "text": "Enter the deposit and rent in 만원 (10,000 KRW): 30,000 = ₩300,000,000 (3억)." },
+        { "@type": "HowToStep", "position": 4, "name": "Read the result and cap check", "text": "Read the monthly rent ceiling, equivalent deposit or implied rate, and check whether an offer is above the statutory cap." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is jeonse and wolse in Korea?", "acceptedAnswer": { "@type": "Answer", "text": "Jeonse (전세) is a Korean housing lease where the tenant pays a large lump-sum deposit — often 50–80% of the property’s value — and no monthly rent; the deposit is returned when the lease ends (usually after two years). Wolse (월세) is a smaller deposit plus a monthly rent. Ban-jeonse (반전세) is a mix: a deposit and a monthly rent together. The terms come from the Chinese characters 傳貰 and 月貰." } },
+        { "@type": "Question", "name": "How do I convert jeonse to monthly rent in Korea?", "acceptedAnswer": { "@type": "Answer", "text": "Multiply the deposit being converted by the annual conversion rate and divide by 12: monthly rent = converted deposit × rate ÷ 12. At the statutory cap of 5.25% (BOK base rate 3.25% + 2%, from November 26, 2026), converting ₩200,000,000 of deposit gives ₩875,000 a month: ₩200,000,000 × 5.25% = ₩10,500,000 a year ÷ 12 = ₩875,000." } },
+        { "@type": "Question", "name": "What is the legal conversion rate cap in Korea?", "acceptedAnswer": { "@type": "Answer", "text": "Housing Lease Protection Act Article 7-2 and Enforcement Decree Article 9 cap the rate at the lower of 10% per year and the Bank of Korea base rate plus 2% per year. The Bank of Korea raised the base rate to 3.25% on November 26, 2026, so the cap is 3.25% + 2% = 5.25% per year. The 10% ceiling only binds if the base rate rises above 8%." } },
+        { "@type": "Question", "name": "Is the statutory cap a limit on all Korean rents?", "acceptedAnswer": { "@type": "Answer", "text": "No. Article 7-2 limits the rate when a deposit is converted into a monthly rent on a housing lease — for example when part of a jeonse deposit is turned into monthly rent. It is not a general ceiling on market rent, and its application to a brand-new lease can be disputed. Commercial buildings follow a different cap (Commercial Building Lease Protection Act: the lower of 12% and 4.5 × the base rate)." } },
+        { "@type": "Question", "name": "How do I check whether a rent offer is above the cap?", "acceptedAnswer": { "@type": "Answer", "text": "Work out the implied rate: (new monthly rent − old monthly rent) × 12 ÷ (old deposit − new deposit) × 100. For a ₩300,000,000 jeonse turned into a ₩200,000,000 deposit plus ₩500,000 a month: ₩500,000 × 12 ÷ ₩100,000,000 = 6.0%, above the 5.25% cap. The ceiling at 5.25% is ₩437,500 a month, so the offer is ₩62,500 a month (₩750,000 a year) above it." } },
+        { "@type": "Question", "name": "What is an equivalent jeonse deposit (환산보증금)?", "acceptedAnswer": { "@type": "Answer", "text": "It is the deposit a deposit-plus-monthly-rent lease is worth if you convert the monthly rent into deposit at the conversion rate: equivalent deposit = deposit + monthly rent × 12 ÷ annual rate. At 5.25%, a ₩100,000,000 deposit plus ₩800,000 a month is worth ₩100,000,000 + ₩9,600,000 ÷ 0.0525 = ₩282,857,143. It is a comparison figure, not a guaranteed exchange rate." } },
+        { "@type": "Question", "name": "Does the 5% renewal increase cap also apply?", "acceptedAnswer": { "@type": "Answer", "text": "It is a separate rule. On a renewal under the tenant’s renewal right (or an increase during an existing lease), Article 7(2) caps an increase request at 1/20 (5%) of the agreed rent or deposit, and a local ordinance may set a lower cap. The 5% renewal cap does not replace the conversion cap: renewal increase limits and rent-conversion rate limits are separate rules and are not added together." } },
+        { "@type": "Question", "name": "Do the conversion rules apply to commercial units and officetels?", "acceptedAnswer": { "@type": "Answer", "text": "Commercial buildings (상가건물) follow the Commercial Building Lease Protection Act: the cap is the lower of 12% per year and 4.5 × the Bank of Korea base rate — at 3.25% that is 12%. Whether an officetel is “housing” depends on whether it is used for residence or business, so check before relying on the housing cap. Management fees (관리비) are not rent and should be left out of the conversion." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="sr-only" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="4" fill="#2f4bd8"/><rect x="9" y="8" width="5" height="16" rx="1" fill="#fff"/><rect x="16" y="8" width="4" height="16" rx="1" fill="#c7d2fe"/><rect x="22" y="8" width="2" height="16" rx="1" fill="#c7d2fe"/></svg>
+      ToolShelf
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/book-spine-calculator/">Spine Calculator</a>
+      <a href="/focus-stacking-calculator/">Focus Stacking</a>
+      <a href="/hockey-stick-flex-calculator/">Hockey Flex</a>
+      <a href="/cabinet-door-calculator/">Cabinet Doors</a>
+      <a href="/rocket-parachute-calculator/">Rocket Chute</a>
+      <a href="/newtonian-secondary-mirror-calculator/">Newt Mirror</a>
+      <a href="/pyeong-calculator/">Pyeong</a>
+      <a href="/jeonse-calculator/" aria-current="page">Jeonse</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span>Korea Jeonse ↔ Monthly Rent Converter</nav>
+
+    <section class="hero">
+      <span class="eyebrow">Free Korea housing tool</span>
+      <h1>Korea Jeonse ↔ Monthly Rent (Wolse) Converter</h1>
+      <p class="lead">Turn a Korean <strong>jeonse (전세)</strong> deposit into <strong>monthly rent (wolse, 월세)</strong> — and back — using the rate the law actually allows. The statutory cap is the lower of 10% a year and the <strong>Bank of Korea base rate + 2%</strong>: with the base rate at 3.25% (from November 26, 2026) that is <strong>5.25%</strong>. Check an offer’s implied rate, find the equivalent jeonse deposit, and see how far a rent offer sits above the cap: <em>₩300,000,000 jeonse → ₩200,000,000 deposit + ₩500,000 a month is 6.0% — ₩62,500 a month over the 5.25% ceiling.</em></p>
+      <div class="hero-meta">
+        <span><i class="dot"></i>Sources verified December 22, 2026</span>
+        <span>Housing Lease Protection Act Art. 7-2 · Decree Art. 9 · BOK base rate 3.25% → cap 5.25%</span>
+        <span>No sign-up, nothing uploaded</span>
+      </div>
+    </section>
+
+    <section id="calculator" class="calc-grid" aria-label="Korea jeonse to monthly rent converter">
+      <!-- ===== INPUTS ===== -->
+      <div class="card calc-inputs">
+        <h2 style="font-size:1.1rem;margin-bottom:.9rem">Your conversion</h2>
+
+        <div class="field">
+          <div class="field-head">
+            <label>What do you want to work out?</label>
+          </div>
+          <div class="seg mode-seg" role="group" aria-label="Calculation mode">
+            <button type="button" data-mode="toRent" aria-pressed="true">Deposit → monthly rent</button>
+            <button type="button" data-mode="toDeposit" aria-pressed="false">Monthly rent → deposit</button>
+            <button type="button" data-mode="check" aria-pressed="false">Check an offer</button>
+          </div>
+        </div>
+
+        <div class="sub-grid">
+          <div class="field">
+            <label for="rateMode">Conversion rate</label>
+            <select id="rateMode"></select>
+          </div>
+          <div class="field" id="basePresetField">
+            <label for="basePreset">Bank of Korea base rate</label>
+            <select id="basePreset"></select>
+          </div>
+          <div class="field" id="baseManualField">
+            <label for="baseManual">Base rate entered manually (% per year)</label>
+            <input type="text" id="baseManual" inputmode="decimal" value="3.25" autocomplete="off">
+            <div class="hint">Use the base rate in force on the date the conversion contract is made.</div>
+          </div>
+          <div class="field" id="customRateField">
+            <label for="customRate">Custom conversion rate (% per year)</label>
+            <input type="text" id="customRate" inputmode="decimal" value="5.25" autocomplete="off">
+            <div class="hint">Market or landlord-offered rate. The calculator compares it with the statutory cap.</div>
+          </div>
+          <div class="hint" id="rateHint" style="margin:-.2rem 0 .8rem"></div>
+        </div>
+
+        <!-- mode: deposit -> monthly -->
+        <div id="groupToRent">
+          <div class="field">
+            <label for="dep">Deposit to convert (만원)</label>
+            <input type="text" id="dep" inputmode="decimal" value="20000" autocomplete="off">
+            <div class="hint">Enter in 만원 (10,000 KRW): 20,000 = ₩200,000,000 (2억). This is the <strong>part of the deposit being converted</strong>, not the whole original deposit.</div>
+          </div>
+          <div class="field">
+            <label for="existingRent">Existing monthly rent, if any (만원)</label>
+            <input type="text" id="existingRent" inputmode="decimal" value="0" autocomplete="off">
+            <div class="hint">For a lease that already has a monthly rent: the cap is added on top of it. Leave at 0 for a pure jeonse → wolse conversion. Do not include management fees (관리비).</div>
+          </div>
+        </div>
+
+        <!-- mode: monthly -> deposit -->
+        <div id="groupToDeposit" hidden>
+          <div class="row-2">
+            <div class="field">
+              <label for="dep2">Deposit (만원)</label>
+              <input type="text" id="dep2" inputmode="decimal" value="10000" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="rent2">Monthly rent (만원)</label>
+              <input type="text" id="rent2" inputmode="decimal" value="87.5" autocomplete="off">
+            </div>
+          </div>
+          <div class="hint" id="rent2Hint" style="margin:-.55rem 0 .9rem">Enter in 만원: 10,000 = ₩100,000,000 (1억); 87.5 = ₩875,000. Equivalent jeonse = deposit + (monthly rent × 12 ÷ annual rate).</div>
+        </div>
+
+        <!-- mode: check offer -->
+        <div id="groupCheck" hidden>
+          <div class="row-2">
+            <div class="field">
+              <label for="curDep">Current deposit (만원)</label>
+              <input type="text" id="curDep" inputmode="decimal" value="30000" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="curRent">Current monthly rent (만원)</label>
+              <input type="text" id="curRent" inputmode="decimal" value="0" autocomplete="off">
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="newDep">Proposed deposit (만원)</label>
+              <input type="text" id="newDep" inputmode="decimal" value="20000" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="newRent">Proposed monthly rent (만원)</label>
+              <input type="text" id="newRent" inputmode="decimal" value="50" autocomplete="off">
+            </div>
+          </div>
+          <div class="hint" id="checkHint" style="margin:-.55rem 0 .9rem">A deposit reduction of 10,000만원 (₩100,000,000) and a monthly rent of 50만원 (₩500,000): the calculator shows the implied annual conversion rate and whether it is inside the 5.25% cap. Amounts in 만원: 30,000 = ₩300,000,000 (3억); 50 = ₩500,000.</div>
+        </div>
+
+        <p class="hint" style="margin-bottom:0">Results update as you type. Everything runs in your browser and your setup is written to the URL so you can bookmark or share it.</p>
+      </div>
+
+      <!-- ===== RESULTS ===== -->
+      <div class="card sticky-col" aria-live="polite">
+        <div class="summary-line" id="summaryLine">—</div>
+
+        <div class="result-headline">
+          <div class="metric">
+            <div class="k" id="metricMainK">Maximum monthly rent</div>
+            <div class="v" id="resMain">—</div>
+            <div class="s" id="resMainSub"></div>
+          </div>
+          <div class="metric alt">
+            <div class="k" id="metricAltK">Statutory cap rate</div>
+            <div class="v" id="resAlt">—</div>
+            <div class="s" id="resAltSub"></div>
+          </div>
+        </div>
+
+        <div class="notices" id="notices"></div>
+
+        <div class="compare-grid" id="cards" aria-label="Conversion figures compared"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="copyBtn">Copy conversion summary</button>
+          <button type="button" class="btn btn-ghost" id="linkBtn">Copy share link</button>
+        </div>
+        <div class="copy-feedback" id="copyFeedback" role="status"></div>
+
+        <div class="detail-grid" id="details"></div>
+
+        <div class="diagram-wrap">
+          <div id="diagram"></div>
+          <p class="diagram-cap">Left: the statutory cap on the 0–10% rate scale — the Bank of Korea base rate (dark line), the +2% cap (blue line) and, if you entered a custom rate or an offer, where it falls. Right: the monthly rent on ₩100,000,000 converted at the cap rates that applied since May 2025.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AT A GLANCE: RATE HISTORY ===== -->
+    <section class="section" aria-label="Bank of Korea base rate and jeonse conversion cap history">
+      <div class="card">
+        <h2 style="font-size:1.2rem">Statutory conversion cap — recent base rate history</h2>
+        <p class="small-muted" style="margin-top:-.3rem">Cap = the lower of 10% per year and the Bank of Korea base rate + 2 percentage points (Housing Lease Protection Act Art. 7-2; Enforcement Decree Art. 9). The base rate changed on 2026-11-26 to 3.25% — the cap is now 5.25%.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Base rate effective</th><th class="num">BOK base rate</th><th class="num">Cap (base + 2%)</th><th class="num">Monthly rent per ₩100,000,000 converted</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Nov 26, 2026</strong> (current)</td><td class="num">3.25%</td><td class="num"><strong>5.25%</strong></td><td class="num">₩437,500</td><td>Current cap as of December 22, 2026</td></tr>
+              <tr><td>Aug 27, 2026</td><td class="num">3.00%</td><td class="num">5.00%</td><td class="num">₩416,667</td><td></td></tr>
+              <tr><td>Jul 16, 2026</td><td class="num">2.75%</td><td class="num">4.75%</td><td class="num">₩395,833</td><td></td></tr>
+              <tr><td>May 29, 2025</td><td class="num">2.50%</td><td class="num">4.50%</td><td class="num">₩375,000</td><td></td></tr>
+            </tbody>
+            <caption>Base rate: Bank of Korea base-rate history (금융통화위원회, 2026-11-26: 3.00% → 3.25%). Cap: 10% flat or base + 2%, whichever is lower. The cap applies from the base rate change date; for a conversion contract, use the rate in force on the contract date (MOLG interpretation 20-0683 for the 2020 decree amendment).</caption>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AT A GLANCE: CEILING BY DEPOSIT ===== -->
+    <section class="section" aria-label="Monthly rent ceiling by converted deposit at 5.25 percent">
+      <div class="card">
+        <h2 style="font-size:1.2rem">Monthly rent ceiling at the current 5.25% cap</h2>
+        <div class="row-2" style="align-items:start">
+          <div class="table-scroll" style="margin-top:.6rem">
+            <table>
+              <thead><tr><th class="num">Deposit converted</th><th class="num">Maximum monthly rent</th></tr></thead>
+              <tbody>
+                <tr><td class="num">₩10,000,000 (1,000만)</td><td class="num">₩43,750</td></tr>
+                <tr><td class="num">₩50,000,000 (5,000만)</td><td class="num">₩218,750</td></tr>
+                <tr><td class="num">₩100,000,000 (1억)</td><td class="num">₩437,500</td></tr>
+                <tr><td class="num">₩200,000,000 (2억)</td><td class="num">₩875,000</td></tr>
+                <tr><td class="num">₩300,000,000 (3억)</td><td class="num">₩1,312,500</td></tr>
+                <tr><td class="num">₩500,000,000 (5억)</td><td class="num">₩2,187,500</td></tr>
+              </tbody>
+              <caption>Converted deposit × 5.25% ÷ 12. Add any existing monthly rent separately.</caption>
+            </table>
+          </div>
+          <div class="table-scroll" style="margin-top:.6rem">
+            <table>
+              <thead><tr><th class="num">Monthly rent</th><th class="num">Equivalent deposit at 5.25%</th></tr></thead>
+              <tbody>
+                <tr><td class="num">₩100,000 (10만)</td><td class="num">₩22,857,143</td></tr>
+                <tr><td class="num">₩300,000 (30만)</td><td class="num">₩68,571,429</td></tr>
+                <tr><td class="num">₩500,000 (50만)</td><td class="num">₩114,285,714</td></tr>
+                <tr><td class="num">₩875,000 (87.5만)</td><td class="num">₩200,000,000</td></tr>
+                <tr><td class="num">₩1,000,000 (100만)</td><td class="num">₩228,571,429</td></tr>
+                <tr><td class="num">₩2,000,000 (200만)</td><td class="num">₩457,142,857</td></tr>
+              </tbody>
+              <caption>Monthly rent × 12 ÷ 5.25% = the deposit that replaces the rent. Add the deposit you keep.</caption>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section prose">
+      <h2 id="how-it-works">How the converter works</h2>
+      <p>Korean rental contracts mix a large lump-sum deposit with a monthly rent. The conversion rate is the exchange rate between the two: how much monthly rent a given amount of deposit is worth over a year.</p>
+
+      <h3>The three formulas</h3>
+      <div class="equation">deposit → monthly rent:  monthly rent = converted deposit × annual rate ÷ 12
+monthly rent → deposit:  equivalent deposit = deposit + (monthly rent × 12 ÷ annual rate)
+implied rate:             rate (%) = (new monthly − old monthly) × 12 ÷ (old deposit − new deposit) × 100
+
+₩200,000,000 converted at 5.25%  →  ₩200,000,000 × 5.25% ÷ 12  =  ₩875,000 / month
+₩100,000,000 + ₩800,000 / month at 5.25% → ₩100,000,000 + ₩9,600,000 ÷ 0.0525 = ₩282,857,143
+₩300,000,000 jeonse → ₩200,000,000 + ₩500,000 / month → ₩6,000,000 ÷ ₩100,000,000 = 6.00%</div>
+      <p>“Converted deposit” means the amount actually turned into monthly rent: the old deposit minus the deposit that stays. If the lease already had a monthly rent, the cap is added on top of that existing rent.</p>
+
+      <h3>The statutory cap: 10%, or base rate + 2%</h3>
+      <div class="equation">Housing Lease Protection Act (주택임대차보호법) Article 7-2
+  the monthly rent may not exceed the converted amount × the lower of:
+    (1) the rate set by Presidential Decree  →  10% per year   (Enforcement Decree Article 9(1))
+    (2) the Bank of Korea base rate + the rate set by Presidential Decree
+                                              →  base rate + 2% per year (Enforcement Decree Article 9(2))
+
+December 22, 2026:  base rate 3.25%  →  3.25% + 2% = 5.25%  →  cap = min(10%, 5.25%) = 5.25%</div>
+      <p>The <strong>10% figure is a ceiling on the formula, not the usual rate</strong>. Since the base rate has been below 8% for many years, the binding number in practice is base rate + 2%: 5.25% while the base rate is 3.25%. If the Bank of Korea moves the base rate, the cap moves with it on the effective date — the Bank raised it from 3.00% to 3.25% on November 26, 2026. The Ministry of Government Legislation has said the rate is judged by the date the conversion contract is made (interpretation 20-0683 for the 2020 decree amendment), so check the base rate on your contract date.</p>
+
+      <h3>What the cap does and does not cover</h3>
+      <ul>
+        <li><strong>It covers housing (주택) under the Housing Lease Protection Act</strong> when all or part of a deposit is converted into a monthly rent. An agreement that breaks Article 7-2 and is unfavourable to the tenant has no effect (Article 10), and the tenant can claim back rent paid above the cap (Article 10-2).</li>
+        <li><strong>It is not a cap on all market rent.</strong> It does not set the market level of a brand-new lease, and whether it applies to a conversion written into a new contract can be disputed. Get advice for a specific contract.</li>
+        <li><strong>Turning a jeonse renewal into wolse needs the tenant’s consent</strong> (Ministry of Land, Infrastructure and Transport, 2020): a renewal under the renewal right is on the same terms unless both sides agree. When they agree to a conversion, Article 7-2 still applies.</li>
+        <li><strong>Commercial buildings are different.</strong> The Commercial Building Lease Protection Act sets the lower of 12% per year and 4.5 × the base rate — at 3.25% that is 12%. Officetels depend on use (residential vs business).</li>
+        <li><strong>Management fees (관리비) are not rent.</strong> Leave them out of the conversion and of any comparison.</li>
+      </ul>
+
+      <h3>The 5% renewal increase limit is a separate rule</h3>
+      <div class="equation">Housing Lease Protection Act Article 7(2) — increase request on an existing lease or renewal:
+  the increase may not exceed 1/20 (5%) of the agreed rent or deposit
+  (a city/province ordinance may set a lower cap within 5%)
+  no increase request within one year of the contract or the last increase (Article 7(1))</div>
+      <p>Renewal increase limits and rent-conversion rate limits are <strong>separate legal rules</strong>. The 5% renewal cap does not replace the statutory conversion cap, and the two percentages are not added or multiplied together. When a renewal changes both the deposit and the monthly rent, check each rule on its own: the conversion limit on the deposit that is turned into rent, and the increase limit on the agreed rent/deposit under Article 7.</p>
+
+      <h3>Assumptions and limits</h3>
+      <ul>
+        <li>Amounts are entered in 만원 (10,000 KRW). The calculator keeps full precision internally and rounds only the figures it shows (to the nearest won).</li>
+        <li>The statutory cap is a legal ceiling, not a market average. The Korea Real Estate Board publishes a market jeonse-to-monthly conversion rate by region — a different number from the legal cap.</li>
+        <li>This tool is an estimation aid, not legal advice. The Korean text of the statutes is authoritative.</li>
+        <li>Sources verified <strong>December 22, 2026</strong> (base rate 3.25% from November 26, 2026; Housing Lease Protection Act in force January 2, 2026; Enforcement Decree in force July 1, 2026).</li>
+      </ul>
+    </section>
+
+    <!-- ===== WORKED EXAMPLES ===== -->
+    <section class="section prose">
+      <h2 id="examples">Worked examples</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Case</th><th>Working</th><th class="num">Result</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>A.</strong> ₩300,000,000 jeonse → keep a ₩100,000,000 deposit <em>(default)</em></td>
+              <td>converted ₩200,000,000 × 5.25% ÷ 12 = ₩10,500,000 ÷ 12</td>
+              <td class="num">₩875,000 / month ceiling</td>
+            </tr>
+            <tr>
+              <td><strong>B.</strong> ₩300,000,000 → ₩200,000,000 deposit + ₩500,000 a month</td>
+              <td>implied ₩6,000,000 ÷ ₩100,000,000 = 6.00% · ceiling ₩100,000,000 × 5.25% ÷ 12 = ₩437,500 · excess ₩62,500/month</td>
+              <td class="num">6.00% — over the cap by ₩62,500/month (₩750,000/yr)</td>
+            </tr>
+            <tr>
+              <td><strong>C.</strong> ₩100,000,000 deposit + ₩800,000 a month</td>
+              <td>₩100,000,000 + ₩9,600,000 ÷ 0.0525 = ₩100,000,000 + ₩182,857,143</td>
+              <td class="num">₩282,857,143 equivalent jeonse deposit</td>
+            </tr>
+            <tr>
+              <td><strong>D.</strong> 5% renewal limit on a ₩300,000,000 deposit</td>
+              <td>₩300,000,000 × 5% = ₩15,000,000 (an increase <em>request</em> ceiling, Art. 7(2))</td>
+              <td class="num">up to ₩315,000,000 (agreement can be lower or none)</td>
+            </tr>
+          </tbody>
+          <caption>All at the current cap of 5.25% (base rate 3.25% from Nov 26, 2026). B shows how the cap applies to the converted ₩100,000,000, not to the whole original ₩300,000,000 deposit.</caption>
+        </table>
+      </div>
+      <p class="small-muted">A: 200,000,000 × 0.0525 = 10,500,000 a year; ÷ 12 = 875,000. B: deposit falls 300,000,000 → 200,000,000 (100,000,000 converted), monthly rent rises 0 → 500,000; implied rate = 500,000 × 12 ÷ 100,000,000 × 100 = 6.00%. Ceiling = 100,000,000 × 0.0525 ÷ 12 = 437,500; excess = 500,000 − 437,500 = 62,500 a month; × 12 = 750,000 a year. C: 800,000 × 12 = 9,600,000; ÷ 0.0525 = 182,857,142.86; + 100,000,000 = 282,857,142.86 → ₩282,857,143. D: 300,000,000 × 0.05 = 15,000,000.</p>
+    </section>
+
+    <!-- ===== MISTAKES ===== -->
+    <section class="section prose">
+      <h2 id="mistakes">8 mistakes in a jeonse → monthly rent conversion</h2>
+      <ol class="mistake-list">
+        <li><b>Calculating on the whole original deposit.</b>The cap applies to the <strong>amount converted</strong> — original deposit minus the deposit that stays. On ₩300,000,000 → ₩200,000,000, convert ₩100,000,000, not ₩300,000,000.</li>
+        <li><b>Forgetting to divide by 12.</b>The rate is annual. ₩100,000,000 × 5.25% is ₩5,250,000 a year — ₩437,500 a month. Multiplying the rate by 12 or skipping the division makes the ceiling twelve times too high or low.</li>
+        <li><b>Mixing management fees into the rent.</b>관리비 is not 차임 (rent). Leave it out of the conversion and compare rent with rent.</li>
+        <li><b>Confusing the legal cap with the market conversion rate.</b>The statute sets a ceiling (5.25%); the Korea Real Estate Board publishes regional market averages, which can be lower or higher. They are different numbers for different purposes.</li>
+        <li><b>Treating the cap as a ceiling on every Korean rent.</b>Article 7-2 governs turning a deposit into a monthly rent. It does not set the market level of a brand-new lease, and its reach into new contracts can be argued.</li>
+        <li><b>Using the housing cap for a shop or office.</b>Commercial buildings follow the Commercial Building Lease Protection Act: the lower of 12% and 4.5 × the base rate. An officetel’s category depends on its use.</li>
+        <li><b>Using an old base rate.</b>The cap tracks the Bank of Korea base rate and changes on the effective date (3.00% → 3.25% on November 26, 2026). Use the rate in force when the conversion contract is made.</li>
+        <li><b>Adding the 5% renewal cap to the conversion cap.</b>They are separate rules. Check the conversion limit on the converted deposit and the increase limit on the agreed rent/deposit individually — never add or multiply the two percentages.</li>
+      </ol>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section prose faq">
+      <h2 id="faq">Frequently asked questions</h2>
+
+      <details open>
+        <summary>What is jeonse and wolse in Korea?</summary>
+        <p>Jeonse (전세) is a Korean housing lease where the tenant pays a large lump-sum deposit — often 50–80% of the property’s value — and no monthly rent; the deposit is returned when the lease ends (usually after two years). Wolse (월세) is a smaller deposit plus a monthly rent. Ban-jeonse (반전세) is a mix: a deposit and a monthly rent together. The terms come from the Chinese characters 傳貰 and 月貰.</p>
+      </details>
+      <details>
+        <summary>How do I convert jeonse to monthly rent in Korea?</summary>
+        <p>Multiply the deposit being converted by the annual conversion rate and divide by 12: monthly rent = converted deposit × rate ÷ 12. At the statutory cap of 5.25% (BOK base rate 3.25% + 2%, from November 26, 2026), converting ₩200,000,000 of deposit gives ₩875,000 a month: ₩200,000,000 × 5.25% = ₩10,500,000 a year ÷ 12 = ₩875,000.</p>
+      </details>
+      <details>
+        <summary>What is the legal conversion rate cap in Korea?</summary>
+        <p>Housing Lease Protection Act Article 7-2 and Enforcement Decree Article 9 cap the rate at the lower of 10% per year and the Bank of Korea base rate plus 2% per year. The Bank of Korea raised the base rate to 3.25% on November 26, 2026, so the cap is 3.25% + 2% = 5.25% per year. The 10% ceiling only binds if the base rate rises above 8%.</p>
+      </details>
+      <details>
+        <summary>Is the statutory cap a limit on all Korean rents?</summary>
+        <p>No. Article 7-2 limits the rate when a deposit is converted into a monthly rent on a housing lease — for example when part of a jeonse deposit is turned into monthly rent. It is not a general ceiling on market rent, and its application to a brand-new lease can be disputed. Commercial buildings follow a different cap (Commercial Building Lease Protection Act: the lower of 12% and 4.5 × the base rate).</p>
+      </details>
+      <details>
+        <summary>How do I check whether a rent offer is above the cap?</summary>
+        <p>Work out the implied rate: (new monthly rent − old monthly rent) × 12 ÷ (old deposit − new deposit) × 100. For a ₩300,000,000 jeonse turned into a ₩200,000,000 deposit plus ₩500,000 a month: ₩500,000 × 12 ÷ ₩100,000,000 = 6.0%, above the 5.25% cap. The ceiling at 5.25% is ₩437,500 a month, so the offer is ₩62,500 a month (₩750,000 a year) above it.</p>
+      </details>
+      <details>
+        <summary>What is an equivalent jeonse deposit (환산보증금)?</summary>
+        <p>It is the deposit a deposit-plus-monthly-rent lease is worth if you convert the monthly rent into deposit at the conversion rate: equivalent deposit = deposit + monthly rent × 12 ÷ annual rate. At 5.25%, a ₩100,000,000 deposit plus ₩800,000 a month is worth ₩100,000,000 + ₩9,600,000 ÷ 0.0525 = ₩282,857,143. It is a comparison figure, not a guaranteed exchange rate.</p>
+      </details>
+      <details>
+        <summary>Does the 5% renewal increase cap also apply?</summary>
+        <p>It is a separate rule. On a renewal under the tenant’s renewal right (or an increase during an existing lease), Article 7(2) caps an increase request at 1/20 (5%) of the agreed rent or deposit, and a local ordinance may set a lower cap. The 5% renewal cap does not replace the conversion cap: renewal increase limits and rent-conversion rate limits are separate rules and are not added together.</p>
+      </details>
+      <details>
+        <summary>Do the conversion rules apply to commercial units and officetels?</summary>
+        <p>Commercial buildings (상가건물) follow the Commercial Building Lease Protection Act: the cap is the lower of 12% per year and 4.5 × the Bank of Korea base rate — at 3.25% that is 12%. Whether an officetel is “housing” depends on whether it is used for residence or business, so check before relying on the housing cap. Management fees (관리비) are not rent and should be left out of the conversion.</p>
+      </details>
+    </section>
+
+    <!-- ===== GUIDES ===== -->
+    <section class="section prose">
+      <h2 id="guides">Related guides</h2>
+      <div class="related">
+        <a href="/guides/jeonse-to-monthly-rent-guide.html"><div class="t">Jeonse to monthly rent in Korea: formula &amp; examples</div><div class="d">Jeonse, wolse and ban-jeonse explained, the three formulas, worked examples and how to compare offers.</div></a>
+        <a href="/guides/jeonse-conversion-rate-cap.html"><div class="t">Korea jeonse conversion rate cap (2026)</div><div class="d">Article 7-2 and Decree Article 9, the BOK base rate history, cap tables, the 5% renewal rule and commercial leases.</div></a>
+        <a href="/pyeong-calculator/"><div class="t">Korean Pyeong ↔ m² / sq ft Converter</div><div class="d">Tool #7 on the shelf — convert the apartment size on the same listing.</div></a>
+        <a href="/cabinet-door-calculator/"><div class="t">Cabinet Door Overlay &amp; Size Calculator</div><div class="d">Tool #4 on the shelf — measuring the rooms once you have moved in.</div></a>
+      </div>
+    </section>
+
+    <!-- ===== SOURCES ===== -->
+    <section class="section prose">
+      <h2 id="sources">Sources &amp; last verified</h2>
+      <p>Every rate, article and example above was checked against the references below on <strong>December 22, 2026</strong>.</p>
+      <ul>
+        <li><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033933015" rel="nofollow noopener" target="_blank">국가법령정보센터 — 주택임대차보호법 제7조의2 (월차임 전환 시 산정률의 제한)</a> [시행 2026. 1. 2.] [법률 제21065호]: 보증금의 전부 또는 일부를 월 단위 차임으로 전환할 경우 각 호 중 낮은 비율을 곱한 월차임을 초과할 수 없다 — ㉠ 대통령령으로 정하는 비율, ㉡ 한국은행 기준금리 + 대통령령으로 정하는 이율.</li>
+        <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=000900&amp;lsNm=%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" rel="nofollow noopener" target="_blank">국가법령정보센터 — 주택임대차보호법 시행령 제9조 (월차임 전환 시 산정률)</a> [시행 2026. 7. 1.] [대통령령 제36423호]: ① 연 1할(10%) ② 연 2퍼센트(2020. 9. 29. 개정).</li>
+        <li><a href="https://www.law.go.kr/LSW/eng/engLsInfoR.do?chrClsCd=010203&amp;lsiSeq=276291" rel="nofollow noopener" target="_blank">Korea Legislation Research Institute — Housing Lease Protection Act (English)</a> and <a href="https://www.law.go.kr/LSW/eng/engLsInfoR.do?chrClsCd=010203&amp;lsiSeq=287183" rel="nofollow noopener" target="_blank">Enforcement Decree (English)</a>: Article 7-2, Article 7(2) (1/20), Article 10, Article 10-2; Decree Article 9 (10%, 2%).</li>
+        <li><a href="https://www.bok.or.kr/portal/singl/baseRate/list.do?menuNo=200761" rel="nofollow noopener" target="_blank">한국은행 — 한국은행 기준금리 추이</a>: 2026-11-26 3.25%, 2026-08-27 3.00%, 2026-07-16 2.75%, 2025-05-29 2.50%. <a href="https://www.bok.or.kr/eng/bbs/E0000634/view.do?menuNo=400069&amp;nttId=11067086" rel="nofollow noopener" target="_blank">Monetary Policy Decision, November 26, 2026</a>: base rate raised from 3.00% to 3.25%.</li>
+        <li><a href="https://adrhome.reb.or.kr/adrhome/reb/transfer/transferCalculatorForm.do?Key=10404000000002022101900" rel="nofollow noopener" target="_blank">한국부동산원 · LH 임대차분쟁조정위원회 — 전월세전환 계산</a>: 기준금리·월차임 전환 산정률 변동 이력 (2026-11-26: 2.0% + 3.25%); 전환 계산 공식 검증.</li>
+        <li><a href="https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=10690&amp;ofiClsCd=350102" rel="nofollow noopener" target="_blank">국토교통부 — 계약갱신요구권 행사 시 전세→월세 전환 가능 여부 (중앙부처 1차 해석)</a>: 갱신 시 전세→월세 전환은 임차인 동의 필요, 동의 시에도 제7조의2 법정 전환율 적용.</li>
+        <li><a href="https://www.law.go.kr/LSW/expcInfoP.do?expcSeq=326837" rel="nofollow noopener" target="_blank">법제처 법령해석 20-0683 (2021. 3. 3.)</a>: 월차임 전환 시 산정률은 전환 갱신계약 체결일 기준으로 판단.</li>
+        <li><a href="https://www.easylaw.go.kr/CSP/FileDownload.do?csmfldSeq=629&amp;flType=pdf&amp;onhunqnaYn=N" rel="nofollow noopener" target="_blank">법제처 찾기 쉬운 생활법령 — 주택임대차 (2026. 11. 30. 기준)</a>: 제7조 증액청구 1/20(5%), 지자체 조례, 갱신 시 전세→월세 전환 안내.</li>
+        <li><a href="https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=113689" rel="nofollow noopener" target="_blank">국가법령정보센터 — 상가건물 임대차보호법 제12조·시행령 제5조</a>: 상가는 연 12%와 기준금리 × 4.5배 중 낮은 비율 (대조용).</li>
+      </ul>
+      <p style="font-size:.88rem;color:var(--muted)">ToolShelf is independent and is not affiliated with the Bank of Korea, the Ministry of Land, Infrastructure and Transport, the Korea Real Estate Board, the Ministry of Government Legislation or any landlord, tenant or agency named on this site. This calculator is for estimation only and does not determine the legal rent for a specific contract; the Korean text of the statutes and advice from the Korea Real Estate Board / LH rental dispute mediation committee or a lawyer are the authority for a particular lease.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:var(--ink)">ToolShelf</strong>
+        <p style="margin:.4rem 0 0;max-width:38ch">Free, precise calculators and reference tools for people who make and fly things — books, macro photography, hockey, cabinets, model rockets, telescopes, Korean apartment sizes and jeonse rent.</p>
+      </div>
+      <div>
+        <h4>Tools &amp; guides</h4>
+        <a href="/book-spine-calculator/">Spine &amp; cover calculator</a>
+        <a href="/focus-stacking-calculator/">Focus stacking calculator</a>
+        <a href="/hockey-stick-flex-calculator/">Hockey stick flex calculator</a>
+        <a href="/cabinet-door-calculator/">Cabinet door overlay calculator</a>
+        <a href="/rocket-parachute-calculator/">Rocket parachute calculator</a>
+        <a href="/newtonian-secondary-mirror-calculator/">Newtonian secondary mirror calculator</a>
+        <a href="/pyeong-calculator/">Korean pyeong calculator</a>
+        <a href="/jeonse-calculator/">Jeonse ↔ monthly rent converter</a>
+        <a href="/guides/pyeong-to-sq-ft-chart.html">Pyeong to sq ft chart</a>
+        <a href="/guides/exclusive-vs-supply-area-korea.html">Exclusive vs supply area</a>
+        <a href="/guides/jeonse-to-monthly-rent-guide.html">Jeonse to monthly rent guide</a>
+        <a href="/guides/jeonse-conversion-rate-cap.html">Jeonse conversion rate cap</a>
+        <a href="/guides/rocket-parachute-size-chart.html">Rocket parachute size chart</a>
+        <a href="/guides/newtonian-secondary-mirror-size-chart.html">Secondary mirror size chart</a>
+        <a href="/guides/cabinet-door-overlay-chart.html">Cabinet door overlay chart</a>
+        <a href="/guides/hockey-stick-flex-chart.html">Hockey stick flex chart</a>
+        <a href="/guides/focus-stacking-step-size-chart.html">Step size chart</a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-legal">© 2026 ToolShelf. Independent reference tool — not affiliated with Amazon KDP, IngramSpark, Lulu, Zerene Stacker, any camera maker, Bauer, CCM, Warrior, Pure Hockey, Blum, Rockler, Woodcraft, Hampton Bay, Cabinet Now, Barker Door, WalzCraft, Estes, Apogee, Aerotech, Fruity Chutes, NAR, Mel Bartels, Stellafane, KRISS, KATS, the Ministry of Land, Infrastructure and Transport, KB Real Estate, Bank of Korea, Korea Real Estate Board or any other brand or organization named on this site. Specs and formulas verified December 19–22, 2026; always confirm with the maker’s instructions, the contract, or the current statute before ordering, signing or relying on a figure.</div>
+  </div>
+</footer>
+
+<script src="/assets/jeonse.js"></script>
+<script src="/assets/jeonse-ui.js"></script>
+</body>
+</html>

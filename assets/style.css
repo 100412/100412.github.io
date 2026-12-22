@@ -269,3 +269,20 @@ input:disabled { background: var(--surface-2); color: var(--muted); }
 .calc-inputs .seg { flex: 0 0 auto; max-width: 100%; }
 .calc-inputs .sub-grid .row-2 > * { min-width: 0; }
 .calc-inputs .row-2 > * { min-width: 0; }
+
+/* ===== Tool #7 & #8 additions (Korean Pyeong Converter, Jeonse ↔ Monthly Rent Converter) — appended only ===== */
+.result-headline.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.compare-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 920px) { .compare-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .result-headline.three { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .compare-grid.three { grid-template-columns: 1fr; } }
+.mode-seg { flex-wrap: wrap; width: 100%; }
+.mode-seg button { flex: 1 1 auto; padding: .5rem .55rem; white-space: normal; line-height: 1.25; }
+.calc-inputs .sub-grid .hint { overflow-wrap: anywhere; }
+.calc-inputs [hidden] { display: none !important; }
+.compare-grid .compare-card .t { font-size: .82rem; line-height: 1.4; }
+@media (max-width: 720px) {
+  .site-header .wrap { gap: .3rem; }
+  .site-nav { gap: .02rem .55rem; font-size: .79rem; }
+  .brand { font-size: .95rem; }
+}

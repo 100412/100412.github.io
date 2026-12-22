@@ -1,0 +1,41 @@
+# ToolShelf
+
+> Free, precise, single-purpose web calculators and reference guides. Each tool runs in the browser, shows its formula and sources, and prints the date its figures were verified.
+
+## Tools
+
+- [Book Spine Width & Cover Calculator](https://100412.github.io/book-spine-calculator/): Spine width, full-cover size and 300 DPI pixels for Amazon KDP, IngramSpark and Lulu — paperback and hardcover.
+- [Macro Focus Stacking Calculator](https://100412.github.io/focus-stacking-calculator/): Effective aperture, depth of field per frame, step size, frame count and a diffraction warning.
+- [Hockey Stick Flex Calculator](https://100412.github.io/hockey-stick-flex-calculator/): Weight ÷ 2 baseline, position/shot tuning, cut and extension correction — the flex to buy.
+- [Cabinet Door Overlay & Size Calculator](https://100412.github.io/cabinet-door-calculator/): Face-frame overlay, frameless and inset doors, pairs, drawer fronts, fraction inches and a cut list.
+- [Model Rocket Parachute Size Calculator](https://100412.github.io/rocket-parachute-calculator/): Chute diameter in inches and cm from rocket weight, descent rate, Cd and air density.
+- [Newtonian Secondary Mirror Size & Offset Calculator](https://100412.github.io/newtonian-secondary-mirror-calculator/): Diagonal minor axis in mm and inches, fully illuminated field, obstruction, offset and illumination curve.
+- [Korean Pyeong ↔ m² / sq ft Converter](https://100412.github.io/pyeong-calculator/): Convert pyeong to m² and sq ft, compare exclusive (전용), supply (공급) and contract (계약) areas with the exclusive ratio, and get price per pyeong, per m² and per sq ft.
+- [Korea Jeonse ↔ Monthly Rent (Wolse) Converter](https://100412.github.io/jeonse-calculator/): Convert a housing deposit to monthly rent at the statutory cap (Bank of Korea base rate + 2%, max 10%; 5.25% in December 2026), check an offer's implied rate and find the equivalent jeonse deposit.
+
+## Guides
+
+- [KDP spine width chart](https://100412.github.io/guides/kdp-spine-width-chart.html)
+- [Hardcover spine width chart](https://100412.github.io/guides/hardcover-spine-width-chart.html)
+- [Book cover size guide](https://100412.github.io/guides/book-cover-size-guide.html)
+- [Focus stacking step size chart](https://100412.github.io/guides/focus-stacking-step-size-chart.html)
+- [Effective aperture & diffraction guide](https://100412.github.io/guides/macro-diffraction-effective-aperture.html)
+- [Hockey stick flex chart](https://100412.github.io/guides/hockey-stick-flex-chart.html)
+- [Kick point & cut-down correction guide](https://100412.github.io/guides/hockey-stick-kick-point-guide.html)
+- [Cabinet door overlay chart](https://100412.github.io/guides/cabinet-door-overlay-chart.html)
+- [How to measure cabinet doors](https://100412.github.io/guides/how-to-measure-cabinet-doors.html)
+- [Model rocket parachute size chart](https://100412.github.io/guides/rocket-parachute-size-chart.html)
+- [Model rocket descent rate guide](https://100412.github.io/guides/model-rocket-descent-rate-guide.html)
+- [Newtonian secondary mirror size chart](https://100412.github.io/guides/newtonian-secondary-mirror-size-chart.html)
+- [How to choose a Newtonian secondary mirror](https://100412.github.io/guides/newtonian-secondary-mirror-guide.html)
+- [Pyeong to sq ft & m² chart](https://100412.github.io/guides/pyeong-to-sq-ft-chart.html)
+- [Exclusive vs supply vs contract area in Korea](https://100412.github.io/guides/exclusive-vs-supply-area-korea.html)
+- [Jeonse to monthly rent in Korea](https://100412.github.io/guides/jeonse-to-monthly-rent-guide.html)
+- [Korea jeonse conversion rate cap](https://100412.github.io/guides/jeonse-conversion-rate-cap.html)
+
+## Site
+
+- [About](https://100412.github.io/about.html)
+- [Contact](https://100412.github.io/contact.html)
+- [Privacy Policy](https://100412.github.io/privacy.html)
+- [Sitemap](https://100412.github.io/sitemap.xml)
