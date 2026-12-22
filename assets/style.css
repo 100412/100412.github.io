@@ -286,3 +286,23 @@ input:disabled { background: var(--surface-2); color: var(--muted); }
   .site-nav { gap: .02rem .55rem; font-size: .79rem; }
   .brand { font-size: .95rem; }
 }
+
+/* ===== Tool #9 & #10 additions (Korea Tax Refund Calculator, Korean Age Calculator) — appended only ===== */
+.calc-inputs input[type="date"] {
+  width: 100%; padding: .62rem .75rem; border: 1px solid var(--line-2); border-radius: var(--radius-sm);
+  background: #fff; color: var(--ink); font: inherit; font-size: .96rem; min-height: 2.6rem;
+}
+.compare-card.active { box-shadow: 0 0 0 2px rgba(47, 75, 216, .35); }
+.compare-card .v { overflow-wrap: anywhere; }
+.calc-inputs .sub-grid .field:last-child { margin-bottom: .6rem; }
+@media (max-width: 720px) {
+  .site-header .wrap { gap: .25rem .5rem; }
+  .site-nav { gap: .02rem .5rem; font-size: .76rem; }
+  .site-nav a { padding: .15rem 0; }
+}
+
+@media (min-width: 721px) {
+  .site-nav { gap: .2rem .82rem; font-size: .88rem; }
+  .site-header .wrap { gap: 1rem; }
+}
+.metric .k, .compare-card .k { word-break: keep-all; overflow-wrap: anywhere; }

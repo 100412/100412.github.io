@@ -12,6 +12,8 @@
 - [Newtonian Secondary Mirror Size & Offset Calculator](https://100412.github.io/newtonian-secondary-mirror-calculator/): Diagonal minor axis in mm and inches, fully illuminated field, obstruction, offset and illumination curve.
 - [Korean Pyeong ↔ m² / sq ft Converter](https://100412.github.io/pyeong-calculator/): Convert pyeong to m² and sq ft, compare exclusive (전용), supply (공급) and contract (계약) areas with the exclusive ratio, and get price per pyeong, per m² and per sq ft.
 - [Korea Jeonse ↔ Monthly Rent (Wolse) Converter](https://100412.github.io/jeonse-calculator/): Convert a housing deposit to monthly rent at the statutory cap (Bank of Korea base rate + 2%, max 10%; 5.25% in December 2026), check an offer's implied rate and find the equivalent jeonse deposit.
+- [Korea Tax Refund Calculator](https://100412.github.io/korea-tax-refund-calculator/): Estimate a tourist's VAT refund from a receipt total using the Global Tax Free 2026 table — VAT inside the price (10/110), operator fee, effective rate, and instant (under ₩1,000,000 / ₩5,000,000 trip), downtown (₩6,000,000) or airport (no cap) eligibility.
+- [Korean Age Calculator](https://100412.github.io/korean-age-calculator/): International age (만 나이), year age (연 나이) and counting age (세는 나이) from a birth date, with next birthday and Korea's 2026 drinking, military, school-entry, adulthood and voting age dates.
 
 ## Guides
 
@@ -32,6 +34,10 @@
 - [Exclusive vs supply vs contract area in Korea](https://100412.github.io/guides/exclusive-vs-supply-area-korea.html)
 - [Jeonse to monthly rent in Korea](https://100412.github.io/guides/jeonse-to-monthly-rent-guide.html)
 - [Korea jeonse conversion rate cap](https://100412.github.io/guides/jeonse-conversion-rate-cap.html)
+- [Korea tax refund chart 2026 — Global Tax Free 80 bands](https://100412.github.io/guides/korea-tax-refund-chart.html)
+- [Korea tax refund rules 2026 — instant vs downtown vs airport](https://100412.github.io/guides/korea-tax-refund-rules.html)
+- [Korean age explained — 만 나이, 연 나이, 세는 나이](https://100412.github.io/guides/korean-age-explained.html)
+- [Korea legal age exceptions 2026 — drinking, military, school](https://100412.github.io/guides/korea-legal-age-exceptions.html)
 
 ## Site
 
